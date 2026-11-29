@@ -214,6 +214,7 @@ a:hover h2, a:hover h3, a:hover .titel { text-decoration: underline; text-decora
 .fuss .marke { font: 900 30px/1 var(--head); color: var(--ink); }
 .fuss nav { display: flex; gap: 18px; flex-wrap: wrap; }
 .fuss nav a { padding: 8px 0; color: var(--ink); }
+.fuss .sozial svg { vertical-align: -3px; margin-right: 6px; }
 
 @media (prefers-reduced-motion: no-preference) {
   .bildrahmen img { transition: transform 0.5s ease; }
