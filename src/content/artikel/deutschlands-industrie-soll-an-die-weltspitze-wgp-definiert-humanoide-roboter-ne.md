@@ -1,6 +1,6 @@
 ---
 titel: 'Deutschlands Industrie soll an die Weltspitze: WGP definiert humanoide Roboter neu'
-lead: ährend humanoide Roboter in China und den USA mit Akrobatik und Kampfsport begeistern, wollen rund 70 deutsche Produktionswissenschaftler der WGP Deutschland als Industriepionier an die Spitze bringen, indem mit der Produktionsaufgabe begonnen wird, nicht mit dem Roboter selbst.
+lead: während humanoide Roboter in China und den USA mit Akrobatik und Kampfsport begeistern, wollen rund 70 deutsche Produktionswissenschaftler der WGP Deutschland als Industriepionier an die Spitze bringen, indem mit der Produktionsaufgabe begonnen wird, nicht mit dem Roboter selbst.
 datum: 2026-11-21
 rubrik: forschung
 autor: Filip Kucharko
