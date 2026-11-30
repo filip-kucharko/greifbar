@@ -80,6 +80,13 @@ const kurz = rest.slice(4, 10);
           <p>{rueckblick.data.lead}</p>
         </a>
       )}
+      {!rueckblick && (
+        <div class="rueckblick">
+          <p class="kicker"><span>Wochenrückblick</span></p>
+          <h4>Jeden Sonntag: der Wochenrückblick</h4>
+          <p>Die wichtigsten Robotik-Meldungen der Woche aus Deutschland, Österreich und der Schweiz – kurz zusammengefasst.</p>
+        </div>
+      )}
     </aside>
   </section>
 </Layout>
