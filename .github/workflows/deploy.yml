@@ -3,6 +3,10 @@ name: Veröffentlichen
 on:
   push:
     branches: [main]
+  # jeden Morgen ca. 6:05 Wiener Zeit neu bauen, damit Artikel mit Datum „heute“
+  # (z. B. der Wochenrückblick am Sonntag) automatisch erscheinen
+  schedule:
+    - cron: '5 5 * * *'
   workflow_dispatch:
 permissions:
   contents: read
