@@ -54,3 +54,17 @@ Tipp: „Entwurf“ anhaken, solange ein Artikel nicht fertig ist. Entwürfe ers
 npm install
 npm run dev     # → http://localhost:4321
 ```
+
+## Social-Pakete
+
+Für jeden neuen Artikel legt das Morgen-Briefing `public/social/<slug>/paket.json` an
+(Texte für LinkedIn und Instagram, Folientexte) und erzeugt daraus die Bilder:
+
+```
+npm ci
+pip install playwright   # falls nötig; nutzt google-chrome/chromium, sonst: python3 -m playwright install chromium
+python3 scripts/social/render.py public/social/<slug>/paket.json
+```
+
+Ergebnis: `1.jpg`–`4.jpg` (Instagram-Karussell, 1080 × 1350) und `story.jpg` (1080 × 1920),
+online unter `https://greifbar.eu/social/<slug>/`.

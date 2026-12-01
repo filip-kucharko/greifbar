@@ -1,0 +1,35 @@
+{
+  "slug": "eth-roboter-wandert-mit-ki-hilfe-ueber-10-kilometer-durch-die-alpen",
+  "rubrik": "Forschung",
+  "titel": "ETH-Roboter wandert mit KI-Hilfe über 10 Kilometer durch die Alpen",
+  "fakten": [
+    "Das Robotic Systems Lab der ETH Zürich hat das System ROAM entwickelt.",
+    "Ein KI-Sprachmodell mit Bildverständnis schätzt die Lage ein, eine eigene Steuerung bewegt den vierbeinigen Roboter.",
+    "Test bei Zermatt: 10,1 Kilometer und 1.220 Meter Abstieg, laut den Forschenden mit nur minimalen Eingriffen."
+  ],
+  "hinweis": "Erschienen in der Fachzeitschrift Science Robotics",
+  "warum": [
+    "Schon 2022 lief der ETH-Roboter allein auf den Etzel im Kanton Schwyz. Wohin er gehen sollte, musste ihm jedoch noch ein Mensch mitteilen. Neu ist nun, dass der Roboter die Situation selbst abwägt und seinen Weg selbst wählt.",
+    "Zugleich nennen die Forschenden Grenzen: Das System braucht derzeit eine Internetverbindung, und schlechte Sicht gilt noch als ungelöstes Problem."
+  ],
+  "linkedin": {
+    "text": "Ein vierbeiniger Roboter der ETH Zürich ist fast selbstständig über 10 Kilometer durch die Alpen gewandert.\n\n→ das Robotic Systems Lab hat dafür das System ROAM entwickelt\n→ ein KI-Sprachmodell mit Bildverständnis schätzt die Lage ein, eine eigene Steuerung bewegt den Roboter\n→ Test bei Zermatt: 10,1 Kilometer und 1.220 Meter Abstieg\n→ die Ergebnisse sind in Science Robotics erschienen\n\nWarum das wichtig ist: Schon 2022 lief der ETH-Roboter allein auf den Etzel im Kanton Schwyz. Wohin er gehen sollte, musste ihm jedoch noch ein Mensch mitteilen. Neu ist nun, dass der Roboter die Situation selbst abwägt und seinen Weg selbst wählt.\n\nGanzer Artikel: https://greifbar.eu/artikel/eth-roboter-wandert-mit-ki-hilfe-ueber-10-kilometer-durch-die-alpen/\n\n#Robotik #Forschung #Schweiz",
+    "markieren": [
+      "ETH Zürich"
+    ],
+    "termin": "2026-12-02T12:00"
+  },
+  "instagram": {
+    "caption": "Ein vierbeiniger Roboter der ETH Zürich ist fast selbstständig über 10 Kilometer durch die Alpen gewandert. Ein KI-Sprachmodell schätzt dabei die Lage ein und wählt den Weg. Mehr auf greifbar.eu (Link in der Bio).\n\n#Robotik #Forschung #Schweiz #ETHZürich #KI",
+    "alt": "Grafik in Navy-Blau mit dem Titel: ETH-Roboter wandert mit KI-Hilfe über 10 Kilometer durch die Alpen",
+    "markieren": [
+      "ETH Zürich"
+    ],
+    "standort": "Zermatt",
+    "termin": "2026-12-02T12:00"
+  },
+  "story": {
+    "link": "https://greifbar.eu/artikel/eth-roboter-wandert-mit-ki-hilfe-ueber-10-kilometer-durch-die-alpen/?ref=instagram",
+    "stickerText": "Zum Artikel"
+  }
+}
