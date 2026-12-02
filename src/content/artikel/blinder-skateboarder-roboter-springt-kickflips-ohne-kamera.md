@@ -4,9 +4,9 @@ lead: Forscher des DFKI und der TU Darmstadt haben dem humanoiden Roboter Unitre
 datum: 2026-12-02
 rubrik: forschung
 autor: Filip Kucharko
-bild: ''
-bildAlt: ''
-bildQuelle: ''
+bild: /bilder/lukas-bato-vbbn4xnbfnm-unsplash.webp
+bildAlt: Ein umgedrehtes Skateboard liegt auf dem Boden einer Skateanlage (Symbolbild)
+bildQuelle: Lukas Bato / Unsplash
 einordnung: 'Hinter dem Skateboard steckt eine grundsätzliche Frage: Wie nimmt ein Roboter seine Umgebung wahr, wenn er nichts sieht? Viele Roboter verlassen sich heute auf Kameras. Beim [Laufroboter ROAM der ETH Zürich](https://greifbar.eu/artikel/eth-roboter-wandert-mit-ki-hilfe-ueber-10-kilometer-durch-die-alpen/) gilt schlechte Sicht durch Nebel, Regen oder Dunkelheit noch als ungelöstes Problem. Ein Roboter, der sich auf sein Gefühl verlassen kann, wäre in solchen Situationen im Vorteil, ebenso bei Aufgaben wie dem Ertasten von Gegenständen bspw. in einer Schublade. „Die Anwendungsmöglichkeiten sind eigentlich endlos“, sagte Jeremy Gob, Pressereferent des DFKI, gegenüber ka-news. Noch handelt es sich aber um Grundlagenforschung: Bis solche Roboter im Alltag oder in Fabriken arbeiten, ist es ein weiter Weg.'
 quellen:
   - name: TU Darmstadt, IAS – The Blind Skateboarder (Primärquelle, Abstract und Video)
@@ -15,10 +15,10 @@ quellen:
     url: https://www.ka-news.de/karlsruhe/freizeit-und-veranstaltungen/skateboardfahrender-roboter-dfki-12-115628778
   - name: shredder.news
     url: https://shredder.news/robot-kickflip/
-  - name: arXiv „Blind Dexterity“ (Vorgängerarbeit, gleiche Gruppe
+  - name: arXiv „Blind Dexterity“ (Vorgängerarbeit, gleiche Gruppe)
     url: https://arxiv.org/pdf/2608.29487
 aufmacher: false
-entwurf: true
+entwurf: false
 ---
 
 Ursprünglich wollte niemand einem Roboter Skateboardfahren beibringen. Der Doktorand Aditya Bhatt, der am Lehrstuhl von Prof. Jan Peters forscht, ging einer anderen Frage nach: Wie kann ein Roboter Gegenstände wahrnehmen, ohne sie zu sehen? Statt einer Kamera nutzt der Roboter nur die Sensoren in seinem eigenen Körper, die die Stellung und Bewegung seiner Gelenke messen.
