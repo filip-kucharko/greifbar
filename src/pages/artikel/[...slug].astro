@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import { marked } from 'marked';
 import Layout from '../../layouts/Layout.astro';
 import Kicker from '../../components/Kicker.astro';
 import { alleArtikel } from '../../lib';
@@ -46,7 +47,7 @@ const mehr = alle.filter((a) => a.data.rubrik === d.rubrik && a.id !== eintrag.i
       {d.einordnung && (
         <aside class="einordnung">
           <h2>Warum das wichtig ist</h2>
-          <p>{d.einordnung}</p>
+          <div set:html={marked.parse(d.einordnung)} />
         </aside>
       )}
 
