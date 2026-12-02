@@ -63,7 +63,7 @@ collections:
       - { label: Bildbeschreibung, name: bildAlt, widget: string, required: false, hint: "Was ist auf dem Bild zu sehen? Erscheint auch als Bildunterschrift." }
       - { label: Bildquelle, name: bildQuelle, widget: string, required: false, hint: "Pflicht bei fremden Bildern, z. B. 'KUKA AG / Pressebild'" }
       - { label: Text, name: body, widget: markdown }
-      - { label: "Warum das wichtig ist", name: einordnung, widget: text, required: false, hint: "Deine Einordnung in 2–3 Sätzen." }
+      - { label: "Warum das wichtig ist", name: einordnung, widget: markdown, required: false, hint: "Deine Einordnung in 2–3 Sätzen. Links und Absätze funktionieren wie im Text." }
       - label: Quellen
         name: quellen
         widget: list
