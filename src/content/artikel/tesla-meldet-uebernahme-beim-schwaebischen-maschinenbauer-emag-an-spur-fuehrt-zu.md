@@ -24,7 +24,7 @@ quellen:
     url: https://www.stuttgarter-nachrichten.de/lokales/goeppingen/uebernahme-beim-kartellamt-beantragt-nun-ist-es-offiziell-tesla-uebernimmt-salacher-emag-79790858.html
   - name: Schwäbische Zeitung (Stellenabbau)
     url: https://www.schwaebische.de/wirtschaft/hunderte-arbeitsplaetze-weg-maschinenbauer-aus-baden-wuerttemberg-in-schwierigkeiten-4085502
-aufmacher: true
+aufmacher: false
 entwurf: false
 ---
 
