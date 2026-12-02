@@ -4,6 +4,7 @@ Aufruf (im Repo-Root, nach `npm ci`):
     python3 scripts/social/render.py public/social/<slug>/paket.json
 
 paket.json: {"slug","rubrik","titel","fakten":[3 Saetze],"hinweis":"","warum":[1-2 Absaetze]}
+Wochenrueckblick: zusaetzlich "nr" (Ausgabe) und "zeitraum" ("30.11.–6.12.2026") -> Titelbild und Story mit DACH-Karte (assets/dach-karte.jpg).
 Ausgabe: 1.jpg-4.jpg und story.jpg im selben Ordner wie paket.json.
 """
 import json, sys, pathlib, shutil
@@ -65,8 +66,37 @@ def kopf(navy=True):
 def page(body, h=1350, tsize=88):
     return f"<html><head><meta charset='utf-8'><style>{CSS.replace('HPX', str(h)+'px').replace('TSIZE', str(tsize))}</style></head><body>{body}</body></html>"
 
+import base64
+KARTE = "data:image/jpeg;base64," + base64.b64encode((pathlib.Path(__file__).resolve().parent / "assets/dach-karte.jpg").read_bytes()).decode()
+
+WR_CSS = """
+.wr{background:rgb(1,31,78);color:#fff;overflow:hidden}
+.wr .karte{position:absolute;left:50%;transform:translateX(-50%);background:url('KARTE') center/contain no-repeat;}
+.wr .kopfzeile{position:relative;z-index:2}
+.wr .wt{font:700 112px/1 'Playfair Display';letter-spacing:-1px}
+.wr .wn{font:600 40px/1.2 'Source Sans 3';color:#b8cde4;margin-top:22px;letter-spacing:.5px}
+.wr .wn b{color:#fff;font-weight:700}
+.wr .ecke{position:absolute;right:64px;bottom:56px;z-index:2;display:flex;align-items:center;gap:14px}
+.wr .ecke svg{width:72px;height:72px}
+.wr .ecke .marke{font:900 50px/1 'Playfair Display';color:#fff}
+.wr .ecke .marke i{font-style:normal;color:#7fa9dc}
+""".replace("KARTE", KARTE)
+
+def wr_titel(a, h):
+    # Titelbild Wochenrueckblick: Karte DACH, oben Titel + Nummer/Zeitraum, Logo unten rechts
+    oben = 120 if h > 1400 else 84
+    karte_top, karte_h = (480, 1150) if h > 1400 else (300, 940)
+    return f"""<style>{WR_CSS}</style><div class='s wr' style='height:{h}px;padding:{oben}px 72px'>
+      <div class='karte' style='top:{karte_top}px;height:{karte_h}px;width:{round(karte_h*1122/1402)}px'></div>
+      <div class='kopfzeile'><div class='wt'>Wochenrückblick</div>
+      <div class='wn'><b>Nr. {a['nr']}</b> · {a['zeitraum']}</div></div>
+      <div class='ecke'>{LOGO}<div class='marke'>Greifbar<i>.</i></div></div></div>"""
+
 def slides(a):
     n = 4
+    if a.get('nr'):
+        rest = slides({**a, 'nr': None})
+        return [(page(wr_titel(a, 1350)), 1350)] + rest[1:4] + [(page(wr_titel(a, 1920), 1920), 1920)]
     s1 = f"""<div class='s navy'>{kopf()}<div class='rubrik'>{a['rubrik']}</div><div class='titel'>{a['titel']}</div>
       <div class='fuss'><span class='claim'>Robotik-Nachrichten aus Deutschland, Österreich und der Schweiz</span><b>→</b></div></div>"""
     s2 = f"""<div class='s hell'>{kopf(False)}<div class='h'>Die Fakten</div><ul>{''.join(f'<li>{x}</li>' for x in a['fakten'])}</ul>
