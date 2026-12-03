@@ -1,0 +1,31 @@
+{
+  "slug": "blinder-skateboarder-roboter-springt-kickflips-ohne-kamera",
+  "rubrik": "Forschung",
+  "titel": "„Blinder Skateboarder“: Roboter springt Kickflips ohne Kamera",
+  "fakten": [
+    "Forscher des DFKI und der TU Darmstadt haben dem humanoiden Roboter Unitree G1 Skateboard-Tricks beigebracht, ganz ohne Kamera.",
+    "Der Roboter nutzt nur Sensoren, die Stellung und Bewegung seiner Gelenke messen; ein neuronales Netz leitet daraus ab, wo sich ein Gegenstand befindet.",
+    "Inzwischen beherrscht er acht Fähigkeiten, darunter Ollie, Shove-it und Kickflip, zuerst in einer Simulation gelernt."
+  ],
+  "hinweis": "Vorgeführt Mitte November in einer Karlsruher Skatehalle",
+  "warum": [
+    "Hinter dem Skateboard steckt eine grundsätzliche Frage: Wie nimmt ein Roboter seine Umgebung wahr, wenn er nichts sieht? Viele Roboter verlassen sich heute auf Kameras. Beim Laufroboter ROAM der ETH Zürich gilt schlechte Sicht durch Nebel, Regen oder Dunkelheit noch als ungelöstes Problem.",
+    "Noch handelt es sich aber um Grundlagenforschung: Bis solche Roboter im Alltag oder in Fabriken arbeiten, ist es ein weiter Weg."
+  ],
+  "linkedin": {
+    "text": "Forscher des DFKI und der TU Darmstadt haben dem humanoiden Roboter Unitree G1 Skateboard-Tricks wie den Kickflip beigebracht, ganz ohne Kamera.\n\n→ der Roboter nutzt nur Sensoren, die Stellung und Bewegung seiner Gelenke messen\n→ ein neuronales Netz leitet aus kleinen Abweichungen der Bewegung ab, wo sich ein Gegenstand befindet\n→ acht Fähigkeiten, darunter Ollie, Shove-it und Kickflip, zuerst in einer Simulation gelernt\n→ Mitte November zeigte der Roboter sein Können in einer Karlsruher Skatehalle\n\nWarum das wichtig ist: Hinter dem Skateboard steckt eine grundsätzliche Frage: Wie nimmt ein Roboter seine Umgebung wahr, wenn er nichts sieht? Noch handelt es sich aber um Grundlagenforschung: Bis solche Roboter im Alltag oder in Fabriken arbeiten, ist es ein weiter Weg.\n\nGanzer Artikel: https://greifbar.eu/artikel/blinder-skateboarder-roboter-springt-kickflips-ohne-kamera/\n\n#Robotik #Forschung #Deutschland",
+    "markieren": ["DFKI", "TU Darmstadt"],
+    "termin": "2026-12-03T12:00"
+  },
+  "instagram": {
+    "caption": "Forscher des DFKI und der TU Darmstadt haben dem humanoiden Roboter Unitree G1 Skateboard-Tricks wie den Kickflip beigebracht, ganz ohne Kamera. Der Roboter „fühlt“ das Brett über die Sensoren in seinen Gelenken. Mehr auf greifbar.eu (Link in der Bio).\n\n#Robotik #Forschung #Deutschland #DFKI #KI",
+    "alt": "Grafik in Navy-Blau mit dem Titel: „Blinder Skateboarder“: Roboter springt Kickflips ohne Kamera",
+    "markieren": ["DFKI", "TU Darmstadt"],
+    "standort": "Karlsruhe",
+    "termin": "2026-12-03T12:00"
+  },
+  "story": {
+    "link": "https://greifbar.eu/artikel/blinder-skateboarder-roboter-springt-kickflips-ohne-kamera/?ref=instagram",
+    "stickerText": "Zum Artikel"
+  }
+}
