@@ -22,8 +22,8 @@
     "termin": "2026-12-04T12:00"
   },
   "instagram": {
-    "caption": "In St. Gallen übernehmen KI-gesteuerte Zweiarm-Roboter von Sereact die Mode-Retouren von BESTSECRET beim Logistiker MS Direct. Die Roboter nehmen die Retouren an, prüfen, falten und sortieren sie. Mehr auf greifbar.eu (Link in der Bio).\n\n#Robotik #Logistik #Schweiz #KI #Retouren",
-    "alt": "Grafik in Navy-Blau mit dem Titel: Wenn der Pullover zurückkommt, wartet der Roboter: KI übernimmt Mode-Retouren in St. Gallen",
+    "caption": "In St. Gallen übernehmen KI-gesteuerte Zweiarm-Roboter von Sereact die Mode-Retouren von BESTSECRET beim Logistiker MS Direct. Die Roboter nehmen die Retouren an, prüfen, falten und sortieren sie. Mehr auf greifbar.eu (Link in der Bio).\n\nFoto: Sereact\n\n#Robotik #Logistik #Schweiz #KI #Retouren",
+    "alt": "Zweiarm-Roboter von Sereact nimmt einen zurückgeschickten Schuh aus einem Paket. Text: Roboter übernehmen Mode-Retouren in St. Gallen",
     "markieren": [
       "Sereact",
       "MS Direct",
@@ -34,6 +34,63 @@
   },
   "story": {
     "link": "https://greifbar.eu/artikel/roboter-falten-retouren-stuttgarter-startup-sereact-startet-live-betrieb-in-st-g/?ref=instagram",
-    "stickerText": "Zum Artikel"
+    "stickerText": "Zum Artikel",
+    "quiz": {
+      "frage": "Wie viele Stationen sind in St. Gallen geplant?",
+      "antworten": [
+        "10",
+        "25",
+        "50"
+      ],
+      "richtig": "25"
+    }
+  },
+  "land": "Schweiz",
+  "post": {
+    "pillen": [
+      "sereact",
+      "MS Direct",
+      "BESTSECRET"
+    ],
+    "schlagzeile": "Roboter übernehmen *Mode-Retouren* in St. Gallen",
+    "unterzeile": "KI-gesteuerte Zweiarm-Roboter prüfen, falten und sortieren zurückgeschickte Kleidung – im Live-Betrieb.",
+    "foto": "/bilder/sereact-bestsecret-msd-photo-1-de.webp",
+    "fotoPos": "38% center",
+    "fotoQuelle": "Sereact",
+    "fotoStatus": "Pressefoto aus der Mitteilung, keine Nutzungsbedingungen angegeben – Anfrage an press@sereact.ai",
+    "folie2": {
+      "kicker": "Warum das schwierig ist",
+      "oben": "Beim Lagern sind Roboter schon weit.\n*Bei Retouren nicht.*",
+      "aussage": "Retouren gelten als *besonders schwer* zu automatisieren.",
+      "text": "Jedes Teil ist anders, weich und oft zerknittert. Deshalb arbeitet jede Station mit zwei Armen.",
+      "kreisPos": "-280px -330px",
+      "kreisZoom": "1500px auto"
+    },
+    "folie3": {
+      "kicker": "So lernen die Roboter",
+      "titel": "Die Stationen bilden eine *Datenfarm*",
+      "punkte": [
+        {
+          "t": "Jede echte Retoure liefert Daten",
+          "d": "Die KI-Software Cortex von Sereact lernt laufend daraus."
+        },
+        {
+          "t": "Probleme werden simuliert",
+          "d": "Tausendfach, mit anderen Materialien, Verpackungen und Licht."
+        },
+        {
+          "t": "Update nach Tagen statt Wochen",
+          "d": "Das verbesserte Modell geht zurück an die Stationen."
+        }
+      ]
+    },
+    "folie4": {
+      "kicker": "Der Plan",
+      "zahl": "25",
+      "zahlText": "Stationen sind geplant – St. Gallen ist die erste Stufe.",
+      "zahl2": "116 Mio.",
+      "zahl2Einheit": "US-Dollar",
+      "zahl2Text": "hat Sereact zuletzt in einer Series-B-Runde eingesammelt."
+    }
   }
 }

@@ -68,3 +68,7 @@ python3 scripts/social/render.py public/social/<slug>/paket.json
 
 Ergebnis: `1.jpg`–`4.jpg` (Instagram-Karussell, 1080 × 1350) und `story.jpg` (1080 × 1920),
 online unter `https://greifbar.eu/social/<slug>/`.
+
+Design seit 4.12.2026: Foto mit Firmen-Pillen und Schlagzeile, Einordnung, drei Punkte, Zahlen.
+Die Folientexte stehen in `paket.json` unter `post` (Felder siehe Kopf von `scripts/social/render.py`),
+`*Wort*` wird hellblau hervorgehoben. Pakete ohne `post` werden aus den alten Feldern erzeugt.

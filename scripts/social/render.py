@@ -3,20 +3,30 @@
 Aufruf (im Repo-Root, nach `npm ci`):
     python3 scripts/social/render.py public/social/<slug>/paket.json
 
-paket.json: {"slug","rubrik","titel","fakten":[3 Saetze],"hinweis":"","warum":[1-2 Absaetze]}
-Wochenrueckblick: zusaetzlich "nr" (Ausgabe) und "zeitraum" ("30.11.–6.12.2026") -> Titelbild und Story mit DACH-Karte (assets/dach-karte.jpg).
+Design (ab 4.12.2026): Foto oben, Firmen-Pillen, Schlagzeile mit hervorgehobenem Wort,
+Folie 2 Einordnung, Folie 3 drei Punkte, Folie 4 Zahlen + Hinweis auf greifbar.eu.
+Inhalt kommt aus paket.json -> "post" (siehe claude/social-pakete-regeln.md im Projekt).
+*Wort* in Texten wird hellblau hervorgehoben.
+Fehlt "post", wird er aus den alten Feldern (titel, fakten, warum) abgeleitet.
+Wochenrueckblick: zusaetzlich "nr" und "zeitraum" -> Titel und Story mit DACH-Karte.
 Ausgabe: 1.jpg-4.jpg und story.jpg im selben Ordner wie paket.json.
 """
-import json, sys, pathlib, shutil
+import base64, html, io, json, pathlib, re, shutil, sys
 from playwright.sync_api import sync_playwright
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
+HIER = pathlib.Path(__file__).resolve().parent
 FS = REPO / "node_modules/@fontsource"
 LOGO = (REPO / "public/logo/greifbar-zeichen-weiss.svg").read_text()
-LOGO_NAVY = LOGO.replace("#ffffff", "#173a63").replace('fill="#173a63" stroke="#173a63"', 'fill="#f4f1ec" stroke="#173a63"')
+HL = "#8fc1ff"   # Hervorhebung
+BG = "#0f2742"   # Hintergrund
 
-def ff(fam, file, w, style="normal"):
-    return f"@font-face{{font-family:'{fam}';src:url('file://{FS}/{file}');font-weight:{w};font-style:{style}}}"
+def b64(p, mime):
+    return f"data:{mime};base64," + base64.b64encode(pathlib.Path(p).read_bytes()).decode()
+
+# Schriften als data:-URL einbetten (file://-URLs laedt Chrome aus set_content nicht)
+def ff(fam, file, w):
+    return f"@font-face{{font-family:'{fam}';src:url({b64(FS / file, 'font/woff2')}) format('woff2');font-weight:{w}}}"
 
 FONTS = "".join([
     ff("Playfair Display", "playfair-display/files/playfair-display-latin-700-normal.woff2", 700),
@@ -24,112 +34,225 @@ FONTS = "".join([
     ff("Source Sans 3", "source-sans-3/files/source-sans-3-latin-400-normal.woff2", 400),
     ff("Source Sans 3", "source-sans-3/files/source-sans-3-latin-600-normal.woff2", 600),
     ff("Source Sans 3", "source-sans-3/files/source-sans-3-latin-700-normal.woff2", 700),
-    ff("Newsreader", "newsreader/files/newsreader-latin-400-normal.woff2", 400),
 ])
 
-CSS = FONTS + """
-*{margin:0;padding:0;box-sizing:border-box}
-body{width:1080px;height:HPX;overflow:hidden}
-.s{width:1080px;height:HPX;padding:84px 88px;display:flex;flex-direction:column;position:relative}
-.navy{background:#173a63;color:#fff}
-.hell{background:#f4f1ec;color:#141414}
-.kopf{display:flex;align-items:center;gap:18px}
-.kopf svg{width:84px;height:84px}
-.marke{font:900 54px/1 'Playfair Display';letter-spacing:-.5px}
-.marke i{font-style:normal;color:#7fa9dc}
-.hell .marke i{color:#173a63}
-.rubrik{font:700 30px/1 'Source Sans 3';letter-spacing:5px;text-transform:uppercase;color:#7fa9dc;margin-top:auto}
-.hell .rubrik{color:#173a63}
-.titel{font:700 TSIZEpx/1.12 'Playfair Display';margin-top:28px}
-.fuss{margin-top:56px;display:flex;justify-content:space-between;align-items:flex-end;font:600 28px/1.3 'Source Sans 3';color:#b8cde4}
-.fuss b{font:700 44px/1 'Source Sans 3';color:#fff}
-.h{font:700 30px/1 'Source Sans 3';letter-spacing:5px;text-transform:uppercase;color:#173a63;border-top:6px solid #173a63;padding-top:28px;margin-top:64px}
-ul{list-style:none;margin-top:40px}
-li{font:400 42px/1.32 'Newsreader';padding-left:56px;position:relative;margin-bottom:34px}
-li:before{content:'→';position:absolute;left:0;font:700 40px/1.3 'Source Sans 3';color:#173a63}
-p.t{font:400 43px/1.38 'Newsreader';margin-top:40px}
-p.t+p.t{margin-top:26px}
-.hinweis{margin-top:auto;font:600 26px/1.3 'Source Sans 3';color:#5b6573}
-.seite{position:absolute;right:88px;bottom:72px;font:600 26px/1 'Source Sans 3';color:#5b6573}
-.navy .seite{color:#b8cde4}
-.cta{margin:auto 0;text-align:left}
-.cta .k{font:700 30px/1 'Source Sans 3';letter-spacing:5px;text-transform:uppercase;color:#7fa9dc}
-.cta .g{font:700 92px/1.08 'Playfair Display';margin-top:30px}
-.cta .l{font:600 40px/1.3 'Source Sans 3';color:#b8cde4;margin-top:36px}
-.claim{font:400 30px/1.35 'Newsreader';font-style:normal;color:#b8cde4;max-width:760px}
-.story{padding:150px 88px 520px}
+def foto_url(pfad):
+    """Artikelbild (/bilder/...) als JPEG-data-URL, max. 2000 px breit."""
+    if not pfad:
+        return ""
+    p = REPO / "public" / pfad.lstrip("/")
+    if not p.exists():
+        print("Foto nicht gefunden:", p)
+        return ""
+    from PIL import Image
+    im = Image.open(p).convert("RGB")
+    if im.width > 2000:
+        im = im.resize((2000, round(im.height * 2000 / im.width)))
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=90)
+    return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+
+def t(s):
+    """Text escapen, *Wort* hervorheben."""
+    s = html.escape(s or "", quote=False)
+    s = re.sub(r"\*(.+?)\*", r"<span class='hl'>\1</span>", s)
+    s = re.sub(r"\b(St|Nr|Dr|Prof|Mio|Mrd)\. ", r"\1.&nbsp;", s)
+    return s.replace("\n", "<br>")
+
+CSS = FONTS + f"""
+*{{margin:0;padding:0;box-sizing:border-box}}
+body{{width:1080px;overflow:hidden;background:{BG}}}
+.s{{width:1080px;position:relative;overflow:hidden;background:{BG};color:#fff;font-family:'Source Sans 3'}}
+.foto{{position:absolute;inset:0 0 auto 0;background-size:cover;background-repeat:no-repeat}}
+.verlauf{{position:absolute;left:0;right:0;background:linear-gradient(180deg,rgba(15,39,66,0) 0%,rgba(15,39,66,.85) 55%,{BG} 100%)}}
+.ohnefoto{{position:absolute;inset:0;background:radial-gradient(circle at 85% 10%,#24548c 0%,rgba(36,84,140,0) 55%),{BG}}}
+.ohnefoto svg{{position:absolute;right:-120px;top:60px;width:760px;height:760px;opacity:.07}}
+.pille{{position:absolute;left:64px;top:60px;right:64px;z-index:3;display:flex;flex-wrap:wrap;gap:12px}}
+.pille span{{background:#fff;color:{BG};font:700 30px/1 'Source Sans 3';padding:16px 24px;border-radius:14px}}
+.unten{{position:absolute;left:64px;right:64px;z-index:3}}
+.hl{{color:{HL}}}
+h1{{font:900 HPXpx/1.02 'Playfair Display';letter-spacing:-1px;margin-top:22px}}
+.sub{{font:600 38px/1.3 'Source Sans 3';color:#d6e4f3;margin-top:26px}}
+.leiste{{display:flex;justify-content:space-between;align-items:center;margin-top:44px;padding-top:28px;border-top:2px solid rgba(255,255,255,.18)}}
+.marke{{display:flex;align-items:center;gap:14px;font:900 44px/1 'Playfair Display'}}
+.marke svg{{width:58px;height:58px}}
+.marke i{{font-style:normal;color:{HL}}}
+.wisch{{font:700 30px/1 'Source Sans 3';color:{BG};background:{HL};padding:14px 22px;border-radius:40px}}
+.seite{{font:600 28px/1 'Source Sans 3';color:#9fb6d0}}
+.k{{font:700 30px/1.3 'Source Sans 3';letter-spacing:5px;text-transform:uppercase;color:{HL}}}
+.gross{{font:900 84px/1.06 'Playfair Display';letter-spacing:-.5px;margin-top:30px}}
+.txt{{font:400 42px/1.38 'Source Sans 3';color:#d6e4f3;margin-top:34px}}
+.oben{{position:absolute;left:64px;top:110px;font:700 46px/1.25 'Source Sans 3';color:#fff}}
+.kreis{{position:absolute;right:-60px;top:70px;width:520px;height:520px;border-radius:50%;border:8px solid {HL};background-size:cover;background-repeat:no-repeat;z-index:2}}
+.schritte{{margin-top:70px;display:flex;flex-direction:column;gap:22px}}
+.schritt{{display:flex;gap:28px;align-items:center;min-height:200px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.12);border-radius:22px;padding:26px 30px}}
+.nr{{flex:none;width:72px;height:72px;border-radius:50%;background:{HL};color:{BG};font:900 40px/72px 'Playfair Display';text-align:center}}
+.schritt div{{font:600 38px/1.28 'Source Sans 3'}}
+.schritt small{{display:block;font:400 30px/1.3 'Source Sans 3';color:#b8cde4;margin-top:4px}}
+.zahl{{font:900 ZPXpx/0.9 'Playfair Display';color:{HL};letter-spacing:-4px;margin:40px 0 34px}}
+.zahl2{{font:900 96px/1 'Playfair Display';color:#fff}}
+.zahl2 small{{font-size:60px}}
+.trenn{{height:2px;background:rgba(255,255,255,.18);margin:48px 0}}
+.cta{{margin-top:36px;background:#fff;color:{BG};border-radius:22px;padding:30px 34px;font:700 40px/1.2 'Source Sans 3'}}
+.cta small{{display:block;font:600 30px/1.3 'Source Sans 3';color:#5b6573;margin-top:6px}}
+.fuss{{position:absolute;left:64px;right:64px;bottom:56px}}
+.quelle{{position:absolute;right:24px;z-index:4;font:600 20px/1 'Source Sans 3';color:rgba(255,255,255,.75);text-shadow:0 1px 3px rgba(0,0,0,.6)}}
 """
 
-def kopf(navy=True):
-    return f"<div class='kopf'>{LOGO if navy else LOGO_NAVY}<div class='marke'>Greifbar<i>.</i></div></div>"
+def page(body, h, hpx=92, zpx=230):
+    css = CSS.replace("HPXpx", f"{hpx}px").replace("ZPXpx", f"{zpx}px")
+    return f"<html><head><meta charset='utf-8'><style>{css}</style></head><body style='height:{h}px'>{body}</body></html>"
 
-def page(body, h=1350, tsize=88):
-    return f"<html><head><meta charset='utf-8'><style>{CSS.replace('HPX', str(h)+'px').replace('TSIZE', str(tsize))}</style></head><body>{body}</body></html>"
+def leiste(rechts=""):
+    return f"<div class='leiste'><div class='marke'>{LOGO}<span>Greifbar<i>.</i></span></div>{rechts}</div>"
 
-import base64
-KARTE = "data:image/jpeg;base64," + base64.b64encode((pathlib.Path(__file__).resolve().parent / "assets/dach-karte.jpg").read_bytes()).decode()
+def schlagzeilen_groesse(s):
+    n = len(re.sub(r"\*", "", s))
+    return 92 if n <= 50 else 84 if n <= 64 else 76 if n <= 80 else 68
 
-WR_CSS = """
-.wr{background:rgb(1,31,78);color:#fff;overflow:hidden}
-.wr .karte{position:absolute;left:50%;transform:translateX(-50%);background:url('KARTE') center/contain no-repeat;}
-.wr .kopfzeile{position:relative;z-index:2}
-.wr .wt{font:700 112px/1 'Playfair Display';letter-spacing:-1px}
-.wr .wn{font:600 40px/1.2 'Source Sans 3';color:#b8cde4;margin-top:22px;letter-spacing:.5px}
-.wr .wn b{color:#fff;font-weight:700}
-.wr .ecke{position:absolute;right:64px;bottom:56px;z-index:2;display:flex;align-items:center;gap:14px}
-.wr .ecke svg{width:72px;height:72px}
-.wr .ecke .marke{font:900 50px/1 'Playfair Display';color:#fff}
-.wr .ecke .marke i{font-style:normal;color:#7fa9dc}
-""".replace("KARTE", KARTE)
+# ---------- Inhalt ----------
+
+def post_aus_alt(a):
+    """Fuer alte paket.json ohne 'post'."""
+    f = a.get("fakten", [])
+    w = a.get("warum", [])
+    return {
+        "pillen": [], "schlagzeile": a["titel"], "unterzeile": f[0] if f else "",
+        "foto": "", "fotoQuelle": "",
+        "folie2": {"kicker": "Warum das wichtig ist", "aussage": "", "text": " ".join(w)},
+        "folie3": {"kicker": "Die Fakten", "titel": "", "punkte": [{"t": x, "d": ""} for x in f[:3]]},
+        "folie4": {},
+    }
+
+def folie1(p, a, foto, h):
+    story = h > 1400
+    fh = 1100 if story else 820
+    kicker = " · ".join(x for x in [a.get("rubrik", ""), a.get("land", "")] if x)
+    pillen = "".join(f"<span>{t(x)}</span>" for x in p.get("pillen", [])[:3])
+    if foto:
+        hinter = (f"<div class='foto' style=\"height:{fh}px;background-image:url('{foto}');background-position:{p.get('fotoPos','center')}\"></div>"
+                  f"<div class='verlauf' style='top:{fh-420}px;height:420px'></div>")
+        if p.get("fotoQuelle"):
+            hinter += f"<div class='quelle' style='top:22px'>Foto: {t(p['fotoQuelle'])}</div>"
+    else:
+        hinter = f"<div class='ohnefoto'>{LOGO}</div>"
+    unten = "bottom:430px" if story else "bottom:56px"
+    rechts = "" if story else "<span class='wisch'>Wischen →</span>"
+    return f"""<div class='s' style='height:{h}px'>{hinter}
+      <div class='pille'>{pillen}</div>
+      <div class='unten' style='{unten}'>
+        <div class='k'>{t(kicker)}</div>
+        <h1>{t(p['schlagzeile'])}</h1>
+        <div class='sub'>{t(p.get('unterzeile',''))}</div>
+        {leiste(rechts)}
+      </div></div>"""
+
+def folie2(p, foto):
+    f = p.get("folie2", {})
+    kreis = ""
+    if foto:
+        kreis = f"<div class='kreis' style=\"background-image:url('{foto}');background-position:{f.get('kreisPos', p.get('fotoPos','center'))};background-size:{f.get('kreisZoom','cover')}\"></div>"
+    oben = f"<div class='oben' style='width:{500 if foto else 950}px'>{t(f['oben'])}</div>" if f.get("oben") else ""
+    aussage = f"<div class='gross'>{t(f['aussage'])}</div>" if f.get("aussage") else ""
+    top = 640 if (foto or f.get("oben")) else 300
+    return f"""<div class='s' style='height:1350px'>{kreis}{oben}
+      <div style='position:absolute;left:64px;right:64px;top:{top}px'>
+        <div class='k'>{t(f.get('kicker','Warum das wichtig ist'))}</div>
+        {aussage}
+        <div class='txt'>{t(f.get('text',''))}</div>
+      </div>
+      <div class='fuss'>{leiste("<span class='seite'>2/4</span>")}</div></div>"""
+
+def folie3(p):
+    f = p.get("folie3", {})
+    titel = f"<div class='gross' style='font-size:76px'>{t(f['titel'])}</div>" if f.get("titel") else ""
+    punkte = "".join(
+        f"<div class='schritt'><span class='nr'>{i+1}</span><div>{t(x.get('t',''))}"
+        + (f"<small>{t(x['d'])}</small>" if x.get("d") else "") + "</div></div>"
+        for i, x in enumerate(f.get("punkte", [])[:3]))
+    return f"""<div class='s' style='height:1350px;padding:84px 64px'>
+      <div class='k'>{t(f.get('kicker','Die Fakten'))}</div>{titel}
+      <div class='schritte'>{punkte}</div>
+      <div class='fuss'>{leiste("<span class='seite'>3/4</span>")}</div></div>"""
+
+def folie4(p):
+    f = p.get("folie4", {}) or {}
+    teile = []
+    if f.get("zahl"):
+        teile.append(f"<div class='zahl'>{t(f['zahl'])}</div><div class='gross' style='margin-top:0;font-size:66px'>{t(f.get('zahlText',''))}</div>")
+    if f.get("zahl2"):
+        if teile:
+            teile.append("<div class='trenn'></div>")
+        einheit = f" <small>{t(f['zahl2Einheit'])}</small>" if f.get("zahl2Einheit") else ""
+        teile.append(f"<div class='zahl2'>{t(f['zahl2'])}{einheit}</div><div class='txt' style='margin-top:14px'>{t(f.get('zahl2Text',''))}</div>")
+    if not teile:
+        teile.append("<div class='gross' style='margin-top:120px'>Mehr Robotik aus Deutschland, Österreich und der <span class='hl'>Schweiz</span>.</div>")
+    zpx = 230 if len(f.get("zahl", "")) <= 4 else 150
+    return f"""<div class='s' style='height:1350px;padding:84px 64px'>
+      <div class='k'>{t(f.get('kicker','Mehr lesen'))}</div>
+      {''.join(teile)}
+      <div class='cta'>Ganzer Artikel auf greifbar.eu<small>Link in der Bio</small></div>
+      <div class='fuss'>{leiste("<span class='seite'>4/4</span>")}</div></div>""", zpx
+
+# ---------- Wochenrueckblick (Karte) ----------
+
+KARTE = b64(HIER / "assets/dach-karte.jpg", "image/jpeg")
+WR_CSS = f"""
+.wr{{background:rgb(1,31,78);color:#fff;overflow:hidden}}
+.wr .karte{{position:absolute;left:50%;transform:translateX(-50%);background:url('{KARTE}') center/contain no-repeat}}
+.wr .kopfzeile{{position:relative;z-index:2}}
+.wr .wt{{font:700 112px/1 'Playfair Display';letter-spacing:-1px}}
+.wr .wn{{font:600 40px/1.2 'Source Sans 3';color:#b8cde4;margin-top:22px;letter-spacing:.5px}}
+.wr .wn b{{color:#fff;font-weight:700}}
+.wr .ecke{{position:absolute;right:64px;bottom:56px;z-index:2;display:flex;align-items:center;gap:14px}}
+.wr .ecke svg{{width:72px;height:72px}}
+.wr .ecke .m{{font:900 50px/1 'Playfair Display';color:#fff}}
+.wr .ecke .m i{{font-style:normal;color:#7fa9dc}}
+"""
 
 def wr_titel(a, h):
-    # Titelbild Wochenrueckblick: Karte DACH, oben Titel + Nummer/Zeitraum, Logo unten rechts
     oben = 120 if h > 1400 else 84
     karte_top, karte_h = (480, 1150) if h > 1400 else (300, 940)
     return f"""<style>{WR_CSS}</style><div class='s wr' style='height:{h}px;padding:{oben}px 72px'>
       <div class='karte' style='top:{karte_top}px;height:{karte_h}px;width:{round(karte_h*1122/1402)}px'></div>
       <div class='kopfzeile'><div class='wt'>Wochenrückblick</div>
       <div class='wn'><b>Nr. {a['nr']}</b> · {a['zeitraum']}</div></div>
-      <div class='ecke'>{LOGO}<div class='marke'>Greifbar<i>.</i></div></div></div>"""
+      <div class='ecke'>{LOGO}<div class='m'>Greifbar<i>.</i></div></div></div>"""
+
+# ---------- Ablauf ----------
 
 def slides(a):
-    n = 4
-    if a.get('nr'):
-        rest = slides({**a, 'nr': None})
-        return [(page(wr_titel(a, 1350)), 1350)] + rest[1:4] + [(page(wr_titel(a, 1920), 1920), 1920)]
-    s1 = f"""<div class='s navy'>{kopf()}<div class='rubrik'>{a['rubrik']}</div><div class='titel'>{a['titel']}</div>
-      <div class='fuss'><span class='claim'>Robotik-Nachrichten aus Deutschland, Österreich und der Schweiz</span><b>→</b></div></div>"""
-    s2 = f"""<div class='s hell'>{kopf(False)}<div class='h'>Die Fakten</div><ul>{''.join(f'<li>{x}</li>' for x in a['fakten'])}</ul>
-      <div class='hinweis'>{a.get('hinweis','')}</div><div class='seite'>2/{n}</div></div>"""
-    s3 = f"""<div class='s hell'>{kopf(False)}<div class='h'>Warum das wichtig ist</div>{''.join(f"<p class='t'>{x}</p>" for x in a['warum'])}
-      <div class='hinweis'></div><div class='seite'>3/{n}</div></div>"""
-    s4 = f"""<div class='s navy'>{kopf()}<div class='cta'><div class='k'>Ganzer Artikel</div><div class='g'>greifbar.eu</div>
-      <div class='l'>Link in der Bio</div></div><div class='claim'>Robotik-Nachrichten aus Deutschland, Österreich und der Schweiz</div><div class='seite'>4/{n}</div></div>"""
-    story = f"""<div class='s navy story' style='height:1920px'>{kopf()}<div class='rubrik'>{a['rubrik']}</div><div class='titel'>{a['titel']}</div>
-      <div class='fuss'><span class='claim'>Neu auf greifbar.eu</span></div></div>"""
-    return [(page(s1, tsize=a.get('tsize', 88)), 1350), (page(s2), 1350), (page(s3), 1350), (page(s4), 1350), (page(story, 1920, a.get('tsize', 88)), 1920)]
-
-def titelgroesse(t):
-    n = len(t)
-    return 90 if n <= 70 else 82 if n <= 90 else 76 if n <= 110 else 70
+    p = a.get("post") or post_aus_alt(a)
+    foto = foto_url(p.get("foto", ""))
+    hpx = p.get("schlagzeilenGroesse") or schlagzeilen_groesse(p["schlagzeile"])
+    s4, zpx = folie4(p)
+    if a.get("nr"):
+        erste, story = page(wr_titel(a, 1350), 1350), page(wr_titel(a, 1920), 1920)
+    else:
+        erste, story = page(folie1(p, a, foto, 1350), 1350, hpx), page(folie1(p, a, foto, 1920), 1920, hpx)
+    return [(erste, 1350), (page(folie2(p, foto), 1350), 1350), (page(folie3(p), 1350), 1350),
+            (page(s4, 1350, zpx=zpx), 1350), (story, 1920)]
 
 def browser(p):
     chrome = shutil.which("google-chrome") or shutil.which("chromium")
     return p.chromium.launch(executable_path=chrome) if chrome else p.chromium.launch()
 
-paket_pfad = pathlib.Path(sys.argv[1]).resolve()
-a = json.loads(paket_pfad.read_text())
-a.setdefault("tsize", titelgroesse(a["titel"]))
-out = paket_pfad.parent
-with sync_playwright() as p:
-    b = browser(p)
-    for i, (html, h) in enumerate(slides(a)):
-        pg = b.new_page(viewport={"width": 1080, "height": h})
-        pg.set_content(html)
-        pg.evaluate("document.fonts.ready")
-        pg.wait_for_timeout(200)
-        name = f"{i+1}.jpg" if i < 4 else "story.jpg"
-        pg.screenshot(path=str(out / name), type="jpeg", quality=92)
-        pg.close()
-    b.close()
-print("ok:", out)
+if __name__ == "__main__":
+    paket_pfad = pathlib.Path(sys.argv[1]).resolve()
+    a = json.loads(paket_pfad.read_text())
+    out = paket_pfad.parent
+    with sync_playwright() as pw:
+        b = browser(pw)
+        for i, (doc, h) in enumerate(slides(a)):
+            pg = b.new_page(viewport={"width": 1080, "height": h})
+            pg.set_content(doc)
+            pg.evaluate("document.fonts.ready")
+            ok = pg.evaluate("[...document.fonts].every(f => f.status === 'loaded' || f.status === 'unloaded')")
+            if not ok:
+                print("WARNUNG: Schrift nicht geladen")
+            pg.wait_for_timeout(200)
+            name = f"{i+1}.jpg" if i < 4 else "story.jpg"
+            pg.screenshot(path=str(out / name), type="jpeg", quality=92)
+            pg.close()
+        b.close()
+    print("ok:", out)
