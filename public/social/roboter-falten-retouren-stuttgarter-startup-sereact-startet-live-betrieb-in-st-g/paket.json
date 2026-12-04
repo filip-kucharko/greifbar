@@ -34,16 +34,7 @@
   },
   "story": {
     "link": "https://greifbar.eu/artikel/roboter-falten-retouren-stuttgarter-startup-sereact-startet-live-betrieb-in-st-g/?ref=instagram",
-    "stickerText": "Zum Artikel",
-    "quiz": {
-      "frage": "Wie viele Stationen sind in St. Gallen geplant?",
-      "antworten": [
-        "10",
-        "25",
-        "50"
-      ],
-      "richtig": "25"
-    }
+    "stickerText": "Zum Artikel"
   },
   "land": "Schweiz",
   "post": {
