@@ -1,0 +1,39 @@
+{
+  "slug": "roboter-falten-retouren-stuttgarter-startup-sereact-startet-live-betrieb-in-st-g",
+  "rubrik": "Logistik",
+  "titel": "Wenn der Pullover zurückkommt, wartet der Roboter: KI übernimmt Mode-Retouren in St. Gallen",
+  "fakten": [
+    "In St. Gallen übernehmen KI-gesteuerte Zweiarm-Roboter von Sereact im Live-Betrieb die Retouren des Modehändlers BESTSECRET beim Logistiker MS Direct.",
+    "Die Roboter nehmen die Retouren an, prüfen, falten und sortieren sie.",
+    "Jede echte Retoure liefert Daten, aus denen die KI-Software Cortex von Sereact laufend lernt."
+  ],
+  "hinweis": "Erste Stufe eines geplanten Ausbaus auf 25 Stationen",
+  "warum": [
+    "Beim Lagern und Kommissionieren sind Roboter schon weit, wie etwa das Lagersystem von Hellmann und Exotec bei Siemens zeigt. Retouren gelten dagegen als besonders schwer zu automatisieren. Jedes Teil ist anders, weich und oft zerknittert.",
+    "Offen bleibt allerdings, wie viele Retouren eine Station tatsächlich schafft und wie viel Arbeit weiterhin Menschen übernehmen. Das Ziel ist vollständige Autonomie, erreicht ist sie noch nicht."
+  ],
+  "linkedin": {
+    "text": "In St. Gallen bearbeiten KI-gesteuerte Zweiarm-Roboter zurückgeschickte Kleidung im Live-Betrieb.\n\n→ eingesetzt vom Stuttgarter Robotik-Startup Sereact, dem Schweizer Logistiker MS Direct und dem Modehändler BESTSECRET\n→ die Roboter nehmen die Retouren an, prüfen, falten und sortieren sie\n→ jede echte Retoure liefert Daten, aus denen die KI-Software Cortex von Sereact laufend lernt\n→ es ist die erste Stufe eines geplanten Ausbaus auf 25 Stationen\n\nWarum das wichtig ist: Beim Lagern und Kommissionieren sind Roboter schon weit, wie etwa das Lagersystem von Hellmann und Exotec bei Siemens zeigt. Retouren gelten dagegen als besonders schwer zu automatisieren. Jedes Teil ist anders, weich und oft zerknittert.\n\nGanzer Artikel: https://greifbar.eu/artikel/roboter-falten-retouren-stuttgarter-startup-sereact-startet-live-betrieb-in-st-g/\n\n#Robotik #Logistik #Schweiz",
+    "markieren": [
+      "Sereact",
+      "MS Direct",
+      "BESTSECRET"
+    ],
+    "termin": "2026-12-04T12:00"
+  },
+  "instagram": {
+    "caption": "In St. Gallen übernehmen KI-gesteuerte Zweiarm-Roboter von Sereact die Mode-Retouren von BESTSECRET beim Logistiker MS Direct. Die Roboter nehmen die Retouren an, prüfen, falten und sortieren sie. Mehr auf greifbar.eu (Link in der Bio).\n\n#Robotik #Logistik #Schweiz #KI #Retouren",
+    "alt": "Grafik in Navy-Blau mit dem Titel: Wenn der Pullover zurückkommt, wartet der Roboter: KI übernimmt Mode-Retouren in St. Gallen",
+    "markieren": [
+      "Sereact",
+      "MS Direct",
+      "BESTSECRET"
+    ],
+    "standort": "St. Gallen",
+    "termin": "2026-12-04T12:00"
+  },
+  "story": {
+    "link": "https://greifbar.eu/artikel/roboter-falten-retouren-stuttgarter-startup-sereact-startet-live-betrieb-in-st-g/?ref=instagram",
+    "stickerText": "Zum Artikel"
+  }
+}
