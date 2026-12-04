@@ -17,7 +17,7 @@ from playwright.sync_api import sync_playwright
 REPO = pathlib.Path(__file__).resolve().parents[2]
 HIER = pathlib.Path(__file__).resolve().parent
 FS = REPO / "node_modules/@fontsource"
-LOGO = (REPO / "public/logo/greifbar-zeichen-weiss.svg").read_text()
+LOGO = (REPO / "public/logo/greifbar-zeichen-weiss.svg").read_text().replace("#ffffff", "currentColor").replace("#173a63", "var(--bg)")
 HL = "#8fc1ff"   # Hervorhebung
 BG = "#0f2742"   # Hintergrund
 
@@ -59,49 +59,59 @@ def t(s):
     s = re.sub(r"\b(St|Nr|Dr|Prof|Mio|Mrd)\. ", r"\1.&nbsp;", s)
     return s.replace("\n", "<br>")
 
-CSS = FONTS + f"""
-*{{margin:0;padding:0;box-sizing:border-box}}
-body{{width:1080px;overflow:hidden;background:{BG}}}
-.s{{width:1080px;position:relative;overflow:hidden;background:{BG};color:#fff;font-family:'Source Sans 3'}}
-.foto{{position:absolute;inset:0 0 auto 0;background-size:cover;background-repeat:no-repeat}}
-.verlauf{{position:absolute;left:0;right:0;background:linear-gradient(180deg,rgba(15,39,66,0) 0%,rgba(15,39,66,.85) 55%,{BG} 100%)}}
-.ohnefoto{{position:absolute;inset:0;background:radial-gradient(circle at 85% 10%,#24548c 0%,rgba(36,84,140,0) 55%),{BG}}}
-.ohnefoto svg{{position:absolute;right:-120px;top:60px;width:760px;height:760px;opacity:.07}}
-.pille{{position:absolute;left:64px;top:60px;right:64px;z-index:3;display:flex;flex-wrap:wrap;gap:12px}}
-.pille span{{background:#fff;color:{BG};font:700 30px/1 'Source Sans 3';padding:16px 24px;border-radius:14px}}
-.unten{{position:absolute;left:64px;right:64px;z-index:3}}
-.hl{{color:{HL}}}
-h1{{font:900 HPXpx/1.02 'Playfair Display';letter-spacing:-1px;margin-top:22px}}
-.sub{{font:600 38px/1.3 'Source Sans 3';color:#d6e4f3;margin-top:26px}}
-.leiste{{display:flex;justify-content:space-between;align-items:center;margin-top:44px;padding-top:28px;border-top:2px solid rgba(255,255,255,.18)}}
-.marke{{display:flex;align-items:center;gap:14px;font:900 44px/1 'Playfair Display'}}
-.marke svg{{width:58px;height:58px}}
-.marke i{{font-style:normal;color:{HL}}}
-.wisch{{font:700 30px/1 'Source Sans 3';color:{BG};background:{HL};padding:14px 22px;border-radius:40px}}
-.seite{{font:600 28px/1 'Source Sans 3';color:#9fb6d0}}
-.k{{font:700 30px/1.3 'Source Sans 3';letter-spacing:5px;text-transform:uppercase;color:{HL}}}
-.gross{{font:900 84px/1.06 'Playfair Display';letter-spacing:-.5px;margin-top:30px}}
-.txt{{font:400 42px/1.38 'Source Sans 3';color:#d6e4f3;margin-top:34px}}
-.oben{{position:absolute;left:64px;top:110px;font:700 46px/1.25 'Source Sans 3';color:#fff}}
-.kreis{{position:absolute;right:-60px;top:70px;width:520px;height:520px;border-radius:50%;border:8px solid {HL};background-size:cover;background-repeat:no-repeat;z-index:2}}
-.schritte{{margin-top:70px;display:flex;flex-direction:column;gap:22px}}
-.schritt{{display:flex;gap:28px;align-items:center;min-height:200px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.12);border-radius:22px;padding:26px 30px}}
-.nr{{flex:none;width:72px;height:72px;border-radius:50%;background:{HL};color:{BG};font:900 40px/72px 'Playfair Display';text-align:center}}
-.schritt div{{font:600 38px/1.28 'Source Sans 3'}}
-.schritt small{{display:block;font:400 30px/1.3 'Source Sans 3';color:#b8cde4;margin-top:4px}}
-.zahl{{font:900 ZPXpx/0.9 'Playfair Display';color:{HL};letter-spacing:-4px;margin:40px 0 34px}}
-.zahl2{{font:900 96px/1 'Playfair Display';color:#fff}}
-.zahl2 small{{font-size:60px}}
-.trenn{{height:2px;background:rgba(255,255,255,.18);margin:48px 0}}
-.cta{{margin-top:36px;background:#fff;color:{BG};border-radius:22px;padding:30px 34px;font:700 40px/1.2 'Source Sans 3'}}
-.cta small{{display:block;font:600 30px/1.3 'Source Sans 3';color:#5b6573;margin-top:6px}}
-.fuss{{position:absolute;left:64px;right:64px;bottom:56px}}
-.quelle{{position:absolute;right:24px;z-index:4;font:600 20px/1 'Source Sans 3';color:rgba(255,255,255,.75);text-shadow:0 1px 3px rgba(0,0,0,.6)}}
+CSS = FONTS + """
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;overflow:hidden;background:var(--bg)}
+.nacht,.vollbild{--bg:#0f2742;--fg:#fff;--titel:#fff;--mute:#d6e4f3;--mute2:#9fb6d0;--hl:#8fc1ff;--hlfg:#0f2742;--rule:rgba(255,255,255,.18);--box:rgba(255,255,255,.07);--boxb:rgba(255,255,255,.12);--ctabg:#fff;--ctafg:#0f2742;--pbg:#fff;--pfg:#0f2742}
+.hell{--bg:#f4f1ec;--fg:#141414;--titel:#0f2742;--mute:#1f2a38;--mute2:#4a5566;--hl:#1d5aa8;--hlfg:#fff;--rule:rgba(23,58,99,.2);--box:#fff;--boxb:rgba(23,58,99,.12);--ctabg:#173a63;--ctafg:#fff;--pbg:#173a63;--pfg:#fff}
+.s{width:1080px;position:relative;overflow:hidden;background:var(--bg);color:var(--fg);font-family:'Source Sans 3'}
+.foto{position:absolute;inset:0 0 auto 0;background-size:cover;background-repeat:no-repeat}
+.verlauf{position:absolute;left:0;right:0;background:linear-gradient(180deg,rgba(15,39,66,0) 0%,rgba(15,39,66,.85) 55%,#0f2742 100%)}
+.fotokarte{position:absolute;left:64px;right:64px;border-radius:28px;background-size:cover;background-repeat:no-repeat;box-shadow:0 18px 40px rgba(23,58,99,.18)}
+.ohnefoto{position:absolute;inset:0;background:radial-gradient(circle at 85% 10%,rgba(143,193,255,.22) 0%,rgba(143,193,255,0) 55%),var(--bg);color:var(--fg)}
+.ohnefoto svg{position:absolute;right:-120px;top:60px;width:760px;height:760px;opacity:.07}
+.pille{position:absolute;left:64px;top:60px;right:64px;z-index:3;display:flex;flex-wrap:wrap;gap:12px}
+.pille span{background:var(--pbg);color:var(--pfg);font:700 30px/1 'Source Sans 3';padding:16px 24px;border-radius:14px}
+.unten{position:absolute;left:64px;right:64px;z-index:3}
+.hl{color:var(--hl)}
+.vollbild .hl{color:var(--hlfg);background:linear-gradient(180deg,transparent 16%,var(--hl) 16%,var(--hl) 94%,transparent 94%);padding:0 .1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+h1{font:900 HPXpx/1.02 'Playfair Display';letter-spacing:-1px;margin-top:22px;color:var(--titel)}
+.sub{font:600 38px/1.3 'Source Sans 3';color:var(--mute);margin-top:26px}
+.leiste{display:flex;justify-content:space-between;align-items:center;margin-top:44px;padding-top:28px;border-top:2px solid var(--rule)}
+.marke{display:flex;align-items:center;gap:14px;font:900 44px/1 'Playfair Display';color:var(--titel)}
+.marke svg{width:58px;height:58px}
+.marke i{font-style:normal;color:var(--hl)}
+.wisch{font:700 30px/1 'Source Sans 3';color:var(--hlfg);background:var(--hl);padding:14px 22px;border-radius:40px}
+.seite{font:600 28px/1 'Source Sans 3';color:var(--mute2)}
+.k{font:700 30px/1.3 'Source Sans 3';letter-spacing:5px;text-transform:uppercase;color:var(--hl)}
+.vollbild .k{color:#8fc1ff}
+.gross{font:900 84px/1.06 'Playfair Display';letter-spacing:-.5px;margin-top:30px;color:var(--titel)}
+.txt{font:400 42px/1.38 'Source Sans 3';color:var(--mute);margin-top:34px}
+.oben{position:absolute;left:64px;top:110px;font:700 46px/1.25 'Source Sans 3';color:var(--titel)}
+.kreis{position:absolute;right:-60px;top:70px;width:520px;height:520px;border-radius:50%;border:8px solid var(--hl);background-size:cover;background-repeat:no-repeat;z-index:2}
+.band{position:absolute;left:0;right:0;top:0;height:560px;background-size:cover;background-repeat:no-repeat}
+.band:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,39,66,.1) 40%,#0f2742 100%)}
+.schritte{margin-top:70px;display:flex;flex-direction:column;gap:22px}
+.schritt{display:flex;gap:28px;align-items:center;min-height:200px;background:var(--box);border:2px solid var(--boxb);border-radius:22px;padding:26px 30px}
+.nr{flex:none;width:72px;height:72px;border-radius:50%;background:var(--hl);color:var(--hlfg);font:900 40px/72px 'Playfair Display';text-align:center}
+.schritt div{font:600 38px/1.28 'Source Sans 3';color:var(--titel)}
+.schritt small{display:block;font:400 30px/1.3 'Source Sans 3';color:var(--mute);margin-top:4px}
+.zahl{font:900 ZPXpx/0.9 'Playfair Display';color:var(--hl);letter-spacing:-4px;margin:40px 0 34px}
+.zahl2{font:900 96px/1 'Playfair Display';color:var(--titel)}
+.zahl2 small{font-size:60px}
+.trenn{height:2px;background:var(--rule);margin:48px 0}
+.cta{margin-top:36px;background:var(--ctabg);color:var(--ctafg);border-radius:22px;padding:30px 34px;font:700 40px/1.2 'Source Sans 3'}
+.cta small{display:block;font:600 30px/1.3 'Source Sans 3';opacity:.7;margin-top:6px}
+.fuss{position:absolute;left:64px;right:64px;bottom:56px}
+.quelle{position:absolute;right:24px;z-index:4;font:600 20px/1 'Source Sans 3';color:rgba(255,255,255,.8);text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.hell .quelle{color:#4a5566;text-shadow:none;font-size:22px}
 """
 
-def page(body, h, hpx=92, zpx=230):
+VARIANTEN = ["nacht", "hell", "vollbild"]
+
+def page(body, h, hpx=92, zpx=230, var="nacht"):
     css = CSS.replace("HPXpx", f"{hpx}px").replace("ZPXpx", f"{zpx}px")
-    return f"<html><head><meta charset='utf-8'><style>{css}</style></head><body style='height:{h}px'>{body}</body></html>"
+    return f"<html><head><meta charset='utf-8'><style>{css}</style></head><body class='{var}' style='height:{h}px'>{body}</body></html>"
 
 def leiste(rechts=""):
     return f"<div class='leiste'><div class='marke'>{LOGO}<span>Greifbar<i>.</i></span></div>{rechts}</div>"
@@ -124,21 +134,27 @@ def post_aus_alt(a):
         "folie4": {},
     }
 
-def folie1(p, a, foto, h):
+def folie1(p, a, foto, h, var):
     story = h > 1400
-    fh = 1100 if story else 820
     kicker = " · ".join(x for x in [a.get("rubrik", ""), a.get("land", "")] if x)
     pillen = "".join(f"<span>{t(x)}</span>" for x in p.get("pillen", [])[:3])
-    if foto:
-        hinter = (f"<div class='foto' style=\"height:{fh}px;background-image:url('{foto}');background-position:{p.get('fotoPos','center')}\"></div>"
-                  f"<div class='verlauf' style='top:{fh-420}px;height:420px'></div>")
-        if p.get("fotoQuelle"):
-            hinter += f"<div class='quelle' style='top:22px'>Foto: {t(p['fotoQuelle'])}</div>"
-    else:
+    pos = p.get("fotoPos", "center")
+    quelle = f"<div class='quelle' style='top:22px'>Foto: {t(p['fotoQuelle'])}</div>" if (foto and p.get("fotoQuelle")) else ""
+    if not foto:
         hinter = f"<div class='ohnefoto'>{LOGO}</div>"
+    elif var == "hell":
+        top, kh = (190, 640) if story else (150, 520)
+        hinter = f"<div class='fotokarte' style=\"top:{top}px;height:{kh}px;background-image:url('{foto}');background-position:{pos}\"></div>"
+    elif var == "vollbild":
+        hinter = (f"<div class='foto' style=\"height:{h}px;background-image:url('{foto}');background-position:{pos}\"></div>"
+                  f"<div class='verlauf' style='top:{round(h*0.3)}px;height:{round(h*0.7)}px;background:linear-gradient(180deg,rgba(15,39,66,0) 0%,rgba(15,39,66,.75) 40%,rgba(15,39,66,.95) 100%)'></div>")
+    else:
+        fh = 1100 if story else 820
+        hinter = (f"<div class='foto' style=\"height:{fh}px;background-image:url('{foto}');background-position:{pos}\"></div>"
+                  f"<div class='verlauf' style='top:{fh-420}px;height:420px'></div>")
     unten = "bottom:430px" if story else "bottom:56px"
     rechts = "" if story else "<span class='wisch'>Wischen →</span>"
-    return f"""<div class='s' style='height:{h}px'>{hinter}
+    return f"""<div class='s' style='height:{h}px'>{hinter}{quelle}
       <div class='pille'>{pillen}</div>
       <div class='unten' style='{unten}'>
         <div class='k'>{t(kicker)}</div>
@@ -147,10 +163,15 @@ def folie1(p, a, foto, h):
         {leiste(rechts)}
       </div></div>"""
 
-def folie2(p, foto):
+def folie2(p, foto, var="nacht"):
     f = p.get("folie2", {})
     kreis = ""
-    if foto:
+    if foto and var == "vollbild":
+        kreis = f"<div class='band' style=\"background-image:url('{foto}');background-position:{p.get('fotoPos','center')}\"></div>"
+        if f.get("oben"):
+            kreis += f"<div class='oben' style='top:auto;bottom:{1350-540}px;width:950px;color:#fff;z-index:2'>{t(f['oben'])}</div>"
+            f = {**f, "oben": ""}
+    elif foto:
         kreis = f"<div class='kreis' style=\"background-image:url('{foto}');background-position:{f.get('kreisPos', p.get('fotoPos','center'))};background-size:{f.get('kreisZoom','cover')}\"></div>"
     oben = f"<div class='oben' style='width:{500 if foto else 950}px'>{t(f['oben'])}</div>" if f.get("oben") else ""
     aussage = f"<div class='gross'>{t(f['aussage'])}</div>" if f.get("aussage") else ""
@@ -221,17 +242,28 @@ def wr_titel(a, h):
 
 # ---------- Ablauf ----------
 
-def slides(a):
+def variante_waehlen(a, paket_pfad):
+    """Fest im Paket, sonst reihum nach Anzahl der vorhandenen Pakete (und ins Paket schreiben)."""
+    p = a.setdefault("post", a.get("post") or post_aus_alt(a))
+    if p.get("variante") in VARIANTEN:
+        return p["variante"]
+    ordner = paket_pfad.parent.parent
+    andere = [d for d in ordner.iterdir() if (d / "paket.json").exists() and d != paket_pfad.parent] if ordner.exists() else []
+    p["variante"] = VARIANTEN[len(andere) % 3]
+    return p["variante"]
+
+def slides(a, var="nacht"):
     p = a.get("post") or post_aus_alt(a)
     foto = foto_url(p.get("foto", ""))
     hpx = p.get("schlagzeilenGroesse") or schlagzeilen_groesse(p["schlagzeile"])
     s4, zpx = folie4(p)
     if a.get("nr"):
+        var = "nacht"
         erste, story = page(wr_titel(a, 1350), 1350), page(wr_titel(a, 1920), 1920)
     else:
-        erste, story = page(folie1(p, a, foto, 1350), 1350, hpx), page(folie1(p, a, foto, 1920), 1920, hpx)
-    return [(erste, 1350), (page(folie2(p, foto), 1350), 1350), (page(folie3(p), 1350), 1350),
-            (page(s4, 1350, zpx=zpx), 1350), (story, 1920)]
+        erste, story = page(folie1(p, a, foto, 1350, var), 1350, hpx, var=var), page(folie1(p, a, foto, 1920, var), 1920, hpx, var=var)
+    return [(erste, 1350), (page(folie2(p, foto, var), 1350, var=var), 1350), (page(folie3(p), 1350, var=var), 1350),
+            (page(s4, 1350, zpx=zpx, var=var), 1350), (story, 1920)]
 
 def browser(p):
     chrome = shutil.which("google-chrome") or shutil.which("chromium")
@@ -241,9 +273,18 @@ if __name__ == "__main__":
     paket_pfad = pathlib.Path(sys.argv[1]).resolve()
     a = json.loads(paket_pfad.read_text())
     out = paket_pfad.parent
+    erzwungen = sys.argv[2] if len(sys.argv) > 2 else None   # optional: Variante fuer Tests
+    if erzwungen:
+        var = erzwungen
+    else:
+        hatte = (a.get("post") or {}).get("variante")
+        var = variante_waehlen(a, paket_pfad)
+        if not hatte:
+            paket_pfad.write_text(json.dumps(a, ensure_ascii=False, indent=2) + "\n")
+    print("Variante:", var)
     with sync_playwright() as pw:
         b = browser(pw)
-        for i, (doc, h) in enumerate(slides(a)):
+        for i, (doc, h) in enumerate(slides(a, var)):
             pg = b.new_page(viewport={"width": 1080, "height": h})
             pg.set_content(doc)
             pg.evaluate("document.fonts.ready")
