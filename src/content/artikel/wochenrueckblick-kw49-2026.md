@@ -4,11 +4,14 @@ lead: Tesla will beim schwäbischen Maschinenbauer EMAG einsteigen, Sereact läs
 datum: 2026-12-06
 rubrik: wochenrueckblick
 autor: Filip Kucharko
-bild: /bilder/wochenrueckblick.svg
-bildAlt: Reliefkarte des DACH-Raums
+bild: /bilder/wochenrueckblick-kw49-2026.webp
+bildAlt: Reliefkarte des DACH-Raums mit den Orten der Woche
+bildQuelle: 'Greifbar, Kartendaten: Natural Earth'
 quellen:
   - name: TechNode (China, Exportkontrollen)
     url: https://technode.com/2026/12/01/china-introduces-export-controls-on-certain-robots-and-related-technology/
+  - name: ingenieur.de (China, Exportkontrollen – Humanoide und Software)
+    url: https://www.ingenieur.de/?p=34364
   - name: BMIMI (Automatisiertes Fahren)
     url: https://www.bmimi.gv.at/service/presse/hanke/2026/1201-fortschritte-mobilitaet.html
   - name: tech.eu (Sunrise Robotics)
@@ -39,7 +42,7 @@ Diese Woche ging es viel um Fertigung und um die Frage, wer das Know-how für Ro
 
 ## Kurz gemeldet
 
-**China kontrolliert Roboter-Exporte.** Ab 29. Dezember brauchen chinesische Firmen eine Lizenz, um bestimmte Laufroboter, Hochleistungsgelenke und Software für Laufroboter auszuführen. Das haben Handelsministerium und Zollverwaltung am 30. November angekündigt. Ob ein Modell betroffen ist, hängt von Schwellenwerten wie Gewicht und Geschwindigkeit ab. ([TechNode](https://technode.com/2026/12/01/china-introduces-export-controls-on-certain-robots-and-related-technology/))
+**China kontrolliert Roboter-Exporte.** Ab 29. Dezember brauchen chinesische Firmen eine Lizenz, um bestimmte Laufroboter, Hochleistungsgelenke und Software für Laufroboter auszuführen. Das haben Handelsministerium und Zollverwaltung am 30. November angekündigt. Ob ein Modell betroffen ist, hängt von Schwellenwerten wie Gewicht und Geschwindigkeit ab. ([TechNode](https://technode.com/2026/12/01/china-introduces-export-controls-on-certain-robots-and-related-technology/)) Betreffen kann das auch den DACH-Raum: [Laut den Marktdaten der WGP](https://greifbar.eu/artikel/deutschlands-industrie-soll-an-die-weltspitze-wgp-definiert-humanoide-roboter-ne/) kamen 2025 rund 85 Prozent der ausgelieferten humanoiden Roboter von chinesischen Herstellern, und auch Forschende wie das DFKI arbeiten mit Robotern aus China. Zweibeinige Humanoide sind als ganze Geräte weitgehend von der Lizenzpflicht ausgenommen, die Regeln für Software und Technologie gelten aber für alle Laufroboter. ([ingenieur.de](https://www.ingenieur.de/?p=34364))
 
 **Österreich will fahrerlose Fahrzeuge in den Regelbetrieb bringen.** Eine Novelle der Automatisiertes-Fahren-Verordnung ist bis Anfang Jänner in Begutachtung. Sie soll unter anderem gewerbliche Personenbeförderung im Probebetrieb erlauben, ein Gesetz für den Regelbetrieb soll am 1. Jänner 2028 in Kraft treten. ([BMIMI](https://www.bmimi.gv.at/service/presse/hanke/2026/1201-fortschritte-mobilitaet.html))
 
