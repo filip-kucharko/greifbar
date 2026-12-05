@@ -22,8 +22,6 @@ quellen:
     url: https://www.netzwoche.ch/news/2026-11-30/nvidia-baut-seinen-standort-in-zuerich-aus
   - name: Börse Global (Tesla/EMAG, Stand Kartellamt)
     url: https://www.boerse-global.de/tesla-aktie-kartellamt-post-aus-bonn/847662
-  - name: VDI Karlsruhe (Kongress Grenzenlos Innovativ)
-    url: https://www.vdi.de/fileadmin/pages/vdi_de/redakteure/vor_ort/bv/karlsruher-bv/neu_Flyer_Programm__Abstracts_Grenzenlos_Innovativ_20261127.pdf
 aufmacher: false
 entwurf: true
 ---
@@ -51,9 +49,3 @@ Diese Woche ging es viel um Fertigung und um die Frage, wer das Know-how für Ro
 **Lieferroboter in Weiz.** foodora testet in der Oststeiermark einen Lieferroboter des TU-Wien-Spin-offs liTil Robots. Laut den Unternehmen fuhr er bisher rund 300 Kilometer ohne Zwischenfall, mehr als die Hälfte der Lieferungen nach Sonnenuntergang. Eine kommerzielle Einführung plant foodora 2027 nicht. ([news.at / APA](https://www.news.at/technik/osterreichs-erster-essenslieferroboter-wird-in-weiz-getestet))
 
 **Nvidia wächst in Zürich.** Laut Tages-Anzeiger will Nvidia seinen Zürcher Standort von über 300 auf rund 400 Beschäftigte ausbauen, mit Schwerpunkt auf Robotik und Simulation. Bestätigt hat Nvidia das noch nicht. ([Netzwoche](https://www.netzwoche.ch/news/2026-11-30/nvidia-baut-seinen-standort-in-zuerich-aus))
-
-## Nächste Woche
-
-**10.–11. Dezember, Karlsruhe:** Deutsch-Französischer Kongress für Digitalisierung, KI-Anwendungen und Robotik an der Hochschule Karlsruhe. Unter anderem spricht Prof. R. Dillmann (FZI, KIT) über den Weg „vom lernenden Roboter zu Physical AI“. ([VDI](https://www.vdi.de/fileadmin/pages/vdi_de/redakteure/vor_ort/bv/karlsruher-bv/neu_Flyer_Programm__Abstracts_Grenzenlos_Innovativ_20261127.pdf))
-
-**Danach im Blick:** Am 29. Dezember treten Chinas Exportregeln für Laufroboter in Kraft. Konzepte für Modellregionen automatisierter Mobilität in Österreich können bis 15. Jänner eingereicht werden.
