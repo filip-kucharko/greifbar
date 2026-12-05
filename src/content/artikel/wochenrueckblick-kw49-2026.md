@@ -7,6 +7,7 @@ autor: Filip Kucharko
 bild: /bilder/wochenrueckblick-kw49-2026.webp
 bildAlt: Reliefkarte des DACH-Raums mit den Orten der Woche
 bildQuelle: 'Greifbar, Kartendaten: Natural Earth'
+einordnung: ''
 quellen:
   - name: TechNode (China, Exportkontrollen)
     url: https://technode.com/2026/12/01/china-introduces-export-controls-on-certain-robots-and-related-technology/
@@ -23,7 +24,7 @@ quellen:
   - name: Börse Global (Tesla/EMAG, Stand Kartellamt)
     url: https://www.boerse-global.de/tesla-aktie-kartellamt-post-aus-bonn/847662
 aufmacher: false
-entwurf: true
+entwurf: false
 ---
 
 Diese Woche ging es viel um Fertigung und um die Frage, wer das Know-how für Roboter besitzt. Ein US-Konzern will sich deutsches Maschinenbau-Wissen sichern, China macht Laufroboter zur Exportsache. Gleichzeitig zeigen Projekte in St. Gallen und Weiz, dass Roboter im Alltag ankommen.
