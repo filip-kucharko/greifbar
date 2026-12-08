@@ -1,0 +1,81 @@
+{
+  "slug": "roboter-mit-tastsinn-bund-foerdert-heidelberger-startup-flexoo-mit-rund-2-4-mill",
+  "rubrik": "Startups",
+  "land": "Deutschland",
+  "titel": "Roboter mit Tastsinn: Bund fördert Heidelberger Startup Flexoo mit rund 2,4 Millionen Euro",
+  "fakten": [
+    "Das Heidelberger Startup Flexoo ist eines von 15 Teams, die SPRIND für die Robotik-Challenge „Next Frontier Robotics“ ausgewählt hat.",
+    "In der ersten Stufe erhält Flexoo rund 2,4 Millionen Euro.",
+    "Gedruckte Sensoren an der Kontaktfläche eines Greifers messen, ob ein Gegenstand rutscht, wie der Druck verteilt ist und ob sich das Objekt verformt."
+  ],
+  "warum": [
+    "Die meisten Roboter verlassen sich heute vor allem auf Kameras. Doch eine Kamera sieht nicht, ob ein Gegenstand gerade aus dem Griff rutscht oder zu fest gedrückt wird. Gerade bei weichen, empfindlichen oder unbekannten Gegenständen ist der Tastsinn deshalb ein wichtiger Schritt, damit Roboter auch außerhalb fest programmierter Abläufe zuverlässig arbeiten können."
+  ],
+  "linkedin": {
+    "text": "Das Heidelberger Startup Flexoo ist eines von 15 Teams, die die Bundesagentur für Sprunginnovationen (SPRIND) für ihre Robotik-Challenge „Next Frontier Robotics“ ausgewählt hat.\n\n→ in der ersten Stufe erhält Flexoo rund 2,4 Millionen Euro\n→ die Plattform REFLEX: gedruckte Sensoren an der Kontaktfläche eines Greifers messen, ob ein Gegenstand rutscht, wie der Druck verteilt ist und ob sich das Objekt verformt\n→ bei einem Versuch mit Siemens sank die Zahl der fehlgeschlagenen Greifversuche laut Flexoo um 64 Prozent\n→ wer alle vier Stufen der Challenge erreicht, kann bis zu 7,2 Millionen Euro bekommen\n\nWarum das wichtig ist: Die meisten Roboter verlassen sich heute vor allem auf Kameras. Doch eine Kamera sieht nicht, ob ein Gegenstand gerade aus dem Griff rutscht oder zu fest gedrückt wird. Gerade bei weichen, empfindlichen oder unbekannten Gegenständen ist der Tastsinn deshalb ein wichtiger Schritt, damit Roboter auch außerhalb fest programmierter Abläufe zuverlässig arbeiten können.\n\nGanzer Artikel: https://greifbar.eu/artikel/roboter-mit-tastsinn-bund-foerdert-heidelberger-startup-flexoo-mit-rund-2-4-mill/\n\n#Robotik #Startups #Deutschland",
+    "markieren": [
+      "FLEXOO",
+      "SPRIND",
+      "TU Darmstadt"
+    ],
+    "termin": "2026-12-08T12:00"
+  },
+  "instagram": {
+    "caption": "Das Heidelberger Startup Flexoo erhält rund 2,4 Millionen Euro aus der Robotik-Challenge „Next Frontier Robotics“ der Bundesagentur für Sprunginnovationen (SPRIND). Damit will Flexoo Robotern einen Tastsinn geben, mit gedruckten Sensoren, die spüren, wie fest und wie sicher ein Greifer zupackt. Mehr auf greifbar.eu (Link in der Bio).\n\nFoto: FLEXOO\n\n#Robotik #Startups #Deutschland #Tastsinn #SPRIND",
+    "alt": "Ein Robotergreifer mit taktilen Sensoren von Flexoo hält einen weichen Ball. Text: Roboter mit Tastsinn",
+    "markieren": [
+      "FLEXOO",
+      "SPRIND"
+    ],
+    "standort": "Heidelberg",
+    "termin": "2026-12-08T12:00"
+  },
+  "story": {
+    "link": "https://greifbar.eu/artikel/roboter-mit-tastsinn-bund-foerdert-heidelberger-startup-flexoo-mit-rund-2-4-mill/?ref=instagram",
+    "stickerText": "Zum Artikel"
+  },
+  "post": {
+    "pillen": [
+      "FLEXOO",
+      "SPRIND"
+    ],
+    "schlagzeile": "Roboter mit *Tastsinn*: Bund fördert Flexoo",
+    "unterzeile": "Rund 2,4 Millionen Euro für gedruckte Sensoren, die spüren, wie fest und wie sicher ein Greifer zupackt.",
+    "foto": "/bilder/flexoo-gripper-soft-ball.webp",
+    "fotoPos": "center",
+    "fotoQuelle": "FLEXOO",
+    "folie2": {
+      "kicker": "Warum das wichtig ist",
+      "oben": "Die meisten Roboter verlassen sich\n*vor allem auf Kameras.*",
+      "aussage": "Eine Kamera sieht nicht, ob ein Gegenstand *aus dem Griff rutscht*.",
+      "text": "Gerade bei weichen, empfindlichen oder unbekannten Gegenständen ist der Tastsinn deshalb ein wichtiger Schritt."
+    },
+    "folie3": {
+      "kicker": "So funktioniert REFLEX",
+      "titel": "Sensoren an der *Kontaktfläche*",
+      "punkte": [
+        {
+          "t": "Rutschen, Druck, Verformung",
+          "d": "Die gedruckten Sensoren messen, was beim Greifen passiert."
+        },
+        {
+          "t": "Auswertung vor Ort",
+          "d": "Die Daten gehen in Echtzeit an die Robotersteuerung zurück."
+        },
+        {
+          "t": "Reagieren vor dem Fallen",
+          "d": "Der Roboter kann eingreifen, bevor ihm etwas aus der Hand fällt."
+        }
+      ]
+    },
+    "folie4": {
+      "kicker": "Die Zahlen",
+      "zahl": "−64 %",
+      "zahlText": "weniger fehlgeschlagene Greifversuche im Test mit Siemens (laut Flexoo).",
+      "zahl2": "7,2 Mio.",
+      "zahl2Einheit": "Euro",
+      "zahl2Text": "kann bekommen, wer alle vier Stufen der SPRIND-Challenge erreicht."
+    },
+    "variante": "hell"
+  }
+}
