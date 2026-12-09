@@ -1,6 +1,6 @@
 ---
 titel: 'Humanoider Roboter packt im Lager mit an: Tegernseer Logistiker Loxxess startet Praxistest'
-lead: Der Kontraktlogistiker Loxxess mit Sitz in Tegernsee testet einen humanoiden Roboter im echten Lagerbetrieb. Am tschechischen Standort Bor stapelt der Roboter Kisten auf Paletten, ein selbstfahrendes Transportfahrzeug bringt sie danach weg. Loxxess will herausfinden, ob solche Roboter Mitarbeitenden eintönige und schwere Arbeit abnehmen können.
+lead: Der Kontraktlogistiker Loxxess testet einen humanoiden Roboter im echten Lagerbetrieb. Am tschechischen Standort Bor stapelt der Roboter Kisten auf Paletten, ein selbstfahrendes Transportfahrzeug bringt sie danach weg. Loxxess will herausfinden, ob solche Roboter Mitarbeitenden eintönige und schwere Arbeit abnehmen können.
 datum: 2026-12-09
 rubrik: logistik
 autor: Filip Kucharko
@@ -20,7 +20,7 @@ aufmacher: false
 entwurf: true
 ---
 
-Loxxess erledigt für andere Unternehmen die Lagerlogistik, etwa das Einlagern, Verpacken und Versenden von Waren. Im Lager in Bor übernimmt nun ein humanoider Roboter einen Teil dieser Arbeit. Mitarbeitende stellen gefüllte Kunststoffkisten an einem festen Platz ab, der Roboter nimmt sie auf und stapelt sie auf eine Palette. Ist die Palette voll, holt sie ein selbstfahrender Transportroboter ab, bringt sie zum Versand und kommt mit einer leeren Palette zurück.
+Loxxess erledigt für andere Unternehmen die Lagerlogistik, etwa das Einlagern, Verpacken und Versenden von Waren. Im Lager in Bor übernimmt nun ein humanoider Roboter einen Teil dieser Arbeit. An einem festen Übergabeplatz nimmt der Roboter gefüllte Kunststoffkisten auf und stapelt sie auf eine Palette. Ist die Palette voll, holt sie ein selbstfahrender Transportroboter ab, bringt sie zum Versand und kommt mit einer leeren Palette zurück.
 
 Der humanoide Roboter heißt Cruzr S2 und stammt vom chinesischen Hersteller UBTech. Er ist 176 Zentimeter groß, hat einen menschenähnlichen Oberkörper mit zwei Armen und Händen, fährt aber auf Rädern statt zu gehen. Mit beiden Armen kann er bis zu 15 Kilogramm tragen. Statt eines Gesichts hat er ein rundes Display, und er kann über Mikrofone und Lautsprecher sprechen. Das Transportfahrzeug, ein PUDU MP2000, hebt Paletten mit bis zu 2.000 Kilogramm wie ein Gabelstapler vom Boden auf.
 
