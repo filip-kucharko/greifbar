@@ -168,7 +168,9 @@ a:hover h2, a:hover h3, a:hover .titel { text-decoration: underline; text-decora
 .einordnung { margin: 34px 0 0; padding: 18px 20px; border-top: 3px solid var(--accent); background: var(--sky); }
 .einordnung h2 { font: 700 15px/1 var(--sans); margin: 0 0 8px; color: var(--accent); }
 .einordnung p { margin: 0; font-size: 18px; }
-.einordnung p + p { margin-top: 10px; }
+.einordnung p + p { margin-top: 14px; }
+.einordnung ul, .einordnung ol { margin: 14px 0 0; padding-left: 22px; font-size: 18px; }
+.einordnung li + li { margin-top: 4px; }
 .einordnung a { color: var(--accent); text-decoration: underline; }
 .quellen { margin: 26px 0 0; font: 15px/1.5 var(--sans); }
 .quellen h2 { font: 700 15px/1 var(--sans); margin: 0 0 6px; }

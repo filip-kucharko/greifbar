@@ -131,7 +131,7 @@
           ${d.einordnung &&
           html`<aside class="gb-einordnung" data-key-path="einordnung">
             <h2>Warum das wichtig ist</h2>
-            <p>${d.einordnung}</p>
+            <div class="gb-einordnung-text">${widgetFor('einordnung')}</div>
           </aside>`}
           ${quellen.length > 0 &&
           html`<section class="gb-quellen">
@@ -167,6 +167,8 @@
     .gb-einordnung { margin: 28px 0 0; padding: 16px 18px; border-top: 3px solid #1f3a5f; background: #f4f1ec; }
     .gb-einordnung h2, .gb-quellen h2 { font: 700 15px system-ui, sans-serif; color: #1f3a5f; margin: 0 0 6px; }
     .gb-einordnung p { margin: 0; }
+    .gb-einordnung p + p, .gb-einordnung ul, .gb-einordnung ol { margin-top: 14px; }
+    .gb-einordnung a { color: #1f3a5f; text-decoration: underline; }
     .gb-quellen { margin-top: 22px; font: 14px/1.5 system-ui, sans-serif; overflow-wrap: anywhere; }
     `,
     { raw: true },

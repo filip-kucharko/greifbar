@@ -47,7 +47,7 @@ const mehr = alle.filter((a) => a.data.rubrik === d.rubrik && a.id !== eintrag.i
       {d.einordnung && (
         <aside class="einordnung">
           <h2>Warum das wichtig ist</h2>
-          <div set:html={marked.parse(d.einordnung)} />
+          <div set:html={marked.parse(d.einordnung, { breaks: true })} />
         </aside>
       )}
 
