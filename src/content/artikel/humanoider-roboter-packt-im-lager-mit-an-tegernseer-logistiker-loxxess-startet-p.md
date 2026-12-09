@@ -17,7 +17,7 @@ quellen:
   - name: MM Logistik
     url: https://www.mm-logistik.vogel.de/loxxess-testet-humanoiden-roboter-palettierung-bor-a-a734da8291eb5c361f5b2cb6fa9fb376/
 aufmacher: false
-entwurf: true
+entwurf: false
 ---
 
 Loxxess erledigt für andere Unternehmen die Lagerlogistik, etwa das Einlagern, Verpacken und Versenden von Waren. Im Lager in Bor übernimmt nun ein humanoider Roboter einen Teil dieser Arbeit. An einem festen Übergabeplatz nimmt der Roboter gefüllte Kunststoffkisten auf und stapelt sie auf eine Palette. Ist die Palette voll, holt sie ein selbstfahrender Transportroboter ab, bringt sie zum Versand und kommt mit einer leeren Palette zurück.
