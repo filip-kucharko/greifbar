@@ -13,13 +13,19 @@
   ],
   "linkedin": {
     "text": "Die Wiener Taxivermittlung Taxi 40100 hat eines der ersten Serienfahrzeuge des amerikanischen KI- und Robocar-Unternehmens Tensor bestellt.\n\n→ das Fahrzeug ist bereits gebaut und soll in den kommenden Wochen in Wien ankommen\n→ gefahren wird vorerst nur mit Lenker:in am Steuer: Die Erprobung soll zeigen, wie es um Sicherheit, Zuverlässigkeit und gesellschaftliche Akzeptanz der Technik steht\n→ in den USA fährt der Robocar nach SAE Level 4, mit fünf Lidaren, 17 Außenkameras und sechs Radaren\n→ Taxi 40100 sieht sich für mögliche Pilotprojekte in den Jahren 2027 und 2028 gerüstet\n\nWarum das wichtig ist: Österreich will nun nachziehen. Eine neue Verordnung für automatisiertes Fahren ist derzeit in Begutachtung. Sie sieht unter anderem einen Probebetrieb für die gewerbliche Personenbeförderung vor, also genau das, was Taxi 40100 bräuchte. „Mein Ziel ist klar: Wir wollen automatisierte Mobilität aus der Forschung in die breite Anwendung bringen“, sagt Mobilitätsminister Peter Hanke. Für intelligente Verkehrssysteme und automatisierte Mobilität stehen bis 2031 insgesamt rund 100 Millionen Euro zur Verfügung.\n\nGanzer Artikel: https://greifbar.eu/artikel/taxi-40100-holt-erstes-autonomes-taxi-nach-wien/\n\n#Robotik #AutonomesFahren #Österreich",
-    "markieren": ["Taxi 40100", "Tensor"],
+    "markieren": [
+      "Taxi 40100",
+      "Tensor"
+    ],
     "termin": "2026-12-09T12:00"
   },
   "instagram": {
     "caption": "Die Wiener Taxivermittlung Taxi 40100 hat eines der ersten Serienfahrzeuge des US-Unternehmens Tensor bestellt. Das Robocar soll in den kommenden Wochen in Wien ankommen, unterwegs ist es vorerst aber nur mit Lenker:in am Steuer. Mehr auf greifbar.eu (Link in der Bio).\n\nFoto: Tensor\n\n#Robotik #AutonomesFahren #Österreich #Wien #Robotaxi",
     "alt": "Der Tensor Robocar, ein großer Elektro-SUV. Text: Erstes autonomes Taxi für Wien",
-    "markieren": ["Taxi 40100", "Tensor"],
+    "markieren": [
+      "Taxi 40100",
+      "Tensor"
+    ],
     "standort": "Wien",
     "termin": "2026-12-09T12:00"
   },
@@ -28,7 +34,10 @@
     "stickerText": "Zum Artikel"
   },
   "post": {
-    "pillen": ["Taxi 40100", "Tensor"],
+    "pillen": [
+      "Taxi 40100",
+      "Tensor"
+    ],
     "schlagzeile": "Erstes *autonomes Taxi* für Wien",
     "unterzeile": "Taxi 40100 hat eines der ersten Serienfahrzeuge von Tensor bestellt – gefahren wird vorerst mit Lenker:in am Steuer.",
     "foto": "/bilder/20261207-ona0002-1-1.webp",
@@ -38,16 +47,25 @@
     "folie2": {
       "kicker": "Warum das wichtig ist",
       "oben": "Österreich will\n*nachziehen.*",
-      "aussage": "Eine neue Verordnung sieht einen *Probebetrieb* für die gewerbliche Personenbeförderung vor.",
-      "text": "Also genau das, was Taxi 40100 bräuchte. Bis 2031 stehen dafür insgesamt rund 100 Millionen Euro zur Verfügung."
+      "aussage": "Eine neue Verordnung sieht einen *Probebetrieb* vor.",
+      "text": "Für die gewerbliche Personenbeförderung, also genau das, was Taxi 40100 bräuchte."
     },
     "folie3": {
       "kicker": "Was kann das Auto?",
       "titel": "Ein *Robocar* mit 5,5 Metern",
       "punkte": [
-        {"t": "Level 4 in den USA", "d": "In definierten Zonen fährt er ohne Sicherheitsfahrer."},
-        {"t": "Rundumsicht", "d": "Fünf Lidare, 17 Außenkameras und sechs Radare."},
-        {"t": "Lenkrad fährt ein", "d": "Im autonomen Modus verschwinden Lenkrad und Pedale."}
+        {
+          "t": "Level 4 in den USA",
+          "d": "In definierten Zonen fährt er ohne Sicherheitsfahrer."
+        },
+        {
+          "t": "Rundumsicht",
+          "d": "Fünf Lidare, 17 Außenkameras und sechs Radare."
+        },
+        {
+          "t": "Lenkrad fährt ein",
+          "d": "Im autonomen Modus verschwinden Lenkrad und Pedale."
+        }
       ]
     },
     "folie4": {
