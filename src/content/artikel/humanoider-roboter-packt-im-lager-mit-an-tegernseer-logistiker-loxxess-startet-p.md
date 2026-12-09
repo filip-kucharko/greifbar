@@ -8,10 +8,14 @@ bild: /bilder/human-robotik-loxxess-960x680.webp
 bildAlt: Ein Mitarbeiter übergibt dem humanoiden Roboter Cruzr S2 eine Kiste im Loxxess-Lager
 bildQuelle: LOXXESS
 einordnung: |-
-  Humanoide Roboter werden bisher vor allem in Autofabriken getestet. Dass nun ein Logistikunternehmen einen solchen Roboter im laufenden Betrieb ausprobiert, zeigt, dass die Technik auch für andere Branchen interessant wird. Das gilt vor allem dort, wo Personal fehlt und die Arbeit sich ständig wiederholt. Spannend ist auch das Zusammenspiel: Der Humanoide arbeitet nicht allein, sondern gemeinsam mit einem selbstfahrenden Fahrzeug.
+  Humanoide Roboter werden bisher vor allem in Autofabriken getestet. Dass nun ein Logistikunternehmen einen solchen Roboter im laufenden Betrieb ausprobiert, zeigt, dass die Technik auch für andere Branchen interessant wird. Das gilt vor allem dort, wo Personal fehlt und die Arbeit sich ständig wiederholt. Spannend ist auch das Zusammenspiel. Der Roboter arbeitet nicht allein, sondern gemeinsam mit einem selbstfahrenden Fahrzeug.
 
   Ob sich das lohnt, ist aber noch offen. Ein klassischer Industrieroboterarm stapelt Kisten oft schneller und günstiger, braucht dafür aber einen eigenen, abgesicherten Bereich. Der Vorteil des Humanoiden ist, dass er ohne Umbau an einem bestehenden Arbeitsplatz eingesetzt werden kann. Wie gut er dort wirklich ist, werden erst die Ergebnisse aus dem Test zeigen.
-quellen: []
+quellen:
+  - name: LOXXESS (Pressemitteilung)
+    url: https://www.loxxess.com/pressemitteilungen/loxxess-testet-humanoide-robotik-fuer-palettieraufgaben/
+  - name: MM Logistik
+    url: https://www.mm-logistik.vogel.de/loxxess-testet-humanoiden-roboter-palettierung-bor-a-a734da8291eb5c361f5b2cb6fa9fb376/
 aufmacher: false
 entwurf: true
 ---
