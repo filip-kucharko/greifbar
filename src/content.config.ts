@@ -16,6 +16,7 @@ const artikel = defineCollection({
     bildAlt: z.string().optional(),
     bildQuelle: z.string().optional(),
     einordnung: z.string().optional(),
+    aktualisiert: z.string().optional(),
     quellen: z
       .array(z.object({ name: z.string(), url: z.string().url() }))
       .default([]),

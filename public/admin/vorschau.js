@@ -127,6 +127,7 @@
           <p class="gb-kicker">${[RUBRIKEN[d.rubrik] || d.rubrik, datum(d.datum)].filter(Boolean).join(' · ') || 'Rubrik · Datum'}</p>
           <h1 data-key-path="titel">${d.titel || 'Titel'}</h1>
           <p class="gb-lead" data-key-path="lead">${d.lead || ''}</p>
+          ${d.aktualisiert && html`<p class="gb-aktualisiert" data-key-path="aktualisiert">${d.aktualisiert}</p>`}
           <div class="gb-text" data-key-path="body">${widgetFor('body')}</div>
           ${d.einordnung &&
           html`<aside class="gb-einordnung" data-key-path="einordnung">
@@ -164,6 +165,7 @@
     .gb-kicker { font: 700 14px system-ui, sans-serif; color: #1f3a5f; margin: 24px 0 6px; }
     h1 { font: 700 34px/1.1 Georgia, serif; margin: 0 0 12px; }
     .gb-lead { font-size: 20px; font-weight: 500; margin: 0 0 18px; }
+    .gb-aktualisiert { font: italic 15px system-ui, sans-serif; color: #5c5c5c; margin: 0 0 16px; padding: 6px 0 6px 12px; border-left: 3px solid #1f3a5f; }
     .gb-einordnung { margin: 28px 0 0; padding: 16px 18px; border-top: 3px solid #1f3a5f; background: #f4f1ec; }
     .gb-einordnung h2, .gb-quellen h2 { font: 700 15px system-ui, sans-serif; color: #1f3a5f; margin: 0 0 6px; }
     .gb-einordnung p { margin: 0; }

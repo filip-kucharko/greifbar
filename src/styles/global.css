@@ -157,6 +157,7 @@ a:hover h2, a:hover h3, a:hover .titel { text-decoration: underline; text-decora
 .artikelbild { margin: 0 auto 26px; max-width: 980px; }
 .artikelbild figcaption { font: 14px/1.4 var(--sans); color: var(--mute); padding-top: 8px; }
 .text { font-size: 19px; line-height: 1.62; }
+.aktualisiert { font: italic 16px/1.5 var(--sans); color: var(--mute); margin: 0 0 18px; padding: 8px 0 8px 14px; border-left: 3px solid var(--accent); }
 .text > p:first-of-type::first-letter {
   float: left; font: 700 4.1em/0.82 var(--head); padding: 6px 10px 0 0; color: var(--accent);
 }

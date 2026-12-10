@@ -42,6 +42,7 @@ const mehr = alle.filter((a) => a.data.rubrik === d.rubrik && a.id !== eintrag.i
     )}
 
     <div class="artikel" style="padding-top:0">
+      {d.aktualisiert && <p class="aktualisiert">{d.aktualisiert}</p>}
       <div class="text"><Content /></div>
 
       {d.einordnung && (

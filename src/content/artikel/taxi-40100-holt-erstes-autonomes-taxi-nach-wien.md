@@ -24,11 +24,10 @@ quellen:
     url: https://greifbar.eu/artikel/uber-und-momenta-bringen-robotaxis-nach-münchen/
   - name: BMIMI – Begutachtung Automatisiertes Fahren Verordnung
     url: https://www.bmimi.gv.at/recht/begutachtungsverfahren/automatfahr-vo.html
+aktualisiert: "Aktualisiert am 10. Dezember 2026: Liefertermin korrigiert und Antworten von Taxi 40100 ergänzt."
 aufmacher: false
 entwurf: false
 ---
-
-_Aktualisiert am 10. Dezember 2026: Liefertermin korrigiert und Antworten von Taxi 40100 ergänzt._
 
 Möglich wird das, weil Tensor die Serienproduktion gestartet hat. Am 28. November nahm das Unternehmen im vietnamesischen Hai Phong die Fertigung seiner ersten Fahrzeuge auf. Gebaut wird der Pkw im Werk des vietnamesischen E-Autoherstellers VinFast, der für Tensor die gesamte Fertigung vom Presswerk bis zur Endmontage übernimmt.
 
