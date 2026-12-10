@@ -76,6 +76,8 @@
       "zahl2Einheit": "",
       "zahl2Text": "sieht sich Taxi 40100 für mögliche Pilotprojekte gerüstet."
     },
-    "variante": "hell"
+    "variante": "hell",
+    "varianteZugeteilt": true,
+    "erstellt": "2026-12-09T09:05:09+01:00"
   }
 }

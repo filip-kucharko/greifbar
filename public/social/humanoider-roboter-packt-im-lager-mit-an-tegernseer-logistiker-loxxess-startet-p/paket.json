@@ -78,6 +78,8 @@
       "zahl2Einheit": "kg",
       "zahl2Text": "kann er mit beiden Armen tragen."
     },
-    "variante": "hell"
+    "variante": "hell",
+    "varianteZugeteilt": true,
+    "erstellt": "2026-12-10T06:11:53+01:00"
   }
 }

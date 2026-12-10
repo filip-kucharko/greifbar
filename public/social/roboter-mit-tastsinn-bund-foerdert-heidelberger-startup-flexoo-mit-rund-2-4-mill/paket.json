@@ -76,6 +76,8 @@
       "zahl2Einheit": "Euro",
       "zahl2Text": "kann bekommen, wer alle vier Stufen der SPRIND-Challenge erreicht."
     },
-    "variante": "hell"
+    "variante": "hell",
+    "varianteZugeteilt": true,
+    "erstellt": "2026-12-08T06:08:40+01:00"
   }
 }

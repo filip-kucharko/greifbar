@@ -243,13 +243,40 @@ def wr_titel(a, h):
 # ---------- Ablauf ----------
 
 def variante_waehlen(a, paket_pfad):
-    """Fest im Paket, sonst reihum nach Anzahl der vorhandenen Pakete (und ins Paket schreiben)."""
+    """Reihum: die Variante nach der des zuletzt erstellten Pakets (Wochenrueckblicke zaehlen nicht).
+    Eine Variante im Paket gilt nur mit post.varianteFest = true (wenn Filip eine bestimmte will).
+    Bereits zugeteilte Pakete behalten ihre Variante (post.varianteZugeteilt)."""
     p = a.setdefault("post", a.get("post") or post_aus_alt(a))
-    if p.get("variante") in VARIANTEN:
+    if p.get("variante") in VARIANTEN and (p.get("varianteFest") or p.get("varianteZugeteilt")):
         return p["variante"]
     ordner = paket_pfad.parent.parent
-    andere = [d for d in ordner.iterdir() if (d / "paket.json").exists() and d != paket_pfad.parent] if ordner.exists() else []
-    p["variante"] = VARIANTEN[len(andere) % 3]
+    juengste = None
+    for d in (ordner.iterdir() if ordner.exists() else []):
+        f = d / "paket.json"
+        if d == paket_pfad.parent or not f.exists():
+            continue
+        try:
+            b = json.loads(f.read_text())
+        except Exception:
+            continue
+        v = (b.get("post") or {}).get("variante")
+        if b.get("nr") or v not in VARIANTEN:
+            continue
+        zeit = (b.get("post") or {}).get("erstellt") or ""
+        if not zeit:
+            import subprocess
+            ct = subprocess.run(["git", "log", "-1", "--format=%cI", "--", str(d)], cwd=REPO,
+                                capture_output=True, text=True).stdout.strip()
+            zeit = ct
+        if juengste is None or zeit > juengste[0]:
+            juengste = (zeit, v)
+    if juengste is None:
+        p["variante"] = VARIANTEN[0]
+    else:
+        p["variante"] = VARIANTEN[(VARIANTEN.index(juengste[1]) + 1) % 3]
+    import datetime
+    p["varianteZugeteilt"] = True
+    p["erstellt"] = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
     return p["variante"]
 
 def slides(a, var="nacht"):
@@ -277,9 +304,9 @@ if __name__ == "__main__":
     if erzwungen:
         var = erzwungen
     else:
-        hatte = (a.get("post") or {}).get("variante")
+        vorher = json.dumps(a.get("post") or {}, sort_keys=True)
         var = variante_waehlen(a, paket_pfad)
-        if not hatte:
+        if json.dumps(a["post"], sort_keys=True) != vorher:
             paket_pfad.write_text(json.dumps(a, ensure_ascii=False, indent=2) + "\n")
     print("Variante:", var)
     with sync_playwright() as pw:
