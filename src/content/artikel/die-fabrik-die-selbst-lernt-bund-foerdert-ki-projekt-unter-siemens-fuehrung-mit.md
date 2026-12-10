@@ -18,6 +18,8 @@ quellen:
     url: https://smartfactory.de/smartfactory-kl-ist-partner-im-forschungsprojekt-cortex-industrial/
   - name: Börsen-Zeitung (IPCEI-AI)
     url: https://www.boersen-zeitung.de/unternehmen-branchen/industrielle-ki-soll-staerker-auch-im-mittelstand-ankommen
+  - name: Roboception (LinkedIn) – CoRteX-Industrial
+    url: https://www.linkedin.com/feed/update/urn:li:activity:7536125492752433152/
 aufmacher: false
 entwurf: false
 ---
