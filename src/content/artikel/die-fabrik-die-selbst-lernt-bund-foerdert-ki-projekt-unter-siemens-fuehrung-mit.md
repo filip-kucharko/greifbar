@@ -28,4 +28,4 @@ Heute arbeiten in vielen Fabriken bereits einzelne intelligente Maschinen. CoRte
 
 Zum Konsortium gehören große Industrieunternehmen wie Trumpf, DMG Mori und Festo, Forschungseinrichtungen wie das DLR, das Deutsche Forschungszentrum für Künstliche Intelligenz (DFKI), das KIT und mehrere Fraunhofer-Institute sowie spezialisierte Firmen wie Roboception, das Roboter mit KI-gestützter 3D-Bilderkennung ausstattet. Auch die SmartFactory Kaiserslautern ist dabei und bringt ihre Modellfabrik ein.
 
-CoRteX-Industrial ist zugleich das erste Projekt im geplanten europäischen Großvorhaben IPCEI-AI. Daran sollen sich neben Deutschland 19 weitere EU-Länder beteiligen und mehr als 170 Projekte zu einem gemeinsamen KI-Netzwerk für die Industrie verbinden.
+CoRteX-Industrial ist zugleich Teil des geplanten europäischen Großvorhabens IPCEI-AI. Daran sollen sich neben Deutschland 19 weitere EU-Länder beteiligen und mehr als 170 Projekte zu einem gemeinsamen KI-Netzwerk für die Industrie verbinden.
