@@ -1,0 +1,83 @@
+{
+  "slug": "humanoider-roboter-packt-im-lager-mit-an-tegernseer-logistiker-loxxess-startet-p",
+  "rubrik": "Logistik",
+  "land": "Deutschland",
+  "titel": "Humanoider Roboter packt im Lager mit an: Tegernseer Logistiker Loxxess startet Praxistest",
+  "fakten": [
+    "Der Kontraktlogistiker Loxxess testet einen humanoiden Roboter im echten Lagerbetrieb.",
+    "Am tschechischen Standort Bor stapelt der Roboter Kisten auf Paletten, ein selbstfahrendes Transportfahrzeug bringt sie danach weg.",
+    "Loxxess will herausfinden, ob solche Roboter Mitarbeitenden eintönige und schwere Arbeit abnehmen können."
+  ],
+  "warum": [
+    "Humanoide Roboter werden bisher vor allem in Autofabriken getestet. Dass nun ein Logistikunternehmen einen solchen Roboter im laufenden Betrieb ausprobiert, zeigt, dass die Technik auch für andere Branchen interessant wird. Das gilt vor allem dort, wo Personal fehlt und die Arbeit sich ständig wiederholt. Spannend ist auch das Zusammenspiel. Der Roboter arbeitet nicht allein, sondern gemeinsam mit einem selbstfahrenden Fahrzeug."
+  ],
+  "linkedin": {
+    "text": "Der Kontraktlogistiker Loxxess testet einen humanoiden Roboter im echten Lagerbetrieb.\n\n→ am tschechischen Standort Bor stapelt der Roboter gefüllte Kunststoffkisten auf Paletten\n→ ein selbstfahrendes Transportfahrzeug bringt volle Paletten zum Versand und kommt mit einer leeren zurück\n→ der Roboter heißt Cruzr S2, stammt vom chinesischen Hersteller UBTech, ist 176 Zentimeter groß und fährt auf Rädern statt zu gehen\n→ wie lange der Test dauert und ob der Roboter später auch an deutschen Standorten arbeiten soll, hat Loxxess nicht gesagt\n\nWarum das wichtig ist: Humanoide Roboter werden bisher vor allem in Autofabriken getestet. Dass nun ein Logistikunternehmen einen solchen Roboter im laufenden Betrieb ausprobiert, zeigt, dass die Technik auch für andere Branchen interessant wird. Das gilt vor allem dort, wo Personal fehlt und die Arbeit sich ständig wiederholt. Spannend ist auch das Zusammenspiel. Der Roboter arbeitet nicht allein, sondern gemeinsam mit einem selbstfahrenden Fahrzeug.\n\nGanzer Artikel: https://greifbar.eu/artikel/humanoider-roboter-packt-im-lager-mit-an-tegernseer-logistiker-loxxess-startet-p/\n\n#Robotik #HumanoideRoboter #Logistik",
+    "markieren": [
+      "LOXXESS",
+      "UBTech",
+      "PUDU Robotics"
+    ],
+    "termin": "2026-12-10T12:00"
+  },
+  "instagram": {
+    "caption": "Der Tegernseer Kontraktlogistiker Loxxess testet einen humanoiden Roboter im echten Lagerbetrieb: Am Standort Bor in Tschechien stapelt der Cruzr S2 von UBTech Kisten auf Paletten, ein selbstfahrendes Fahrzeug bringt sie weg. Mehr auf greifbar.eu (Link in der Bio).\n\nFoto: LOXXESS\n\n#Robotik #HumanoideRoboter #Logistik #Intralogistik #Deutschland",
+    "alt": "Ein Mitarbeiter übergibt dem humanoiden Roboter Cruzr S2 eine Kiste im Loxxess-Lager. Text: Humanoider Roboter packt im Lager mit an",
+    "markieren": [
+      "LOXXESS",
+      "UBTech",
+      "PUDU Robotics"
+    ],
+    "standort": "Bor, Tschechien",
+    "termin": "2026-12-10T12:00"
+  },
+  "story": {
+    "link": "https://greifbar.eu/artikel/humanoider-roboter-packt-im-lager-mit-an-tegernseer-logistiker-loxxess-startet-p/?ref=instagram",
+    "stickerText": "Zum Artikel"
+  },
+  "post": {
+    "pillen": [
+      "Loxxess",
+      "UBTech"
+    ],
+    "schlagzeile": "Humanoider Roboter *packt im Lager* mit an",
+    "unterzeile": "Der Tegernseer Logistiker Loxxess testet den Cruzr S2 von UBTech beim Palettieren am Standort Bor.",
+    "foto": "/bilder/human-robotik-loxxess-960x680.webp",
+    "fotoPos": "center",
+    "fotoQuelle": "LOXXESS",
+    "fotoStatus": "Pressefoto aus der Loxxess-Pressemitteilung – Nutzungsrechte für Social Media nicht geprüft",
+    "folie2": {
+      "kicker": "Warum das wichtig ist",
+      "oben": "Nicht nur in\n*Autofabriken.*",
+      "aussage": "Jetzt testet auch ein *Logistiker* einen Humanoiden.",
+      "text": "Vor allem dort, wo Personal fehlt und die Arbeit sich ständig wiederholt."
+    },
+    "folie3": {
+      "kicker": "Wie funktioniert der Test?",
+      "titel": "Roboter und Fahrzeug *im Team*",
+      "punkte": [
+        {
+          "t": "Kisten stapeln",
+          "d": "Der Humanoide nimmt gefüllte Kisten auf und stapelt sie auf eine Palette."
+        },
+        {
+          "t": "Abholen und bringen",
+          "d": "Ein PUDU MP2000 bringt volle Paletten zum Versand und leere zurück."
+        },
+        {
+          "t": "Ohne Umbau",
+          "d": "Der Roboter arbeitet an einem Platz, der für Menschen gebaut wurde."
+        }
+      ]
+    },
+    "folie4": {
+      "kicker": "Die Zahlen",
+      "zahl": "176 cm",
+      "zahlText": "groß ist der Cruzr S2 – er fährt auf Rädern statt zu gehen.",
+      "zahl2": "15",
+      "zahl2Einheit": "kg",
+      "zahl2Text": "kann er mit beiden Armen tragen."
+    },
+    "variante": "hell"
+  }
+}
