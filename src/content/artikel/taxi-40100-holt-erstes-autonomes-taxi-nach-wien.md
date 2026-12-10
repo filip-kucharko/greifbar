@@ -1,6 +1,6 @@
 ---
 titel: Taxi 40100 holt erstes autonomes Taxi nach Wien
-lead: Die Wiener Taxivermittlung Taxi 40100 hat eines der ersten Serienfahrzeuge des amerikanischen KI- und Robocar-Unternehmens Tensor bestellt. Das Fahrzeug ist bereits gebaut und soll in den kommenden Wochen in der Hauptstadt ankommen. Ganz ohne Fahrer am Steuer wird es dort aber vorerst nicht unterwegs sein.
+lead: Die Wiener Taxivermittlung Taxi 40100 hat eines der ersten Serienfahrzeuge des amerikanischen KI- und Robocar-Unternehmens Tensor bestellt. Das Fahrzeug soll laut Taxi 40100 Ende des ersten Quartals 2027 in Wien ankommen. Ganz ohne Fahrer am Steuer wird es dort aber vorerst nicht unterwegs sein.
 datum: 2026-12-08
 rubrik: mobilitaet
 autor: Filip Kucharko
@@ -22,9 +22,13 @@ quellen:
     url: https://www.bmimi.gv.at/service/presse/hanke/2026/1201-fortschritte-mobilitaet.html
   - name: Uber und Momenta bringen Robotaxis nach München
     url: https://greifbar.eu/artikel/uber-und-momenta-bringen-robotaxis-nach-münchen/
+  - name: BMIMI – Begutachtung Automatisiertes Fahren Verordnung
+    url: https://www.bmimi.gv.at/recht/begutachtungsverfahren/automatfahr-vo.html
 aufmacher: false
 entwurf: false
 ---
+
+_Aktualisiert am 10. Dezember 2026: Liefertermin korrigiert und Antworten von Taxi 40100 ergänzt._
 
 Möglich wird das, weil Tensor die Serienproduktion gestartet hat. Am 28. November nahm das Unternehmen im vietnamesischen Hai Phong die Fertigung seiner ersten Fahrzeuge auf. Gebaut wird der Pkw im Werk des vietnamesischen E-Autoherstellers VinFast, der für Tensor die gesamte Fertigung vom Presswerk bis zur Endmontage übernimmt.
 
@@ -38,4 +42,6 @@ Der Tensor Robocar ist ein luxuriöser Elektro-SUV mit einer Länge von 5,5 Mete
 
 #### Warum nur ein Test?
 
-In Österreich gibt es noch keinen gesetzlichen Rahmen für den Betrieb autonomer Taxis. Ab wann Kundinnen und Kunden tatsächlich ein selbstfahrendes Taxi in Wien bestellen können, ist deshalb noch unklar. Das hängt von Zulassungen, Testbetrieben und den gesetzlichen Bestimmungen ab, an denen noch gearbeitet wird. Taxi 40100 sieht sich jedenfalls für mögliche Pilotprojekte in den Jahren 2027 und 2028 gerüstet.
+In Österreich gibt es noch keinen gesetzlichen Rahmen für den Betrieb autonomer Taxis. Auf Anfrage von Greifbar erklärt Eveline Hruza, dass nach der Ankunft des Fahrzeugs zunächst noch Typisierung und Anmeldung folgen. Wie ein Testbetrieb genau aussehen muss, legen erst die neue Verordnung und ein Gesetz fest. Die Verordnung ist bis 8. Jänner 2027 in Begutachtung, das Gesetz soll laut Hruza Anfang 2028 folgen. Geplant sind drei Stufen. Manche wichtigen Details, etwa welche Ausbildung die Person braucht, die das Fahrzeug überwacht, werden erst im Gesetz geregelt.
+
+Bis der Wagen „alleine“ und völlig autonom durch Wien fahren kann, „wird es noch ein bisschen dauern“, so Hruza. Taxi 40100 hat bei Tensor die Möglichkeit, weitere Fahrzeuge zu bestellen. Ob und wann das passiert, hängt vor allem von den gesetzlichen Rahmenbedingungen ab. Die Lenkerinnen und Lenker will das Unternehmen dabei nicht ersetzen: Viele Fahrgäste schätzten es, wenn ihnen beim Ein- und Aussteigen oder mit dem Gepäck geholfen werde. Robotaxis sieht Taxi 40100 als zusätzliches Mobilitätsangebot.
