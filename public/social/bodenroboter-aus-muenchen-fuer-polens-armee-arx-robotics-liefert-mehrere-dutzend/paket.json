@@ -1,0 +1,71 @@
+{
+  "slug": "bodenroboter-aus-muenchen-fuer-polens-armee-arx-robotics-liefert-mehrere-dutzend",
+  "rubrik": "Industrie",
+  "land": "Deutschland",
+  "titel": "Bodenroboter aus München für Polens Armee: ARX Robotics liefert mehrere Dutzend GEREON-Fahrzeuge",
+  "linkedin": {
+    "text": "",
+    "markieren": [],
+    "termin": "",
+    "verweis": "daten/linkedin/2026-12-09-m1.json (greifbar-intern)"
+  },
+  "instagram": {
+    "caption": "Das Münchner Unternehmen ARX Robotics hat vom polnischen Verteidigungsministerium einen Auftrag über mehrere Dutzend unbemannte Bodenfahrzeuge erhalten. Die Fahrzeuge vom Typ GEREON sollen noch bis Ende 2026 geliefert werden. Mehr auf greifbar.eu (Link in der Bio).\n\nFoto: ARX Robotics\n\n#Robotik #Industrie40 #Deutschland #ARXRobotics #Verteidigung",
+    "alt": "Ein unbemanntes Bodenfahrzeug GEREON von ARX Robotics transportiert Kisten durch unwegsames Gelände. Text: Münchner Bodenroboter für Polens Armee",
+    "markieren": [
+      "ARX Robotics"
+    ],
+    "standort": "",
+    "termin": "2026-12-11T12:00"
+  },
+  "story": {
+    "link": "https://greifbar.eu/artikel/bodenroboter-aus-muenchen-fuer-polens-armee-arx-robotics-liefert-mehrere-dutzend/?ref=instagram",
+    "stickerText": "Zum Artikel"
+  },
+  "post": {
+    "pillen": [
+      "ARX Robotics"
+    ],
+    "schlagzeile": "Münchner *Bodenroboter* für Polens Armee",
+    "unterzeile": "ARX Robotics liefert mehrere Dutzend GEREON-Fahrzeuge – laut ARX eine Premiere für Polen.",
+    "foto": "/bilder/arx-robotics_04.webp",
+    "fotoPos": "center",
+    "fotoQuelle": "ARX Robotics",
+    "fotoStatus": "Bild aus dem ARX-Media-Kit – Nutzung für Social Media nicht geprüft, ggf. bei press@arx-robotics.com nachfragen (Anfrage vom 10.12. läuft)",
+    "folie2": {
+      "kicker": "Warum das wichtig ist",
+      "oben": "Bodenroboter gewinnen\nin der NATO an *Bedeutung.*",
+      "aussage": "Ein Münchner Startup erhält den Auftrag eines *NATO-Staats.*",
+      "text": "Das zeigt, wie schnell sich die Verteidigungstechnik in Europa gerade verändert."
+    },
+    "folie3": {
+      "kicker": "Die Fakten",
+      "titel": "Was zum *Auftrag* gehört",
+      "punkte": [
+        {
+          "t": "Mehrere Dutzend GEREON",
+          "d": "Lieferung soll bis Ende 2026 erfolgen."
+        },
+        {
+          "t": "Ausbildungsprogramm",
+          "d": "Die Armee soll die Systeme selbst warten und einsetzen."
+        },
+        {
+          "t": "Module je nach Aufgabe",
+          "d": "Transport, Verwundete abholen, Aufklärung, Drohnenabwehr."
+        }
+      ]
+    },
+    "folie4": {
+      "kicker": "Die Zahlen",
+      "zahl": "2022",
+      "zahlText": "wurde ARX Robotics in München gegründet.",
+      "zahl2": "Ende 2026",
+      "zahl2Einheit": "",
+      "zahl2Text": "sollen die Fahrzeuge an die polnischen Streitkräfte gehen."
+    },
+    "variante": "vollbild",
+    "varianteZugeteilt": true,
+    "erstellt": "2026-12-11T05:25:58+00:00"
+  }
+}

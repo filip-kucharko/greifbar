@@ -1,0 +1,71 @@
+{
+  "slug": "die-fabrik-die-selbst-lernt-bund-foerdert-ki-projekt-unter-siemens-fuehrung-mit",
+  "rubrik": "Industrie",
+  "land": "Deutschland",
+  "titel": "Die Fabrik, die selbst lernt: Bund fördert KI-Projekt unter Siemens-Führung mit 76 Millionen Euro",
+  "linkedin": {
+    "text": "",
+    "markieren": [],
+    "termin": "",
+    "verweis": "daten/linkedin/2026-12-09-cortex.json (greifbar-intern)"
+  },
+  "instagram": {
+    "caption": "Das Bundeswirtschaftsministerium fördert das Forschungsprojekt CoRteX-Industrial mit rund 76 Millionen Euro. 27 Partner unter der Leitung von Siemens wollen herausfinden, wie eine Fabrik mithilfe von KI und Robotik aus ihren eigenen Daten lernen kann. Mehr auf greifbar.eu (Link in der Bio).\n\nFoto: Industry4AI / Laurin Schmid\n\n#Robotik #Industrie40 #Deutschland #KI #Siemens",
+    "alt": "Bundeswirtschaftsministerin Katherina Reiche und Partner des Projekts CoRteX-Industrial auf einer Konferenz in Berlin. Text: 76 Millionen Euro für die selbstlernende Fabrik",
+    "markieren": [
+      "Siemens"
+    ],
+    "standort": "",
+    "termin": "2026-12-14T12:00"
+  },
+  "story": {
+    "link": "https://greifbar.eu/artikel/die-fabrik-die-selbst-lernt-bund-foerdert-ki-projekt-unter-siemens-fuehrung-mit/?ref=instagram",
+    "stickerText": "Zum Artikel"
+  },
+  "post": {
+    "pillen": [
+      "Siemens",
+      "BMWE"
+    ],
+    "schlagzeile": "76 Millionen für die *selbstlernende* Fabrik",
+    "unterzeile": "27 Partner aus Industrie und Forschung arbeiten unter Leitung von Siemens an CoRteX-Industrial.",
+    "foto": "/bilder/261207-bmwe-ki-231.webp",
+    "fotoPos": "center",
+    "fotoQuelle": "Industry4AI / Laurin Schmid",
+    "fotoStatus": "Bild aus der BMWE-Pressemitteilung – Nutzungsbedingungen für Social Media nicht geprüft, ggf. beim BMWE-Pressereferat nachfragen",
+    "folie2": {
+      "kicker": "Warum das wichtig ist",
+      "oben": "Roboter sollen sich\n*flexibler* anpassen.",
+      "text": "Für die Robotik ist das Projekt interessant, weil Roboter in einer selbstlernenden Fabrik nicht mehr nur fest programmierte Abläufe abarbeiten, sondern sich flexibler an neue Aufgaben anpassen sollen."
+    },
+    "folie3": {
+      "kicker": "Die Fakten",
+      "titel": "Was *CoRteX-Industrial* will",
+      "punkte": [
+        {
+          "t": "Die ganze Produktion lernt",
+          "d": "Nicht nur eine Maschine, sondern die gesamte Fabrik."
+        },
+        {
+          "t": "27 Partner",
+          "d": "Darunter Trumpf, DMG Mori, Festo, DLR, DFKI und KIT."
+        },
+        {
+          "t": "Teil von IPCEI-AI",
+          "d": "Deutschland und 19 weitere EU-Länder sollen mitmachen."
+        }
+      ]
+    },
+    "folie4": {
+      "kicker": "Die Zahlen",
+      "zahl": "76 Mio.",
+      "zahlText": "Euro Förderung vom Bundeswirtschaftsministerium (rund).",
+      "zahl2": "3",
+      "zahl2Einheit": "Jahre",
+      "zahl2Text": "läuft die Förderung, seit dem 1. Dezember."
+    },
+    "variante": "nacht",
+    "varianteZugeteilt": true,
+    "erstellt": "2026-12-11T05:26:02+00:00"
+  }
+}
