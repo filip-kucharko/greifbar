@@ -7,6 +7,8 @@ autor: Filip Kucharko
 bild: /bilder/wochenrueckblick-kw50-2026.webp
 bildAlt: Reliefkarte des DACH-Raums mit den Orten der Woche
 bildQuelle: 'Greifbar, Kartendaten: Natural Earth'
+aktualisiert: ''
+einordnung: ''
 quellen:
   - name: Black Forest Labs (Übernahme mimic robotics)
     url: https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics
@@ -23,7 +25,7 @@ quellen:
   - name: TechNode (China, Exportkontrollen)
     url: https://technode.com/2026/12/01/china-introduces-export-controls-on-certain-robots-and-related-technology/
 aufmacher: false
-entwurf: true
+entwurf: false
 ---
 
 Diese Woche ging es viel um Fördergeld. Bund, Land NRW und die Bundesagentur für Sprunginnovationen unterstützen Projekte, die Robotern einen Tastsinn geben oder ganze Fabriken selbstständiger machen sollen. Gleichzeitig wurde zugekauft: Ein Freiburger KI-Unternehmen holt sich ein Robotik-Team aus Zürich.
