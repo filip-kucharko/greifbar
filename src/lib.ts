@@ -12,3 +12,12 @@ export async function alleArtikel() {
   );
   return liste.sort((a, b) => b.data.datum.valueOf() - a.data.datum.valueOf());
 }
+
+// Freigegebene Artikel mit Datum in der Zukunft: Ihre Seite wird schon gebaut
+// (nur unter dem Link erreichbar, mit noindex), damit LinkedIn beim Planen am Vortag
+// die Vorschau laden kann. Startseite, Rubriken, Archiv, RSS und Sitemap zeigen sie
+// erst ab dem Erscheinungstag (alleArtikel).
+export async function vorabArtikel() {
+  const jetzt = Date.now();
+  return getCollection('artikel', ({ data }) => !data.entwurf && data.datum.valueOf() > jetzt);
+}

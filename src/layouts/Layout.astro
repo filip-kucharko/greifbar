@@ -27,8 +27,10 @@ interface Props {
   datum?: Date;
   /** Wichtigstes Bild oben auf der Seite: wird vor allem anderen geladen (LCP) */
   vorladen?: string;
+  /** Vorab erreichbarer Artikel (Datum in der Zukunft): nicht in Suchmaschinen */
+  noindex?: boolean;
 }
-const { titel, beschreibung = SEITE.beschreibung, aktiv = '', bild, bildAlt, typ = 'website', datum, vorladen } = Astro.props;
+const { titel, beschreibung = SEITE.beschreibung, aktiv = '', bild, bildAlt, typ = 'website', datum, vorladen, noindex = false } = Astro.props;
 const seitentitel = titel ? `${titel} – Greifbar` : 'Greifbar – Robotik aus dem DACH-Raum';
 const basis = Astro.site ?? new URL('https://greifbar.eu');
 const kanonisch = new URL(Astro.url.pathname, basis).href;
@@ -46,6 +48,7 @@ const zaehlen = import.meta.env.PROD && SEITE.goatcounter;
     </script>
     <title>{seitentitel}</title>
     <meta name="description" content={beschreibung} />
+    {noindex && <meta name="robots" content="noindex" />}
     {vorladen && !vorladen.endsWith('.svg') && <link rel="preload" href={vorladen} as="image" fetchpriority="high" />}
     <link rel="preload" href={fontSans400} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={fontSans600} as="font" type="font/woff2" crossorigin />
