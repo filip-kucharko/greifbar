@@ -4,6 +4,9 @@ lead: Der Bund fördert ein KI-Projekt unter Siemens-Führung mit 76 Millionen E
 datum: 2026-12-13
 rubrik: wochenrueckblick
 autor: Filip Kucharko
+bild: /bilder/wochenrueckblick-kw50-2026.webp
+bildAlt: Reliefkarte des DACH-Raums mit den Orten der Woche
+bildQuelle: 'Greifbar, Kartendaten: Natural Earth'
 quellen:
   - name: Black Forest Labs (Übernahme mimic robotics)
     url: https://bfl.ai/blog/black-forest-labs-acquires-mimic-robotics
