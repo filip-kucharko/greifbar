@@ -1,0 +1,69 @@
+{
+  "slug": "wochenrueckblick-kw50-2026",
+  "rubrik": "Wochenrückblick",
+  "titel": "Wochenrückblick KW 50: Fördermillionen für KI-Robotik, Bodenroboter für Polen",
+  "nr": 2,
+  "zeitraum": "7.–12.12.2026",
+  "land": "DACH",
+  "linkedin": {
+    "text": "",
+    "markieren": [],
+    "termin": "",
+    "verweis": "daten/linkedin/2026-12-12-wochenrueckblick.json (greifbar-intern)"
+  },
+  "instagram": {
+    "caption": "Die Robotik-Woche im DACH-Raum: Der Bund fördert ein KI-Projekt unter Siemens-Führung mit 76 Millionen Euro, Nordrhein-Westfalen startet KIRO.NRW mit bis zu 100 Millionen Euro. Dazu Bodenroboter von ARX Robotics für Polens Armee und eine Übernahme in Zürich. Mehr auf greifbar.eu (Link in der Bio).\n\n#Robotik #Wochenrückblick #DACH #KI #Förderung",
+    "alt": "Titelfolie Wochenrückblick Nr. 2, 7.–12.12.2026, mit Reliefkarte von Deutschland, Österreich und der Schweiz",
+    "markieren": [
+      "Siemens",
+      "ARX Robotics"
+    ],
+    "standort": "",
+    "termin": "2026-12-15T12:00"
+  },
+  "story": {
+    "link": "https://greifbar.eu/artikel/wochenrueckblick-kw50-2026/?ref=instagram",
+    "stickerText": "Zum Wochenrückblick"
+  },
+  "post": {
+    "pillen": [],
+    "schlagzeile": "Wochenrückblick KW 50",
+    "unterzeile": "Fördermillionen für KI-Robotik, Bodenroboter für Polen",
+    "foto": "",
+    "fotoQuelle": "",
+    "folie2": {
+      "kicker": "Das Thema der Woche",
+      "aussage": "Viel *Fördergeld* für KI-Robotik",
+      "text": "Der Bund fördert das Projekt CoRteX-Industrial unter Leitung von Siemens mit rund 76 Millionen Euro. 27 Partner wollen eine Fabrik entwickeln, die aus ihren eigenen Daten lernt. NRW startet KIRO.NRW mit bis zu 100 Millionen Euro."
+    },
+    "folie3": {
+      "kicker": "Auf Greifbar diese Woche",
+      "titel": "Drei Geschichten, die *hängen bleiben*",
+      "punkte": [
+        {
+          "t": "Bodenroboter für Polens Armee",
+          "d": "ARX Robotics aus München liefert mehrere Dutzend GEREON-Fahrzeuge."
+        },
+        {
+          "t": "Autonomes Taxi für Wien",
+          "d": "Taxi 40100 hat ein Robocar von Tensor bestellt, es soll Ende Q1 2027 kommen."
+        },
+        {
+          "t": "Humanoider Roboter im Lager",
+          "d": "Loxxess testet in Bor (Tschechien) einen UBTech-Roboter beim Palettieren."
+        }
+      ]
+    },
+    "folie4": {
+      "kicker": "Kurz gemeldet",
+      "zahl": "60+",
+      "zahlText": "Mitarbeitende von mimic robotics (Zürich) bilden nun die Einheit Black Forest Labs Robotics.",
+      "zahl2": "2,4 Mio.",
+      "zahl2Einheit": "Euro",
+      "zahl2Text": "für Flexoo aus Heidelberg aus der SPRIND-Challenge „Next Frontier Robotics“."
+    },
+    "variante": "hell",
+    "varianteZugeteilt": true,
+    "erstellt": "2026-12-14T05:07:04+00:00"
+  }
+}
