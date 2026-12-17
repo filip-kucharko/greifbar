@@ -5,8 +5,8 @@ datum: 2026-12-14
 rubrik: startups
 autor: Filip Kucharko
 bild: /bilder/robotik-newcomer-dach-2026.webp
-bildAlt: Karte von Deutschland, Österreich und der Schweiz mit den Standorten München, Zürich und Graz und den dort ansässigen Robotik-Startups
-bildQuelle: 'Greifbar, Kartendaten: Natural Earth'
+bildAlt: 'Collage: ein gelber Roboter von SEAL Robotics vor einem Containerkran im Hafen, Sitegeist-CEO Dr. Lena-Marie Pätzmann in Warnweste und eine Produktvisualisierung der Software von openmaind'
+bildQuelle: 'Collage: Greifbar; Fotos: SEAL Robotics, Neel von Meier (mit KI nachbearbeitet) für Sitegeist, openmaind (Visualisierung)'
 einordnung: |-
   Auffällig ist, wo die Newcomer ansetzen: Viele suchen sich Arbeit, die für Menschen schwer, gefährlich oder kaum noch zu besetzen ist, etwa unter Wasser, auf der Baustelle oder im Containerhafen. Zwei der sechs, Olivaw und openmaind, bauen gar keine eigenen Roboter, sondern Software, die Roboter verschiedener Hersteller zusammenarbeiten lässt.
 
@@ -24,7 +24,7 @@ quellen:
     url: https://www.trendingtopics.eu/sitegeist-muenchner-baurobotik-startup-holt-4-millionen-euro/
   - name: Venture Kick, Tethys Robotics
     url: https://www.venturekick.ch/Tethys-Robotics-advances-subsea-automation-with-EUR-35-million-preseed-round
-  - name: Munich Startup, Seal Robotics
+  - name: Munich Startup, SEAL Robotics
     url: https://munich-startup.de/news/seal-robotics-pre-seed
   - name: Munich Startup, Olivaw
     url: https://www.munich-startup.de/news/olivaw-seed-finanzierung
@@ -52,11 +52,11 @@ Tethys Robotics baut autonome Roboter für Aufgaben unter Wasser, die bisher Tau
 
 Im Oktober 2025 gab Tethys eine Pre-Seed-Finanzierung über 3,5 Millionen Euro bekannt, angeführt vom Investor Redstone. Beteiligt sind unter anderem die Zürcher Kantonalbank und die ETH Foundation. Mit dem Geld will Tethys die Produktion ausbauen und von Pilotprojekten in den regulären Betrieb in Europa wechseln.
 
-#### Seal Robotics, München: Automatisierung im Containerterminal
+#### SEAL Robotics, München: Automatisierung im Containerterminal
 
-In Containerhäfen gibt es Arbeitsschritte, die bis heute von Hand erledigt werden und für die Beschäftigten gefährlich sind. Seal Robotics aus München entwickelt Roboter, die solche klar abgegrenzten Aufgaben übernehmen sollen. Das Startup wurde 2025 von Marie-Elisabeth Makohl und Daniel Leidner gegründet. Leidner hat zuvor am Deutschen Zentrum für Luft- und Raumfahrt (DLR) in der Robotik geforscht.
+In Containerhäfen gibt es Arbeitsschritte, die bis heute von Hand erledigt werden und für die Beschäftigten gefährlich sind. SEAL Robotics aus München entwickelt Roboter, die solche klar abgegrenzten Aufgaben übernehmen sollen. Das Startup wurde 2025 von Marie-Elisabeth Makohl und Daniel Leidner gegründet. Leidner hat zuvor am Deutschen Zentrum für Luft- und Raumfahrt (DLR) in der Robotik geforscht.
 
-Im Februar 2026 sammelte Seal Robotics rund 1,8 Millionen Euro in einer Pre-Seed-Runde ein, angeführt vom Creator Fund. Mit dem Geld sollen Pilotprojekte auch international ausgebaut werden.
+Im Februar 2026 sammelte SEAL Robotics rund 1,8 Millionen Euro in einer Pre-Seed-Runde ein, angeführt vom Creator Fund. Mit dem Geld sollen Pilotprojekte auch international ausgebaut werden.
 
 #### Olivaw, München: Eine Software für Roboter vieler Hersteller
 
@@ -66,6 +66,6 @@ Anfang Dezember 2026 hat Olivaw eine Seed-Finanzierung unter Führung von b2vent
 
 #### openmaind, Graz: Verkehrsregelung für Transportroboter
 
-Auch openmaind aus Graz setzt auf Software. Das Startup entwickelt ein System, das autonome Transportroboter verschiedener Hersteller in Fabriken und Lagern in Echtzeit koordiniert, damit sie nicht zusammenstoßen oder unnötig warten. Später sollen sich die Roboter auch mit normaler Sprache steuern lassen. Noch ist das Produkt in der Prototyp-Phase.
+Auch openmaind aus Graz setzt auf Software. Das Startup entwickelt eine Plattform, die autonome Transportroboter verschiedener Hersteller in Fabriken und Lagern plant, steuert und auswertet, damit sie nicht zusammenstoßen oder unnötig warten. Laut openmaind können Firmen damit schon vor dem Kauf von Robotern simulieren, wie ihre Transportwege automatisiert aussehen könnten. Eine eingebaute KI namens LORI soll die Bedienung einfacher machen.
 
 Die drei Gründer Michael Reip, Christoph Zehentner und Verena Kriegl haben schon einmal ein Unternehmen gegründet und verkauft: Incubed IT ging 2021 an Verizon. Im November 2025 erhielt openmaind eine Finanzierung im mittleren sechsstelligen Bereich von KaPa Ventures. Das Startup sitzt im Science Park Graz.
