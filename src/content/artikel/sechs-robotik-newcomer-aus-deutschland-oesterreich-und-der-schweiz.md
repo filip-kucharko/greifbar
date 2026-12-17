@@ -26,6 +26,8 @@ quellen:
     url: https://www.venturekick.ch/Tethys-Robotics-advances-subsea-automation-with-EUR-35-million-preseed-round
   - name: Munich Startup, SEAL Robotics
     url: https://munich-startup.de/news/seal-robotics-pre-seed
+  - name: Munich Startup, SEAL Robotics – Roboter für sichere Häfen
+    url: https://munich-startup.de/news/seal-robotics-7-fragen
   - name: Munich Startup, Olivaw
     url: https://www.munich-startup.de/news/olivaw-seed-finanzierung
   - name: Trending Topics, openmaind
@@ -33,6 +35,10 @@ quellen:
 aufmacher: false
 entwurf: true
 ---
+
+![Karte von Deutschland, Österreich und der Schweiz mit den Standorten der sechs Startups: Exclaim Robotics und Tethys Robotics in Zürich, Sitegeist, SEAL Robotics und Olivaw in München, openmaind in Graz](/bilder/robotik-newcomer-dach-karte.webp)
+
+*Karte: Greifbar, Kartendaten: Natural Earth*
 
 #### Exclaim Robotics, Zürich: Roboter für die Rechenzentrums-Wartung
 
@@ -42,25 +48,25 @@ Gründerin ist Helen Oleynikova. Sie hat 15 Jahre in der Robotik gearbeitet, unt
 
 #### Sitegeist, München: Bauroboter für die Betonsanierung
 
-Viele Bauwerke in Europa müssen saniert werden, und die Reparatur von Beton ist mühsame Arbeit. Sitegeist aus München entwickelt Roboter, die solche Arbeiten direkt an bestehenden Bauwerken übernehmen sollen, ohne dass es vorher ein 3D-Modell des Bauwerks braucht. Das Startup ist eine Ausgründung der TU München und stammt aus dem Forschungsumfeld von Prof. Matthias Althoff.
+Viele Bauwerke in Europa müssen saniert werden, und die Reparatur von Beton ist mühsame Arbeit. Sitegeist aus München entwickelt Roboter, die solche Arbeiten direkt an bestehenden Bauwerken übernehmen sollen, ohne dass es vorher ein 3D-Modell des Bauwerks braucht. Das Startup ist eine Ausgründung der TU München und stammt aus dem Forschungsumfeld von Prof. Matthias Althoff. Geschäftsführerin ist Dr. Lena-Marie Pätzmann.
 
 Im Februar 2026 sammelte Sitegeist in einer Pre-Seed-Runde 4 Millionen Euro ein, angeführt von b2venture und OpenOcean. Mit dem Geld sollen weitere Teststandorte und Entwicklungspartner dazukommen.
 
 #### Tethys Robotics, Zürich: Unterwasser-Roboter statt Taucher
 
-Tethys Robotics baut autonome Roboter für Aufgaben unter Wasser, die bisher Taucher erledigen, zum Beispiel die Inspektion von Infrastruktur oder Umweltmessungen. Das Startup ist eine Ausgründung der ETH Zürich, die Gründer haben erste Prototypen schon während ihres Studiums gebaut.
+Tethys Robotics baut autonome Roboter für Aufgaben unter Wasser, die bisher Taucher erledigen, zum Beispiel die Inspektion von Infrastruktur oder Umweltmessungen. Das Startup ist eine Ausgründung der ETH Zürich, die Gründer haben erste Prototypen schon während ihres Studiums gebaut. Mitgründer und CEO Jonas Wüst kam auf die Idee, als er Rettungstaucher in der Schweiz kennenlernte und sah, welchen Risiken sie bei ihrer Arbeit ausgesetzt sind.
 
 Im Oktober 2025 gab Tethys eine Pre-Seed-Finanzierung über 3,5 Millionen Euro bekannt, angeführt vom Investor Redstone. Beteiligt sind unter anderem die Zürcher Kantonalbank und die ETH Foundation. Mit dem Geld will Tethys die Produktion ausbauen und von Pilotprojekten in den regulären Betrieb in Europa wechseln.
 
 #### SEAL Robotics, München: Automatisierung im Containerterminal
 
-In Containerhäfen gibt es Arbeitsschritte, die bis heute von Hand erledigt werden und für die Beschäftigten gefährlich sind. SEAL Robotics aus München entwickelt Roboter, die solche klar abgegrenzten Aufgaben übernehmen sollen. Das Startup wurde 2025 von Marie-Elisabeth Makohl und Daniel Leidner gegründet. Leidner hat zuvor am Deutschen Zentrum für Luft- und Raumfahrt (DLR) in der Robotik geforscht.
+In Containerhäfen gibt es Arbeitsschritte, die bis heute von Hand erledigt werden und für die Beschäftigten gefährlich sind. SEAL Robotics aus München entwickelt Roboter, die solche klar abgegrenzten Aufgaben übernehmen sollen. Das Startup wurde 2025 von Marie-Elisabeth Makohl (CEO) und Daniel Leidner (CTO) gegründet. Makohl war selbst mehrfach auf Containerschiffen unterwegs und hat dort gesehen, wie Container unter hohem Zeitdruck von Hand gesichert und entsichert werden. Leidner hat zuvor am Deutschen Zentrum für Luft- und Raumfahrt (DLR) in der Robotik geforscht.
 
 Im Februar 2026 sammelte SEAL Robotics rund 1,8 Millionen Euro in einer Pre-Seed-Runde ein, angeführt vom Creator Fund. Mit dem Geld sollen Pilotprojekte auch international ausgebaut werden.
 
 #### Olivaw, München: Eine Software für Roboter vieler Hersteller
 
-Wer Roboter verschiedener Hersteller einsetzt, hat meist auch verschiedene Steuerungen. Olivaw aus München hat eine Cloud-Plattform entwickelt, die Roboter von mehr als 20 Herstellern gemeinsam steuert und überwacht. Sie verbindet die Roboter auch mit Aufzügen, Türen und Zutrittssystemen. Laut Olivaw nutzt ein Reinigungsdienstleister die Software für mehr als 30 Reinigungsroboter an einem großen europäischen Flughafen. Weitere Einsätze gibt es in Krankenhäusern in Österreich und der Schweiz.
+Wer Roboter verschiedener Hersteller einsetzt, hat meist auch verschiedene Steuerungen. Olivaw aus München, 2023 von Oliver Stahl (CEO) und Thomas Donle gegründet, hat eine Cloud-Plattform entwickelt, die Roboter von mehr als 20 Herstellern gemeinsam steuert und überwacht. Sie verbindet die Roboter auch mit Aufzügen, Türen und Zutrittssystemen. Laut Olivaw nutzt ein Reinigungsdienstleister die Software für mehr als 30 Reinigungsroboter an einem großen europäischen Flughafen. Weitere Einsätze gibt es in Krankenhäusern in Österreich und der Schweiz.
 
 Anfang Dezember 2026 hat Olivaw eine Seed-Finanzierung unter Führung von b2venture abgeschlossen, die Höhe wurde nicht genannt. Bereits 2024 hatte das Startup 1,2 Millionen Euro eingesammelt.
 
