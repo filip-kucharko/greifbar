@@ -36,10 +36,6 @@ aufmacher: false
 entwurf: true
 ---
 
-![Karte von Deutschland, Österreich und der Schweiz mit den Standorten der sechs Startups: Exclaim Robotics und Tethys Robotics in Zürich, Sitegeist, SEAL Robotics und Olivaw in München, openmaind in Graz](/bilder/robotik-newcomer-dach-karte.webp)
-
-*Karte: Greifbar, Kartendaten: Natural Earth*
-
 #### Exclaim Robotics, Zürich: Roboter für die Rechenzentrums-Wartung
 
 In großen Rechenzentren für KI müssen ständig Teile getauscht werden, etwa Kabel, Festplatten oder optische Module. Exclaim Robotics aus Zürich will dafür Roboter bauen, die diese Wartung selbstständig übernehmen. Im August 2026 kam das Startup aus dem sogenannten Stealth-Modus, in dem es ohne öffentliche Ankündigung gearbeitet hatte. Gleichzeitig gab es eine Pre-Seed-Finanzierung über 4,95 Millionen US-Dollar (rund 4,3 Millionen Euro) bekannt, angeführt von den Investoren Founderful und Playfair.
