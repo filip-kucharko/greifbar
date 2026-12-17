@@ -7,6 +7,7 @@ autor: Filip Kucharko
 bild: /bilder/robotik-newcomer-dach-2026.webp
 bildAlt: 'Collage: ein gelber Roboter von SEAL Robotics vor einem Containerkran im Hafen, Sitegeist-CEO Dr. Lena-Marie Pätzmann in Warnweste, das Team von SEAL Robotics und eine Produktvisualisierung der Software von openmaind'
 bildQuelle: 'Collage: Greifbar; Fotos: SEAL Robotics, Neel von Meier (mit KI nachbearbeitet) für Sitegeist, openmaind (Visualisierung)'
+aktualisiert: ''
 einordnung: |-
   Auffällig ist, wo die Newcomer ansetzen: Viele suchen sich Arbeit, die für Menschen schwer, gefährlich oder kaum noch zu besetzen ist, etwa unter Wasser, auf der Baustelle oder im Containerhafen. Zwei der sechs, Olivaw und openmaind, bauen gar keine eigenen Roboter, sondern Software, die Roboter verschiedener Hersteller zusammenarbeiten lässt.
 
@@ -33,7 +34,7 @@ quellen:
   - name: Trending Topics, openmaind
     url: https://www.trendingtopics.eu/openmaind-investment/
 aufmacher: false
-entwurf: true
+entwurf: false
 ---
 
 #### Exclaim Robotics, Zürich: Roboter für die Rechenzentrums-Wartung
