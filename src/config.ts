@@ -8,7 +8,7 @@ export const SEITE = {
   goatcounter: 'greifbar',
   // Eigene Statistik (Cloudflare-Worker „greifbar-statistik“ im Cockpit-Repo).
   // Leer lassen ('') schaltet sie ab.
-  statistik: 'https://greifbar-statistik.filip-kucharko.workers.dev/e',
+  statistik: process.env.STATISTIK_URL ?? 'https://greifbar-statistik.filip-kucharko.workers.dev/e',
 };
 
 // Vorschau-Bau (Cloudflare Pages setzt CF_PAGES=1, oder VORSCHAU=1 von Hand):
