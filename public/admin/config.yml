@@ -44,7 +44,14 @@ collections:
     view_filters:
       - { label: Entwürfe, field: entwurf, pattern: true }
     fields:
-      - { label: Titel, name: titel, widget: string, hint: "Konkret: Wer hat was gemacht? Max. ca. 80 Zeichen." }
+      - label: Art
+        name: art
+        widget: select
+        default: artikel
+        options:
+          - { label: Artikel, value: artikel }
+          - { label: "Greifbar Gespräch (Interview)", value: gespraech }
+      - { label: Titel, name: titel, widget: string, hint: "Konkret: Wer hat was gemacht? Bei Gesprächen die Leitfrage. Max. ca. 80 Zeichen." }
       - { label: Lead, name: lead, widget: text, hint: "1–2 Sätze: Wer, was, wann, wo. Wer nur das liest, kennt das Wichtigste." }
       - { label: Datum, name: datum, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
       - label: Rubrik
@@ -64,6 +71,7 @@ collections:
       - { label: Bildquelle, name: bildQuelle, widget: string, required: false, hint: "Pflicht bei fremden Bildern, z. B. 'KUKA AG / Pressebild'" }
       - { label: "Aktualisiert-Hinweis", name: aktualisiert, widget: string, required: false, hint: "Nur bei Updates, z. B. 'Aktualisiert am 10. Dezember 2026: Liefertermin korrigiert.' Erscheint über dem Text." }
       - { label: Text, name: body, widget: markdown }
+      - { label: "Was heißt das für dich?", name: fuerDich, widget: text, required: false, hint: "1–2 Sätze für Leute, die in die Robotik wollen: welche Firma, welche Jobs, welcher Weg hinein." }
       - { label: "Warum das wichtig ist", name: einordnung, widget: markdown, required: false, hint: "Deine Einordnung in 2–3 Sätzen. Links und Absätze funktionieren wie im Text." }
       - label: Quellen
         name: quellen
@@ -72,5 +80,32 @@ collections:
         fields:
           - { label: Name, name: name, widget: string }
           - { label: Link, name: url, widget: string }
+      - { label: "Gast (nur Gespräch)", name: gast, widget: string, required: false, hint: "z. B. Prof. Andreas Zierer" }
+      - { label: "Rolle des Gasts (nur Gespräch)", name: gastRolle, widget: string, required: false, hint: "z. B. Herzchirurg, Kepler Uniklinikum Linz" }
+      - { label: "Porträt (nur Gespräch)", name: gastBild, widget: image, required: false }
+      - { label: "Stärkstes Zitat (nur Gespräch)", name: zitat, widget: text, required: false, hint: "Höchstens zwei Zeilen, ohne Anführungszeichen" }
+      - label: "Was du im Interview erfährst (nur Gespräch)"
+        name: punkte
+        widget: list
+        required: false
+        hint: "Drei kurze Punkte"
       - { label: "Als Aufmacher zeigen", name: aufmacher, widget: boolean, default: false, required: false }
+      - { label: "Entwurf (nicht veröffentlichen)", name: entwurf, widget: boolean, default: false, required: false }
+
+  - name: zahl
+    label: Die Zahl
+    label_singular: Zahl
+    folder: src/content/zahl
+    create: true
+    delete: true
+    slug: "{{datum}}-{{zahl}}"
+    summary: "{{datum | date('DD.MM.YYYY')}} · {{zahl}} · {{text}}"
+    sortable_fields: [datum]
+    fields:
+      - { label: Zahl, name: zahl, widget: string, hint: "Groß angezeigt, z. B. 41 %" }
+      - { label: Satz dazu, name: text, widget: text, hint: "Was die Zahl bedeutet, beginnt meist klein: „aller neuen Industrieroboter …“" }
+      - { label: Frage an die Leser, name: frage, widget: string, required: false }
+      - { label: Quelle, name: quelle, widget: string, hint: "Primärquelle, z. B. IFR, World Robotics 2026" }
+      - { label: Link zur Quelle, name: quelleUrl, widget: string, required: false }
+      - { label: Datum, name: datum, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
       - { label: "Entwurf (nicht veröffentlichen)", name: entwurf, widget: boolean, default: false, required: false }

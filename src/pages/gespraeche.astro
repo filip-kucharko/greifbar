@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Liste from '../components/Liste.astro';
+import { alleGespraeche } from '../lib';
+const gespraeche = await alleGespraeche();
+---
+<Layout titel="Gespräche" aktiv="gespraeche" art="liste" beschreibung="Greifbar Gespräch: alle zwei Wochen ein Interview mit einem Menschen aus der Robotik in Österreich, Deutschland und der Schweiz.">
+  <div class="wrap">
+    <section class="archivkopf">
+      <h1>Greifbar Gespräch</h1>
+      <p>Alle zwei Wochen ein Interview mit einem Menschen aus der Robotik: wie er oder sie hineingekommen ist, was Roboter in diesem Beruf wirklich können und was du selbst tun kannst, um einzusteigen.</p>
+    </section>
+    {gespraeche.length === 0
+      ? <p class="leer">Das erste Gespräch erscheint im Jänner 2027.</p>
+      : <Liste artikel={gespraeche} />}
+  </div>
+</Layout>

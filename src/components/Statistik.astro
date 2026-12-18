@@ -1,0 +1,95 @@
+---
+// Eigene Besucherstatistik von Greifbar – ohne Cookies, ohne Speicher im Browser, ohne IP-Adressen.
+// Misst pro Seitenaufruf: aktive Lesezeit, Scrolltiefe, Zeit pro Abschnitt (Elemente mit data-abschnitt
+// und Zwischenüberschriften im Text), Ladezeiten (TTFB, FCP, LCP, CLS, INP), Klicks auf markierte Elemente
+// und Links nach außen. Land und Bundesland ermittelt der Worker aus der Anfrage, gespeichert wird nur die Region.
+import { SEITE, VORSCHAU } from '../config';
+interface Props { art?: string }
+const { art = 'seite' } = Astro.props;
+const ziel = SEITE.statistik;
+---
+{ziel && (
+  <script is:inline define:vars={{ ziel, art, quelle: VORSCHAU ? 'vorschau' : (import.meta.env.PROD ? 'live' : 'lokal') }}>
+    (() => {
+      try {
+        if (navigator.webdriver || /bot|crawl|spider|preview|headless/i.test(navigator.userAgent)) return;
+        const id = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + Date.now());
+        const url = new URL(location.href);
+        const ref = document.referrer ? new URL(document.referrer) : null;
+        const basis = {
+          id, quelle, art,
+          pfad: location.pathname,
+          referrer: ref && ref.host !== location.host ? ref.host : (ref ? 'intern' : ''),
+          utm_source: url.searchParams.get('utm_source') || '',
+          utm_medium: url.searchParams.get('utm_medium') || '',
+          utm_campaign: url.searchParams.get('utm_campaign') || '',
+          breite: innerWidth,
+          sprache: (navigator.language || '').slice(0, 5),
+        };
+        const senden = (typ, daten) => {
+          const body = JSON.stringify({ typ, ...basis, ...daten });
+          if (navigator.sendBeacon && navigator.sendBeacon(ziel, body)) return;
+          fetch(ziel, { method: 'POST', body, keepalive: true, mode: 'no-cors' }).catch(() => {});
+        };
+
+        // Ladezeiten
+        const mess = { ttfb: 0, fcp: 0, lcp: 0, cls: 0, inp: 0 };
+        const nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        if (nav) mess.ttfb = Math.round(nav.responseStart);
+        const beobachten = (typ, fn, extra) => {
+          try { new PerformanceObserver((l) => l.getEntries().forEach(fn)).observe({ type: typ, buffered: true, ...extra }); } catch (e) {}
+        };
+        beobachten('paint', (e) => { if (e.name === 'first-contentful-paint') mess.fcp = Math.round(e.startTime); });
+        beobachten('largest-contentful-paint', (e) => { mess.lcp = Math.round(e.startTime); });
+        beobachten('layout-shift', (e) => { if (!e.hadRecentInput) mess.cls = Math.round((mess.cls + e.value) * 1000) / 1000; });
+        beobachten('event', (e) => { if (e.interactionId) mess.inp = Math.max(mess.inp, Math.round(e.duration)); }, { durationThreshold: 16 });
+
+        // Aktive Lesezeit: zählt nur, wenn der Tab sichtbar ist und in den letzten 30 s etwas passiert ist
+        let aktiv = 0, zuletzt = Date.now(), scroll = 0;
+        const abschnitte = {};
+        ['scroll', 'mousemove', 'keydown', 'touchstart', 'click'].forEach((ev) =>
+          addEventListener(ev, () => { zuletzt = Date.now(); }, { passive: true }));
+        const scrollMessen = () => {
+          const h = document.documentElement.scrollHeight - innerHeight;
+          const p = h > 0 ? Math.round((scrollY / h) * 100) : 100;
+          if (p > scroll) scroll = Math.min(100, p);
+        };
+        addEventListener('scroll', scrollMessen, { passive: true });
+
+        // Abschnitte: markierte Blöcke und Zwischenüberschriften im Artikeltext
+        const marken = [...document.querySelectorAll('[data-abschnitt], .text h2')];
+        const nameVon = (el) => (el.dataset.abschnitt || ('Text: ' + el.textContent.trim())).slice(0, 80);
+        const aktuellerAbschnitt = () => {
+          const mitte = innerHeight * 0.4;
+          let treffer = null;
+          for (const el of marken) {
+            const r = el.getBoundingClientRect();
+            if (el.dataset.abschnitt) { if (r.top <= mitte && r.bottom >= mitte) treffer = nameVon(el); }
+            else if (r.top <= mitte) treffer = nameVon(el);
+          }
+          return treffer;
+        };
+        setInterval(() => {
+          if (document.visibilityState !== 'visible' || Date.now() - zuletzt > 30000) return;
+          aktiv++;
+          const a = aktuellerAbschnitt();
+          if (a) abschnitte[a] = (abschnitte[a] || 0) + 1;
+        }, 1000);
+
+        // Klicks: Elemente mit data-klick und Links nach außen
+        addEventListener('click', (e) => {
+          const el = e.target.closest && e.target.closest('[data-klick], a[href]');
+          if (!el) return;
+          let ziel2 = el.dataset.klick;
+          if (!ziel2 && el.href) { const u = new URL(el.href, location.href); if (u.host !== location.host) ziel2 = 'extern: ' + u.host; }
+          if (ziel2) senden('klick', { ziel: ziel2.slice(0, 120) });
+        }, { capture: true });
+
+        addEventListener('load', () => setTimeout(() => { scrollMessen(); senden('aufruf', { ...mess }); }, 0));
+        const ende = () => senden('ende', { ...mess, aktiv, scroll, abschnitte });
+        addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') ende(); });
+        addEventListener('pagehide', ende);
+      } catch (e) {}
+    })();
+  </script>
+)}

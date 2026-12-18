@@ -1,21 +1,19 @@
 ---
 import '@fontsource/newsreader/400.css';
 import '@fontsource/newsreader/400-italic.css';
-import '@fontsource/newsreader/500.css';
-import '@fontsource/newsreader/600.css';
-import '@fontsource/playfair-display/700.css';
-import '@fontsource/playfair-display/900.css';
-import '@fontsource/source-sans-3/400.css';
-import '@fontsource/source-sans-3/600.css';
-import '@fontsource/source-sans-3/700.css';
+import '@fontsource/bricolage-grotesque/700.css';
+import '@fontsource/bricolage-grotesque/800.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
 import '../styles/global.css';
-import { RUBRIKEN } from '../rubriken';
 import Logo from '../components/Logo.astro';
-import { SEITE } from '../config';
+import Statistik from '../components/Statistik.astro';
+import { SEITE, VORSCHAU } from '../config';
 // Wichtigste Schriften vorladen, damit die Seite beim Laden nicht springt (CLS)
-import fontSans400 from '@fontsource/source-sans-3/files/source-sans-3-latin-400-normal.woff2?url';
-import fontSans600 from '@fontsource/source-sans-3/files/source-sans-3-latin-600-normal.woff2?url';
-import fontSans700 from '@fontsource/source-sans-3/files/source-sans-3-latin-700-normal.woff2?url';
+import fontInter400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
+import fontInter600 from '@fontsource/inter/files/inter-latin-600-normal.woff2?url';
+import fontHead800 from '@fontsource/bricolage-grotesque/files/bricolage-grotesque-latin-800-normal.woff2?url';
 
 interface Props {
   titel?: string;
@@ -29,14 +27,24 @@ interface Props {
   vorladen?: string;
   /** Vorab erreichbarer Artikel (Datum in der Zukunft): nicht in Suchmaschinen */
   noindex?: boolean;
+  /** Art der Seite für die Statistik: start, artikel, gespraech, liste, seite */
+  art?: string;
 }
-const { titel, beschreibung = SEITE.beschreibung, aktiv = '', bild, bildAlt, typ = 'website', datum, vorladen, noindex = false } = Astro.props;
-const seitentitel = titel ? `${titel} – Greifbar` : 'Greifbar – Robotik aus dem DACH-Raum';
+const { titel, beschreibung = SEITE.beschreibung, aktiv = '', bild, bildAlt, typ = 'website', datum, vorladen, noindex = false, art = 'seite' } = Astro.props;
+const seitentitel = titel ? `${titel} – Greifbar` : 'Greifbar – Die Menschen hinter den Robotern';
 const basis = Astro.site ?? new URL('https://greifbar.eu');
 const kanonisch = new URL(Astro.url.pathname, basis).href;
 // SVG-Bilder zeigen LinkedIn & Co. nicht an, dann das Standardbild nehmen
 const vorschaubild = new URL(bild && !bild.endsWith('.svg') ? bild : '/og-standard.png', basis).href;
-const zaehlen = import.meta.env.PROD && SEITE.goatcounter;
+const zaehlen = import.meta.env.PROD && !VORSCHAU && SEITE.goatcounter;
+const rubrikLinks = [
+  { slug: 'logistik', name: 'Logistik' },
+  { slug: 'industrie', name: 'Industrie' },
+  { slug: 'medizin', name: 'Medizin' },
+  { slug: 'mobilitaet', name: 'Mobilität' },
+  { slug: 'forschung', name: 'Forschung' },
+  { slug: 'startups', name: 'Startups' },
+];
 ---
 <!doctype html>
 <html lang="de-AT">
@@ -48,11 +56,13 @@ const zaehlen = import.meta.env.PROD && SEITE.goatcounter;
     </script>
     <title>{seitentitel}</title>
     <meta name="description" content={beschreibung} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {(noindex || VORSCHAU) && <meta name="robots" content="noindex, nofollow" />}
     {vorladen && !vorladen.endsWith('.svg') && <link rel="preload" href={vorladen} as="image" fetchpriority="high" />}
-    <link rel="preload" href={fontSans400} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={fontSans600} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={fontSans700} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fontInter400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fontInter600} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fontHead800} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#FBF6F3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#170D1F" media="(prefers-color-scheme: dark)" />
     <!-- Favicon: Google braucht ein quadratisches Icon, am besten ein Vielfaches von 48 px -->
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -79,38 +89,45 @@ const zaehlen = import.meta.env.PROD && SEITE.goatcounter;
     {zaehlen && <script is:inline async data-goatcounter={`https://${SEITE.goatcounter}.goatcounter.com/count`} src="https://gc.zgo.at/count.js"></script>}
   </head>
   <body>
-    <header class="kopf wrap">
-      <div class="zeile">
-        <span id="heute">Robotik-Nachrichten</span>
-        <span class="rechts">
-          <span>Deutschland · Österreich · Schweiz</span>
-          <button type="button" class="modus" id="modus" aria-label="Dunkelmodus einschalten">
-            <svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
-            <svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            <span class="modus-text">Dunkel</span>
-          </button>
-        </span>
+    <header class="kopf">
+      <div class="wrap">
+        <div class="oben">
+          <a class="marke" href="/" aria-label="Greifbar – Startseite"><Logo size={40} /><span>Greifbar<span class="punkt">.</span></span></a>
+          <nav class="hauptnav" aria-label="Hauptmenü">
+            <a href="/" aria-current={aktiv === 'start' ? 'page' : undefined}>Aktuell</a>
+            <a href="/gespraeche/" aria-current={aktiv === 'gespraeche' ? 'page' : undefined}>Gespräche</a>
+            <a href="/die-zahl/" aria-current={aktiv === 'zahl' ? 'page' : undefined}>Die Zahl</a>
+            <a href="/archiv/" aria-current={aktiv === 'archiv' ? 'page' : undefined}>Archiv</a>
+            <a href="/ueber/" aria-current={aktiv === 'ueber' ? 'page' : undefined}>Über Greifbar</a>
+          </nav>
+          <div class="knoepfe">
+            <button type="button" class="modus" id="modus" aria-label="Dunkelmodus einschalten">
+              <svg class="mond" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
+              <svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <span class="modus-text">Dunkel</span>
+            </button>
+            <a class="knopf" href="/#newsletter" data-klick="Kopf: Newsletter">Newsletter</a>
+          </div>
+        </div>
+        <nav class="chips" aria-label="Rubriken">
+          <a href="/" aria-current={aktiv === 'start' ? 'page' : undefined}>Alle</a>
+          {rubrikLinks.map((r) => (
+            <a href={`/rubrik/${r.slug}/`} aria-current={aktiv === r.slug ? 'page' : undefined}>{r.name}</a>
+          ))}
+        </nav>
       </div>
-      <a class="titelkopf" href="/" aria-label="Greifbar – Startseite"><Logo class="kopflogo" /><span class="wort">Greifbar<span>.</span></span></a>
-      <p class="unterzeile">Robotik aus dem DACH-Raum – kurz, verständlich, eingeordnet</p>
-      <nav class="nav" aria-label="Rubriken">
-        <a href="/" aria-current={aktiv === 'start' ? 'page' : undefined}>Aktuell</a>
-        {RUBRIKEN.map((r) => (
-          <a href={`/rubrik/${r.slug}/`} aria-current={aktiv === r.slug ? 'page' : undefined}>{r.name}</a>
-        ))}
-        <a href="/archiv/" aria-current={aktiv === 'archiv' ? 'page' : undefined}>Archiv</a>
-      </nav>
     </header>
 
-    <main class="wrap">
+    <main>
       <slot />
     </main>
 
     <footer class="fuss">
       <div class="wrap innen">
-        <span class="marke"><Logo size={34} /><span>Greifbar<span>.</span></span></span>
+        <span class="marke"><Logo size={30} /><span>Greifbar<span class="punkt">.</span></span></span>
         <nav aria-label="Service">
           <a href="/archiv/">Archiv</a>
+          <a href="/gespraeche/">Gespräche</a>
           <a href="/ueber/">Über Greifbar</a>
           <a href="/impressum/">Impressum</a>
           <a href="/datenschutz/">Datenschutz</a>
@@ -130,13 +147,6 @@ const zaehlen = import.meta.env.PROD && SEITE.goatcounter;
     </footer>
 
     <script is:inline>
-      {
-        const el = document.getElementById('heute');
-        try {
-          const t = new Date().toLocaleDateString('de-AT', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-          if (el) el.textContent = t;
-        } catch (e) {}
-      }
       {
         const knopf = document.getElementById('modus');
         const wurzel = document.documentElement;
@@ -160,5 +170,6 @@ const zaehlen = import.meta.env.PROD && SEITE.goatcounter;
         }
       }
     </script>
+    <Statistik art={art} />
   </body>
 </html>

@@ -1,92 +1,167 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Kicker from '../components/Kicker.astro';
-import { alleArtikel } from '../lib';
-import { rubrikName } from '../rubriken';
+import Logo from '../components/Logo.astro';
+import { alleArtikel, alleGespraeche, alleZahlen } from '../lib';
+import { rubrikName, datumLang, lesezeit } from '../rubriken';
+import { SEITE } from '../config';
 
 const artikel = await alleArtikel();
-const ohneRueckblick = artikel.filter((a) => a.data.rubrik !== 'wochenrueckblick');
+const normale = artikel.filter((a) => a.data.art !== 'gespraech' && a.data.rubrik !== 'wochenrueckblick');
 // Aufmacher: der neueste Artikel mit "aufmacher: true", sonst einfach der neueste
-const auf = ohneRueckblick.find((a) => a.data.aufmacher) ?? ohneRueckblick[0];
-const rest = ohneRueckblick.filter((a) => a.id !== auf?.id);
-const rueckblick = artikel.find((a) => a.data.rubrik === 'wochenrueckblick');
-const drei = rest.slice(0, 3);
-const gross = rest[3];
-const kurz = rest.slice(4, 10);
+const auf = normale.find((a) => a.data.aufmacher) ?? normale[0];
+// „Neu auf Greifbar“: die nächsten vier Beiträge, Gespräche eingeschlossen
+const neu = artikel.filter((a) => a.id !== auf?.id && a.data.rubrik !== 'wochenrueckblick').slice(0, 4);
+const gezeigt = new Set([auf?.id, ...neu.map((a) => a.id)]);
+const aktuell = normale.filter((a) => !gezeigt.has(a.id)).slice(0, 3);
+const gespraech = (await alleGespraeche())[0];
+const zahl = (await alleZahlen())[0];
+const kicker = (a: any) => (a.data.art === 'gespraech' ? `Gespräch · ${rubrikName(a.data.rubrik)}` : rubrikName(a.data.rubrik));
 ---
-<Layout aktiv="start" vorladen={auf?.data.bild}>
-  {!auf && <p class="leer">Noch keine Artikel veröffentlicht.</p>}
-
-  {auf && (
-    <section class="band">
-      <a href={`/artikel/${auf.id}/`}>
-        <div class="text-teil">
-          <div>
-            <h2>{auf.data.titel}</h2>
-            <p class="lead">{auf.data.lead}</p>
-          </div>
-          <Kicker rubrik={auf.data.rubrik} datum={auf.data.datum} muster={auf.data.muster} />
-        </div>
-        {auf.data.bild && <div class="bildrahmen"><img src={auf.data.bild} alt={auf.data.bildAlt ?? ''} fetchpriority="high" /></div>}
-      </a>
-    </section>
-  )}
-
-  {drei.length > 0 && (
-    <section class="teaser3" aria-label="Aktuelle Artikel">
-      {drei.map((a) => (
-        <article>
-          <a href={`/artikel/${a.id}/`}>
-            <div class="bildrahmen">{a.data.bild && <img src={a.data.bild} alt={a.data.bildAlt ?? ''} loading="lazy" decoding="async" />}</div>
-            <div>
-              <p class="kicker"><span>{rubrikName(a.data.rubrik)}</span>{a.data.muster && <span class="muster">Muster</span>}</p>
-              <span class="titel">{a.data.titel}</span>
+<Layout aktiv="start" vorladen={auf?.data.bild} art="start">
+  <div class="wrap">
+    {!auf && <p class="leer">Noch keine Artikel veröffentlicht.</p>}
+    {auf && (
+      <section class="start-oben">
+        <a class="aufmacher" href={`/artikel/${auf.id}/`} data-abschnitt="Start: Aufmacher">
+          {auf.data.bild
+            ? <div class="bildrahmen"><img src={auf.data.bild} alt={auf.data.bildAlt ?? ''} fetchpriority="high" /></div>
+            : <div class="bildrahmen leer-bild"><Logo /></div>}
+          <p class="kicker">{rubrikName(auf.data.rubrik)}{auf.data.muster && <span class="muster">Musterartikel</span>}</p>
+          <h1>{auf.data.titel}</h1>
+          <p class="lead">{auf.data.lead}</p>
+          {auf.data.fuerDich && (
+            <div class="fuer-dich-kurz">
+              <p class="kicker rosa">Was heißt das für dich?</p>
+              <p>{auf.data.fuerDich}</p>
             </div>
-          </a>
-        </article>
-      ))}
-    </section>
-  )}
-
-  <section class="unten">
-    <div class="hauptspalte">
-      {gross && (
-        <article class="gross">
-          <a href={`/artikel/${gross.id}/`}>
-            {gross.data.bild && <div class="bildrahmen"><img src={gross.data.bild} alt={gross.data.bildAlt ?? ''} loading="lazy" decoding="async" /></div>}
-            <h3>{gross.data.titel}</h3>
-          </a>
-          <div style="margin-top:10px"><Kicker rubrik={gross.data.rubrik} datum={gross.data.datum} muster={gross.data.muster} /></div>
-          <p class="lead">{gross.data.lead}</p>
-        </article>
-      )}
-      {kurz.length > 0 && (
-        <>
-          <h3 class="rubrikkopf" style="font-size:22px">Weitere Meldungen</h3>
-          <ul class="kurz">
-            {kurz.map((a) => (
-              <li><a href={`/artikel/${a.id}/`}><p class="kicker"><span>{rubrikName(a.data.rubrik)}</span></p><span class="titel">{a.data.titel}</span></a></li>
+          )}
+          <p class="meta">Von {auf.data.autor} · {datumLang(auf.data.datum)} · {lesezeit(auf.body ?? '')} Min. Lesezeit</p>
+        </a>
+        <aside class="neu" aria-label="Neu auf Greifbar" data-abschnitt="Start: Neu auf Greifbar">
+          <h2>Neu auf Greifbar</h2>
+          <ul>
+            {neu.map((a) => (
+              <li>
+                <a href={`/artikel/${a.id}/`}>
+                  <span class={`kicker ${a.data.art === 'gespraech' ? 'rosa' : ''}`}>{kicker(a)}</span>
+                  <span class="titel">{a.data.titel}</span>
+                  <span class="meta">{a.data.gast ? `mit ${a.data.gast} · ` : ''}{lesezeit(a.body ?? '')} Min.</span>
+                </a>
+              </li>
             ))}
           </ul>
-        </>
-      )}
+        </aside>
+      </section>
+    )}
+  </div>
+
+  <section class="claim" aria-label="Was Greifbar ist">
+    <div class="wrap">
+      <p>{SEITE.claim}</p>
+      <p>Greifbar erklärt, was in der Robotik in Österreich, der Schweiz und Deutschland passiert, und was das für deinen Einstieg in die Branche heißt.</p>
     </div>
-    <aside class="seitenspalte">
-      {rueckblick && (
-        <a class="rueckblick" href={`/artikel/${rueckblick.id}/`} style="display:block">
-          {rueckblick.data.bild && <div class="bildrahmen" style="margin-bottom:14px"><img src={rueckblick.data.bild} alt="" loading="lazy" decoding="async" /></div>}
-          <Kicker rubrik={rueckblick.data.rubrik} datum={rueckblick.data.datum} muster={rueckblick.data.muster} />
-          <h4>{rueckblick.data.titel}</h4>
-          <p>{rueckblick.data.lead}</p>
-        </a>
-      )}
-      {!rueckblick && (
-        <div class="rueckblick">
-          <p class="kicker"><span>Wochenrückblick</span></p>
-          <h4>Jeden Sonntag: der Wochenrückblick</h4>
-          <p>Die wichtigsten Robotik-Meldungen der Woche aus Deutschland, Österreich und der Schweiz – kurz zusammengefasst.</p>
+  </section>
+
+  <div class="wrap">
+    {aktuell.length > 0 && (
+      <section class="abschnitt" data-abschnitt="Start: Aktuell">
+        <div class="abschnittkopf"><h2>Aktuell</h2><a href="/archiv/">Alle Artikel →</a></div>
+        <div class="karten">
+          {aktuell.map((a) => (
+            <a class="karte" href={`/artikel/${a.id}/`}>
+              {a.data.bild
+                ? <div class="bildrahmen"><img src={a.data.bild} alt={a.data.bildAlt ?? ''} loading="lazy" decoding="async" /></div>
+                : <div class="bildrahmen leer-bild"><Logo /></div>}
+              <p class="kicker">{rubrikName(a.data.rubrik)}</p>
+              <h3>{a.data.titel}</h3>
+              <p class="lead">{a.data.lead}</p>
+              <p class="meta">{lesezeit(a.body ?? '')} Min. Lesezeit</p>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="abschnitt" data-abschnitt="Start: Gespräch">
+      {gespraech ? (
+        <div class="gespraech-block">
+          <div>
+            <p class="kicker rosa">Greifbar Gespräch · {rubrikName(gespraech.data.rubrik)}</p>
+            <p class="zitat">„{gespraech.data.zitat ?? gespraech.data.titel}“</p>
+            <div class="gast">
+              <div class="foto">{gespraech.data.gastBild && <img src={gespraech.data.gastBild} alt="" loading="lazy" />}</div>
+              <div><strong>{gespraech.data.gast}</strong><span>{gespraech.data.gastRolle}</span></div>
+            </div>
+            <a class="knopf dunkel" href={`/artikel/${gespraech.id}/`} data-klick="Start: Interview lesen">Interview lesen</a>
+          </div>
+          <div class="punkte-liste">
+            <h3>{gespraech.data.punkte.length ? 'Was du im Interview erfährst' : gespraech.data.titel}</h3>
+            {gespraech.data.punkte.length > 0 && <ul>{gespraech.data.punkte.map((p) => <li>{p}</li>)}</ul>}
+            <a href="/gespraeche/">Alle Gespräche →</a>
+          </div>
+        </div>
+      ) : (
+        <div class="gespraech-block">
+          <div>
+            <p class="kicker rosa">Greifbar Gespräch</p>
+            <p class="zitat">Alle zwei Wochen ein Interview mit einem Menschen aus der Robotik.</p>
+            <p class="meta" style="margin-top:14px">Das erste Gespräch erscheint im Jänner 2027.</p>
+          </div>
+          <div class="punkte-liste">
+            <h3>Was dich erwartet</h3>
+            <ul>
+              <li>Wie jemand in die Branche gekommen ist</li>
+              <li>Was Roboter in diesem Beruf heute wirklich können</li>
+              <li>Was du selbst tun kannst, um hineinzukommen</li>
+            </ul>
+          </div>
         </div>
       )}
-    </aside>
+    </section>
+
+    {zahl && (
+      <section class="abschnitt" id="die-zahl" data-abschnitt="Start: Die Zahl">
+        <div class="zahl-block">
+          <div>
+            <p class="kicker">Die Zahl der Woche</p>
+            <p class="gross">{zahl.data.zahl}</p>
+          </div>
+          <div>
+            <p class="satz">{zahl.data.text}</p>
+            <p class="meta">Quelle: {zahl.data.quelleUrl ? <a href={zahl.data.quelleUrl} rel="noopener" style="text-decoration:underline">{zahl.data.quelle}</a> : zahl.data.quelle}</p>
+            {zahl.data.frage && <p class="frage">{zahl.data.frage}</p>}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="zwei" data-abschnitt="Start: Einstieg">
+      <div class="kasten">
+        <p class="kicker rosa">Mein Einstieg · ab April</p>
+        <h3>Junge Fachleute erzählen, wie sie in die Robotik gekommen sind.</h3>
+      </div>
+      <div class="kasten">
+        <p class="kicker rosa">Wer sucht wen · ab April</p>
+        <h3>Praktika und Einstiegsjobs bei Robotikfirmen in DACH, einmal im Monat.</h3>
+      </div>
+    </section>
+  </div>
+
+  <section class="newsletter" id="newsletter" data-abschnitt="Start: Newsletter">
+    <div class="wrap">
+      <div>
+        <h2>Der Greifbar-Newsletter</h2>
+        <p>Ab April jeden zweiten Freitag, kostenlos, in rund fünf Minuten gelesen:</p>
+        <ul>
+          <li>das neue Gespräch in drei Sätzen</li>
+          <li>die wichtigsten Artikel mit Einordnung</li>
+          <li>die Zahl und neue Praktika und Einstiegsjobs</li>
+        </ul>
+      </div>
+      <div>
+        <p style="margin-bottom:12px">Bis zum Start: Greifbar auf LinkedIn folgen.</p>
+        <a class="knopf" href="https://www.linkedin.com/company/greifbar-eu/" target="_blank" rel="noopener" data-klick="Newsletter: LinkedIn folgen">Auf LinkedIn folgen</a>
+      </div>
+    </div>
   </section>
 </Layout>

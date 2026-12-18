@@ -37,6 +37,11 @@
     z.push('');
     z.push('TEXT:');
     z.push((d.body || '').trim());
+    if (d.fuerDich) {
+      z.push('');
+      z.push('WAS HEISST DAS FÜR DICH:');
+      z.push(String(d.fuerDich).trim());
+    }
     if (d.einordnung) {
       z.push('');
       z.push('WARUM DAS WICHTIG IST:');

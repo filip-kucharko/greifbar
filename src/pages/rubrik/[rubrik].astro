@@ -11,9 +11,11 @@ const { rubrik } = Astro.params;
 const { name } = Astro.props;
 const artikel = (await alleArtikel()).filter((a) => a.data.rubrik === rubrik);
 ---
-<Layout titel={name} aktiv={rubrik}>
+<Layout titel={name} aktiv={rubrik} art="liste">
+  <div class="wrap">
   <section class="archivkopf"><h1>{name}</h1></section>
   {artikel.length === 0
     ? <p class="leer">In dieser Rubrik gibt es noch keine Artikel.</p>
     : <Liste artikel={artikel} />}
+  </div>
 </Layout>

@@ -1,0 +1,31 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { alleZahlen } from '../lib';
+import { datumLang } from '../rubriken';
+const zahlen = await alleZahlen();
+---
+<Layout titel="Die Zahl" aktiv="zahl" art="liste" beschreibung="Jede Woche eine Zahl, die zeigt, wo die Robotik-Branche in Österreich, Deutschland und der Schweiz steht.">
+  <div class="wrap">
+    <section class="archivkopf">
+      <h1>Die Zahl</h1>
+      <p>Jede Woche eine Zahl, die zeigt, wo die Robotik steht. Immer mit Primärquelle.</p>
+    </section>
+    {zahlen.length === 0 && <p class="leer">Die erste Zahl erscheint mit dem Start im Jänner.</p>}
+    {zahlen.map((z) => (
+      <section class="abschnitt" style="padding-top:16px" id={z.id}>
+        <div class="zahl-block">
+          <div>
+            <p class="kicker"><time datetime={z.data.datum.toISOString().slice(0, 10)}>{datumLang(z.data.datum)}</time></p>
+            <p class="gross">{z.data.zahl}</p>
+          </div>
+          <div>
+            <p class="satz">{z.data.text}</p>
+            <p class="meta">Quelle: {z.data.quelleUrl ? <a href={z.data.quelleUrl} rel="noopener" style="text-decoration:underline">{z.data.quelle}</a> : z.data.quelle}</p>
+            {z.data.frage && <p class="frage">{z.data.frage}</p>}
+          </div>
+        </div>
+      </section>
+    ))}
+    <div style="height:48px"></div>
+  </div>
+</Layout>

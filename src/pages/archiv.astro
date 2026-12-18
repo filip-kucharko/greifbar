@@ -5,9 +5,11 @@ import { alleArtikel } from '../lib';
 import { RUBRIKEN } from '../rubriken';
 const artikel = await alleArtikel();
 ---
-<Layout titel="Archiv" aktiv="archiv">
+<Layout titel="Archiv" aktiv="archiv" art="liste">
+  <div class="wrap">
   <section class="archivkopf">
     <h1>Archiv</h1>
+    <p>Alle Artikel und Gespräche auf Greifbar.</p>
     <div class="filter" role="group" aria-label="Nach Rubrik filtern">
       <button type="button" data-f="" aria-pressed="true">Alle</button>
       {RUBRIKEN.map((r) => <button type="button" data-f={r.slug} aria-pressed="false">{r.name}</button>)}
@@ -46,4 +48,5 @@ const artikel = await alleArtikel();
       anwenden();
     }
   </script>
+  </div>
 </Layout>

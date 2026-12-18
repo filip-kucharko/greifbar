@@ -21,3 +21,15 @@ export async function vorabArtikel() {
   const jetzt = Date.now();
   return getCollection('artikel', ({ data }) => !data.entwurf && data.datum.valueOf() > jetzt);
 }
+
+// Nur „Greifbar Gespräche“ (Interviews)
+export async function alleGespraeche() {
+  return (await alleArtikel()).filter((a) => a.data.art === 'gespraech');
+}
+
+// „Die Zahl“: veröffentlichte Einträge, neueste zuerst
+export async function alleZahlen() {
+  const jetzt = Date.now();
+  const liste = await getCollection('zahl', ({ data }) => !data.entwurf && data.datum.valueOf() <= jetzt);
+  return liste.sort((a, b) => b.data.datum.valueOf() - a.data.datum.valueOf());
+}

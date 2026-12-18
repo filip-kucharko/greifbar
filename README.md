@@ -74,3 +74,16 @@ Die Folientexte stehen in `paket.json` unter `post` (Felder siehe Kopf von `scri
 `*Wort*` wird hellblau hervorgehoben. Pakete ohne `post` werden aus den alten Feldern erzeugt.
 Drei Varianten (`nacht`, `hell`, `vollbild`) wechseln automatisch ab; fest wählen mit `post.variante`.
 Zum Testen: `python3 scripts/social/render.py <paket.json> hell`.
+
+## Neues Design (Zweig `neu`, Launch etwa 11.1.2027)
+
+Das neue Design (Violett/Rosa, Magazin-Startseite, Gespräche, „Die Zahl“, eigene Statistik) liegt im Zweig `neu`.
+Die Seite auf greifbar.eu (Zweig `main`) bleibt bis zum Launch unverändert. Artikel weiter wie gewohnt im CMS schreiben;
+vor dem Launch wird `main` in `neu` übernommen und dann `neu` nach `main`.
+
+**Vorschau:** Cloudflare Pages baut den Zweig `neu` automatisch (Build `npm run build`, Ausgabe `dist`).
+Dort setzt Cloudflare `CF_PAGES=1`; die Seite ist dann für Suchmaschinen gesperrt (`noindex`, `robots.txt`)
+und zählt in der Statistik als „vorschau“. Lokal: `VORSCHAU=1 npm run build`.
+
+**Neue Felder im CMS:** Art (Artikel / Greifbar Gespräch), „Was heißt das für dich?“, bei Gesprächen Gast, Rolle,
+Porträt, Zitat und drei Punkte „Was du im Interview erfährst“. Neue Sammlung „Die Zahl“ (`src/content/zahl/`).
