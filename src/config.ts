@@ -3,6 +3,8 @@ export const SEITE = {
   name: 'Greifbar',
   claim: 'Die Menschen hinter den Robotern.',
   beschreibung: 'Robotik aus Österreich, Deutschland und der Schweiz: wer Roboter baut, wie sie Arbeit verändern und wie du selbst in die Branche kommst.',
+  // Filips LinkedIn-Profil für „Über Greifbar“. Leer (''): kein Knopf.
+  linkedinFilip: 'https://www.linkedin.com/in/filip-kucharko-9649b0285/',
   // Newsletter: Adresse des Brevo-Formulars (https://….sibforms.com/serve/…).
   // Leer (''): keine Anmeldung möglich, auf der echten Seite steht dann der LinkedIn-Hinweis.
   newsletterFormular: '',

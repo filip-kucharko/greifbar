@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { SEITE } from '../config';
 ---
 <Layout titel="Über Greifbar" aktiv="ueber" art="seite">
   <div class="wrap">
@@ -13,7 +14,17 @@ import Layout from '../layouts/Layout.astro';
         <li><strong>Bald:</strong> ein <a href="#newsletter">Newsletter</a> jeden zweiten Freitag. Eintragen kannst du dich jetzt schon.</li>
       </ul>
       <h2>Wer dahinter steht</h2>
-      <p>Greifbar wird von Filip Kucharko aus Wien herausgegeben. Zu jeder Meldung verlinken wir die Originalquelle, damit du nachlesen kannst. Bilder stammen von uns oder sind Pressebilder mit Angabe der Quelle.</p>
+      <div class="person">
+        <img src="/bilder/filip-kucharko.webp" alt="Filip Kucharko" width="640" height="800" loading="lazy" decoding="async" />
+        <div>
+          <p class="name">Filip Kucharko</p>
+          <p class="rolle">Gründer und Herausgeber</p>
+          <p>Ich bin Filip aus Wien. Ich habe die HTL für Informatik abgeschlossen und will selbst in die Robotik. Auf Greifbar spreche ich mit Leuten, die schon dort arbeiten, und schreibe auf, was sich in der Branche tut.</p>
+          {SEITE.linkedinFilip && <a class="knopf" href={SEITE.linkedinFilip} target="_blank" rel="noopener" data-klick="Über: Filip auf LinkedIn">Filip auf LinkedIn</a>}
+        </div>
+      </div>
+      <h2>Wie wir arbeiten</h2>
+      <p>Zu jeder Meldung verlinken wir die Originalquelle, damit du nachlesen kannst. Bilder stammen von uns oder sind Pressebilder mit Angabe der Quelle.</p>
       <h2>Kontakt</h2>
       <p>Hinweise, Vorschläge für Gespräche und Korrekturen gerne an: <strong>redaktion@greifbar.eu</strong></p>
     </article>
