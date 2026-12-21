@@ -52,7 +52,7 @@ const zeigen = Boolean(adresse) || VORSCHAU || import.meta.env.DEV;
       if (antwort.ok && daten.success) {
         form.querySelectorAll('label, .zeile, .klein').forEach((el) => { el.hidden = true; });
         status.classList.add('fertig');
-        status.textContent = 'Fast geschafft! Wir haben dir eine E-Mail geschickt. Klick dort auf „Anmeldung bestätigen“. Bei Gmail liegt sie oft unter „Werbung“, sonst schau kurz im Spam nach.';
+        status.textContent = 'Fast geschafft! Wir haben dir eine E-Mail geschickt. Bitte klick auf den Link darin. Nichts da? Schau auch unter „Werbung“ und im Spam nach.';
       } else {
         status.textContent = 'Das hat nicht geklappt. Prüf bitte deine E-Mail-Adresse und versuch es noch einmal.';
       }
