@@ -6,7 +6,7 @@ COLOUR and TYPE: Farbwelt „Pflaume“ (Tinte, Violett, Rosa) in hell und dunke
 LAYOUT: max. 1200px, großzügige Abstände, abgerundete Karten, mobil einspaltig
 */
 :root {
-  color-scheme: light dark;
+  color-scheme: dark; /* Standard: dunkel, hell nur nach dem Umschalten */
   --bg: light-dark(#FBF6F3, #170D1F);
   --ink: light-dark(#2B1633, #F7EEF5);
   --on-ink: light-dark(#FBF6F3, #1A0F22);
@@ -148,20 +148,26 @@ a:hover h1, a:hover h2, a:hover h3, a:hover .titel { text-decoration: underline;
 .zahl-block .gross { font: 800 clamp(72px, 10vw, 120px)/1 var(--head); letter-spacing: -0.04em; color: var(--rose); margin: 0; white-space: nowrap; }
 .zahl-block .satz { font: 700 clamp(20px, 2.2vw, 26px)/1.25 var(--head); margin: 0 0 10px; }
 .zahl-block .frage { font: 19px/1.5 var(--serif); margin: 10px 0 0; }
-.zwei { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding: 32px 0 64px; }
-.kasten { border-radius: var(--radius); border: 1px solid var(--line); background: var(--card); padding: 28px; }
-.kasten h3 { font: 700 22px/1.2 var(--head); margin: 0; }
-.kasten p { margin: 8px 0 0; color: var(--mute); }
+.luft { height: 64px; }
 .newsletter { background: var(--news); color: #F7EEF5; }
 .newsletter .wrap { display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: center; justify-content: space-between; padding-top: 56px; padding-bottom: 56px; }
 .newsletter h2 { font: 700 34px/1.1 var(--head); letter-spacing: -0.02em; margin: 0 0 8px; }
 .newsletter p { margin: 0; opacity: 0.85; max-width: 560px; }
 .newsletter ul { margin: 12px 0 0; padding-left: 20px; opacity: 0.85; }
+.anmeldung { flex: 1 1 340px; max-width: 460px; }
+.anmeldung label { display: block; font: 600 15px/1.3 var(--sans); margin: 0 0 8px; }
+.anmeldung .zeile { display: flex; flex-wrap: wrap; gap: 10px; }
+.anmeldung input[type='email'] { flex: 1 1 200px; font: 16px var(--sans); min-height: 48px; padding: 0 18px; border-radius: 999px; border: 1px solid #A98FB5; background: #170D1F; color: #F7EEF5; }
+.anmeldung input::placeholder { color: #B5A2BE; }
+.anmeldung .knopf { min-height: 48px; }
+.newsletter .anmeldung .klein { font-size: 13px; line-height: 1.5; margin-top: 12px; }
+.anmeldung .klein a { text-decoration: underline; }
+.newsletter .anmeldung .status { font-size: 14px; margin-top: 10px; opacity: 1; }
+.anmeldung .status:empty { display: none; }
 .newsletter .knopf { background: var(--rose-button); color: #fff; }
 @media (max-width: 900px) {
   .start-oben, .gespraech-block { grid-template-columns: minmax(0, 1fr); }
   .karten { grid-template-columns: minmax(0, 1fr); }
-  .zwei { grid-template-columns: minmax(0, 1fr); }
   .zahl-block { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 }
 @media (min-width: 600px) and (max-width: 900px) {
@@ -218,7 +224,7 @@ header.artikel .lead { font: 21px/1.5 var(--serif); color: var(--mute); }
   .folgen .logo { width: 48px; height: 48px; }
   .folgen-knoepfe { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; }
 }
-.mehr { padding: 24px 0 48px; }
+.mehr { padding-top: 24px; padding-bottom: 48px; }
 .mehr .karten { margin-top: 8px; }
 
 /* ---------- Listen, Archiv, Rubriken ---------- */
@@ -259,3 +265,24 @@ header.artikel .lead { font: 21px/1.5 var(--serif); color: var(--mute); }
   .bildrahmen img { transition: transform 0.5s ease; }
   a:hover .bildrahmen img { transform: scale(1.025); }
 }
+
+/* ---------- Bewegung (Scrollen und Einblenden: components/Bewegung.astro) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Weicher Übergang zwischen Seiten; ältere Browser laden einfach normal */
+  @view-transition { navigation: auto; }
+  .kopf { view-transition-name: kopf; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.22s; }
+
+  @keyframes auftauchen { from { opacity: 0; transform: translateY(16px); } }
+  .archivkopf, .liste:not(.neu-gefiltert) li:not(.warte):not(.da), .liste.neu-gefiltert li:not([hidden]) { animation: auftauchen 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  .liste li:nth-child(1) { animation-delay: 0.04s; }
+  .liste li:nth-child(2) { animation-delay: 0.09s; }
+  .liste li:nth-child(3) { animation-delay: 0.14s; }
+  .liste li:nth-child(4) { animation-delay: 0.19s; }
+  .liste li:nth-child(n + 5) { animation-delay: 0.24s; }
+
+  .warte { opacity: 0; transform: translateY(22px); }
+  .warte.da { opacity: 1; transform: none; transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .chips a, .hauptnav a, .knopf, .modus { transition: background-color 0.2s, color 0.2s, border-color 0.2s, filter 0.2s; }
+}
+@media print { .warte { opacity: 1; transform: none; } }

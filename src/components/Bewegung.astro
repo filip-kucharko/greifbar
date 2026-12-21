@@ -1,0 +1,56 @@
+---
+// Sanfte Bewegung: schnelles Scrollen zu Zielen auf derselben Seite und Einblenden beim Scrollen.
+// Wer im System „Bewegung reduzieren“ eingestellt hat, sieht alles ohne Animation.
+---
+<script is:inline>
+  (() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    // Links wie #newsletter: in höchstens 0,7 s hinscrollen statt springen
+    let lauf = 0;
+    const stopp = () => { lauf++; };
+    ['wheel', 'touchstart', 'keydown'].forEach((t) => addEventListener(t, stopp, { passive: true }));
+    addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = e.target.closest?.('a[href*="#"]');
+      if (!link) return;
+      const url = new URL(link.href);
+      if (url.origin !== location.origin || url.pathname !== location.pathname || !url.hash) return;
+      const ziel = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+      if (!ziel) return;
+      e.preventDefault();
+      const nr = ++lauf, von = scrollY, start = performance.now();
+      const ende = () => Math.min(von + ziel.getBoundingClientRect().top + (scrollY - von), document.documentElement.scrollHeight - innerHeight);
+      const dauer = Math.min(700, 350 + Math.abs(ende() - von) * 0.12);
+      const schritt = (jetzt) => {
+        if (nr !== lauf) return;
+        const t = Math.min(1, Math.max(0, (jetzt - start) / dauer));
+        const k = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        scrollTo(0, von + (ende() - von) * k);
+        if (t < 1) return requestAnimationFrame(schritt);
+        history.replaceState(null, '', url.hash);
+        const feld = ziel.querySelector('input[type="email"]');
+        // Am Handy nicht: dort würde sonst sofort die Tastatur aufgehen
+        if (feld && matchMedia('(hover: hover)').matches) feld.focus({ preventScroll: true });
+      };
+      requestAnimationFrame(schritt);
+    });
+
+    // Blöcke unterhalb des sichtbaren Bereichs beim Scrollen einblenden
+    if (!('IntersectionObserver' in window)) return;
+    const seher = new IntersectionObserver((liste) => {
+      let i = 0;
+      liste.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.style.transitionDelay = `${Math.min(i++, 4) * 60}ms`;
+        e.target.classList.add('da');
+        seher.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -6% 0px' });
+    document.querySelectorAll('.karte, .liste li, .abschnittkopf, .gespraech-block, .zahl-block').forEach((el) => {
+      if (el.getBoundingClientRect().top < innerHeight) return;
+      el.classList.add('warte');
+      seher.observe(el);
+    });
+  })();
+</script>

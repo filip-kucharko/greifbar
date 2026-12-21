@@ -3,6 +3,9 @@ export const SEITE = {
   name: 'Greifbar',
   claim: 'Die Menschen hinter den Robotern.',
   beschreibung: 'Robotik aus Österreich, Deutschland und der Schweiz: wer Roboter baut, wie sie Arbeit verändern und wie du selbst in die Branche kommst.',
+  // Newsletter: Adresse des Brevo-Formulars (https://….sibforms.com/serve/…).
+  // Leer (''): keine Anmeldung möglich, auf der echten Seite steht dann der LinkedIn-Hinweis.
+  newsletterFormular: '',
   // GoatCounter-Code (alte Besucherstatistik). Leer lassen ('') schaltet sie ab.
   // Läuft nach dem Launch noch ein paar Wochen parallel zur eigenen Statistik.
   goatcounter: 'greifbar',

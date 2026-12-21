@@ -34,6 +34,7 @@ const artikel = await alleArtikel();
         zeilen.forEach((z) => {
           const ok = (!rubrik || z.dataset.rubrik === rubrik) && (!q || z.dataset.text.includes(q));
           z.hidden = !ok;
+          z.classList.remove('warte');
           if (ok) n++;
         });
         knoepfe.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.f === rubrik)));
@@ -41,6 +42,8 @@ const artikel = await alleArtikel();
       };
       knoepfe.forEach((b) => b.addEventListener('click', () => {
         rubrik = b.dataset.f;
+        const liste = document.getElementById('liste');
+        liste.classList.remove('neu-gefiltert'); void liste.offsetWidth; liste.classList.add('neu-gefiltert');
         try { history.replaceState(null, '', rubrik ? '#' + rubrik : location.pathname); } catch (e) {}
         anwenden();
       }));

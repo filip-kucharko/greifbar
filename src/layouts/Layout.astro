@@ -8,6 +8,8 @@ import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
+import Newsletter from '../components/Newsletter.astro';
+import Bewegung from '../components/Bewegung.astro';
 import Statistik from '../components/Statistik.astro';
 import { SEITE, VORSCHAU } from '../config';
 // Wichtigste Schriften vorladen, damit die Seite beim Laden nicht springt (CLS)
@@ -61,8 +63,7 @@ const rubrikLinks = [
     <link rel="preload" href={fontInter400} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={fontInter600} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={fontHead800} as="font" type="font/woff2" crossorigin />
-    <meta name="theme-color" content="#FBF6F3" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#170D1F" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#170D1F" />
     <!-- Favicon: Google braucht ein quadratisches Icon, am besten ein Vielfaches von 48 px -->
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -106,7 +107,7 @@ const rubrikLinks = [
               <svg class="sonne" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
               <span class="modus-text">Dunkel</span>
             </button>
-            <a class="knopf" href="/#newsletter" data-klick="Kopf: Newsletter">Newsletter</a>
+            <a class="knopf" href="#newsletter" data-klick="Kopf: Newsletter">Newsletter</a>
           </div>
         </div>
         <nav class="chips" aria-label="Rubriken">
@@ -121,6 +122,7 @@ const rubrikLinks = [
     <main>
       <slot />
     </main>
+    <Newsletter />
 
     <footer class="fuss">
       <div class="wrap innen">
@@ -150,26 +152,28 @@ const rubrikLinks = [
       {
         const knopf = document.getElementById('modus');
         const wurzel = document.documentElement;
-        const systemDunkel = window.matchMedia('(prefers-color-scheme: dark)');
-        const istDunkel = () => wurzel.dataset.theme ? wurzel.dataset.theme === 'dark' : systemDunkel.matches;
+        // Standard ist dunkel, hell nur nach dem Umschalten
+        const istDunkel = () => wurzel.dataset.theme !== 'light';
         const anzeigen = () => {
           const dunkel = istDunkel();
           knopf.setAttribute('aria-label', dunkel ? 'Hellmodus einschalten' : 'Dunkelmodus einschalten');
           knopf.querySelector('.modus-text').textContent = dunkel ? 'Hell' : 'Dunkel';
           knopf.classList.toggle('ist-dunkel', dunkel);
+          document.querySelector('meta[name="theme-color"]').content = dunkel ? '#170D1F' : '#FBF6F3';
         };
         if (knopf) {
           anzeigen();
           knopf.addEventListener('click', () => {
             const neu = istDunkel() ? 'light' : 'dark';
-            wurzel.dataset.theme = neu;
+            const wechseln = () => { wurzel.dataset.theme = neu; anzeigen(); };
             try { localStorage.setItem('theme', neu); } catch (e) {}
-            anzeigen();
+            if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(wechseln);
+            else wechseln();
           });
-          systemDunkel.addEventListener?.('change', anzeigen);
         }
       }
     </script>
+    <Bewegung />
     <Statistik art={art} />
   </body>
 </html>

@@ -1,0 +1,44 @@
+---
+// Newsletter-Anmeldung, steht unten auf jeder Seite (Ziel des Knopfs im Kopf).
+// Das Formular schickt direkt an Brevo (Double-Opt-in). Adresse in src/config.ts: newsletterFormular.
+// Ohne Adresse: in der Vorschau ein Formular ohne Funktion, auf der echten Seite der LinkedIn-Hinweis.
+import { SEITE, VORSCHAU } from '../config';
+const adresse = SEITE.newsletterFormular;
+const zeigen = Boolean(adresse) || VORSCHAU || import.meta.env.DEV;
+---
+<section class="newsletter" id="newsletter" data-abschnitt="Newsletter" aria-labelledby="newsletter-titel">
+  <div class="wrap">
+    <div>
+      <h2 id="newsletter-titel">Der Greifbar-Newsletter</h2>
+      <p>Startet im April, dann jeden zweiten Freitag, kostenlos und in rund fünf Minuten gelesen. Trag dich jetzt ein, dann bekommst du die erste Ausgabe.</p>
+      <ul>
+        <li>das neue Gespräch in drei Sätzen</li>
+        <li>die wichtigsten Artikel mit Einordnung</li>
+      </ul>
+    </div>
+    {zeigen ? (
+      <form class="anmeldung" method="post" action={adresse || undefined} target={adresse ? '_blank' : undefined} data-bereit={adresse ? 'ja' : 'nein'}>
+        <label for="nl-email">Deine E-Mail-Adresse</label>
+        <div class="zeile">
+          <input id="nl-email" name="EMAIL" type="email" required autocomplete="email" placeholder="name@beispiel.at" />
+          <button class="knopf" type="submit" data-klick="Newsletter: Anmelden">Anmelden</button>
+        </div>
+        <input class="nur-vorleser" type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <input type="hidden" name="locale" value="de" />
+        <p class="klein">Du bekommst zuerst eine E-Mail zur Bestätigung. Abmelden geht jederzeit. Mehr dazu im <a href="/datenschutz/">Datenschutz</a>.</p>
+        <p class="status" role="status"></p>
+      </form>
+    ) : (
+      <div>
+        <p style="margin-bottom:12px">Bis zum Start: Greifbar auf LinkedIn folgen.</p>
+        <a class="knopf" href="https://www.linkedin.com/company/greifbar-eu/" target="_blank" rel="noopener" data-klick="Newsletter: LinkedIn folgen">Auf LinkedIn folgen</a>
+      </div>
+    )}
+  </div>
+</section>
+<script is:inline>
+  document.querySelector('.anmeldung[data-bereit="nein"]')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    e.currentTarget.querySelector('.status').textContent = 'Vorschau: Die Anmeldung ist noch nicht verbunden, deine Adresse wurde nicht gespeichert.';
+  });
+</script>
