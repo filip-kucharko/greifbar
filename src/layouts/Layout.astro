@@ -97,7 +97,7 @@ const rubrikLinks = [
           <nav class="hauptnav" aria-label="Hauptmenü">
             <a href="/" aria-current={aktiv === 'start' ? 'page' : undefined}>Aktuell</a>
             <a href="/gespraeche/" aria-current={aktiv === 'gespraeche' ? 'page' : undefined}>Gespräche</a>
-            <a href="/die-zahl/" aria-current={aktiv === 'zahl' ? 'page' : undefined}>Die Zahl</a>
+            {SEITE.dieZahl && <a href="/die-zahl/" aria-current={aktiv === 'zahl' ? 'page' : undefined}>Die Zahl</a>}
             <a href="/archiv/" aria-current={aktiv === 'archiv' ? 'page' : undefined}>Archiv</a>
             <a href="/ueber/" aria-current={aktiv === 'ueber' ? 'page' : undefined}>Über Greifbar</a>
           </nav>

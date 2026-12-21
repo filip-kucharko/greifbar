@@ -6,6 +6,9 @@ export const SEITE = {
   // Newsletter: Adresse des Brevo-Formulars (https://….sibforms.com/serve/…).
   // Leer (''): keine Anmeldung möglich, auf der echten Seite steht dann der LinkedIn-Hinweis.
   newsletterFormular: '',
+  // „Die Zahl“ ist seit 21.12.2026 ausgeblendet. Zum Einschalten: hier true setzen und
+  // src/pages/_die-zahl.astro wieder in die-zahl.astro umbenennen, dazu /die-zahl/ in sitemap.xml.ts und den Punkt in ueber.astro ergänzen (Inhalte: src/content/zahl/).
+  dieZahl: false as boolean,
   // GoatCounter-Code (alte Besucherstatistik). Leer lassen ('') schaltet sie ab.
   // Läuft nach dem Launch noch ein paar Wochen parallel zur eigenen Statistik.
   goatcounter: 'greifbar',

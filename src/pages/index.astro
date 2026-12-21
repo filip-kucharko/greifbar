@@ -14,7 +14,7 @@ const neu = artikel.filter((a) => a.id !== auf?.id && a.data.rubrik !== 'wochenr
 const gezeigt = new Set([auf?.id, ...neu.map((a) => a.id)]);
 const aktuell = normale.filter((a) => !gezeigt.has(a.id)).slice(0, 3);
 const gespraech = (await alleGespraeche())[0];
-const zahl = (await alleZahlen())[0];
+const zahl = SEITE.dieZahl ? (await alleZahlen())[0] : undefined;
 const kicker = (a: any) => (a.data.art === 'gespraech' ? `Gespräch · ${rubrikName(a.data.rubrik)}` : rubrikName(a.data.rubrik));
 ---
 <Layout aktiv="start" vorladen={auf?.data.bild} art="start">

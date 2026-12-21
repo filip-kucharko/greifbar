@@ -12,7 +12,6 @@ export const GET: APIRoute = async ({ site }) => {
     { loc: u('/'), lastmod: neueste },
     { loc: u('/archiv/'), lastmod: neueste },
     { loc: u('/gespraeche/') },
-    { loc: u('/die-zahl/') },
     ...RUBRIKEN.map((r) => ({ loc: u(`/rubrik/${r.slug}/`) })),
     ...artikel.map((a) => ({ loc: u(`/artikel/${a.id}/`), lastmod: a.data.datum.toISOString().slice(0, 10) })),
     { loc: u('/ueber/') },
