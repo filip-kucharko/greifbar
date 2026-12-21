@@ -37,8 +37,30 @@ const zeigen = Boolean(adresse) || VORSCHAU || import.meta.env.DEV;
   </div>
 </section>
 <script is:inline>
-  document.querySelector('.anmeldung[data-bereit="nein"]')?.addEventListener('submit', (e) => {
+  document.querySelector('.anmeldung')?.addEventListener('submit', async (e) => {
+    const form = e.currentTarget, status = form.querySelector('.status'), knopf = form.querySelector('button');
     e.preventDefault();
-    e.currentTarget.querySelector('.status').textContent = 'Vorschau: Die Anmeldung ist noch nicht verbunden, deine Adresse wurde nicht gespeichert.';
+    if (form.dataset.bereit === 'nein') {
+      status.textContent = 'Vorschau: Die Anmeldung ist noch nicht verbunden, deine Adresse wurde nicht gespeichert.';
+      return;
+    }
+    knopf.disabled = true;
+    status.textContent = 'Einen Moment …';
+    try {
+      const antwort = await fetch(form.action + (form.action.includes('?') ? '&' : '?') + 'isAjax=1', { method: 'POST', body: new FormData(form) });
+      const daten = await antwort.json();
+      if (antwort.ok && daten.success) {
+        form.querySelectorAll('label, .zeile, .klein').forEach((el) => { el.hidden = true; });
+        status.classList.add('fertig');
+        status.textContent = 'Fast geschafft! Klick bitte noch auf den Link in der E-Mail, die wir dir gerade geschickt haben. Nichts da? Schau kurz im Spam-Ordner nach.';
+      } else {
+        status.textContent = 'Das hat nicht geklappt. Prüf bitte deine E-Mail-Adresse und versuch es noch einmal.';
+      }
+    } catch (fehler) {
+      // Keine lesbare Antwort: Formular ganz normal abschicken, Brevo zeigt dann seine eigene Seite
+      status.textContent = '';
+      form.submit();
+    }
+    knopf.disabled = false;
   });
 </script>

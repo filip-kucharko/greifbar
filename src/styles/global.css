@@ -163,6 +163,8 @@ a:hover h1, a:hover h2, a:hover h3, a:hover .titel { text-decoration: underline;
 .newsletter .anmeldung .klein { font-size: 13px; line-height: 1.5; margin-top: 12px; }
 .anmeldung .klein a { text-decoration: underline; }
 .newsletter .anmeldung .status { font-size: 14px; margin-top: 10px; opacity: 1; }
+.anmeldung [hidden] { display: none; }
+.newsletter .anmeldung .status.fertig { font-size: 17px; line-height: 1.5; margin: 0; padding: 18px 20px; border-radius: 16px; background: #170D1F; }
 .anmeldung .status:empty { display: none; }
 .newsletter .knopf { background: var(--rose-button); color: #fff; }
 @media (max-width: 900px) {

@@ -7,7 +7,7 @@ export const SEITE = {
   linkedinFilip: 'https://www.linkedin.com/in/filip-kucharko-9649b0285/',
   // Newsletter: Adresse des Brevo-Formulars (https://….sibforms.com/serve/…).
   // Leer (''): keine Anmeldung möglich, auf der echten Seite steht dann der LinkedIn-Hinweis.
-  newsletterFormular: '',
+  newsletterFormular: 'https://8c7abb6d.sibforms.com/serve/MUIFAC5RYB-6QkScxDVXstHJj-aogniHdq7ELDq06M8F5XpnYeF7ZkJb0PgEo21urRJuUnqVDJ9L9kMzZpZghfYV2gOozth7oXA36kVk1eqChtxNdIXFX73Hf9U33_x1Pw3b9lOGNiAvboF1UFLDeLcwv5jH0USp1JzzZnKDDSaE0ImEZ2Q_vaA-z4e_JHRGJzeJYODx7KcAbB_iYA==',
   // „Die Zahl“ ist seit 21.12.2026 ausgeblendet. Zum Einschalten: hier true setzen und
   // src/pages/_die-zahl.astro wieder in die-zahl.astro umbenennen, dazu /die-zahl/ in sitemap.xml.ts und den Punkt in ueber.astro ergänzen (Inhalte: src/content/zahl/).
   dieZahl: false as boolean,
