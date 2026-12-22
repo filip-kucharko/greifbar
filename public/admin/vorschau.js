@@ -88,8 +88,18 @@
 
   const { useState, useRef } = CMS.React;
 
-  function ArtikelVorschau({ entry, widgetFor, document: doc }) {
+  function ArtikelVorschau({ entry, widgetFor, getAsset, document: doc }) {
     const d = alsJs(entry.get('data')) || {};
+    let bildUrl = '';
+    if (d.bild) {
+      try {
+        const a = getAsset ? getAsset(d.bild) : null;
+        bildUrl = (a && (a.url || a.toString())) || d.bild;
+      } catch (e) {
+        bildUrl = d.bild;
+      }
+      if (typeof bildUrl !== 'string' || !/^(\/|https?:|blob:|data:)/.test(bildUrl)) bildUrl = d.bild;
+    }
     const text = alsText(d);
     const [status, setStatus] = useState('');
     const [offen, setOffen] = useState(false);
@@ -133,7 +143,18 @@
           <h1 data-key-path="titel">${d.titel || 'Titel'}</h1>
           <p class="gb-lead" data-key-path="lead">${d.lead || ''}</p>
           ${d.aktualisiert && html`<p class="gb-aktualisiert" data-key-path="aktualisiert">${d.aktualisiert}</p>`}
+          ${bildUrl &&
+          html`<figure class="gb-bild" data-key-path="bild">
+            <img src=${bildUrl} alt=${d.bildAlt || ''} />
+            ${(d.bildAlt || d.bildQuelle) &&
+            html`<figcaption>${d.bildAlt || ''}${d.bildAlt && d.bildQuelle ? ' · ' : ''}${d.bildQuelle ? 'Bild: ' + d.bildQuelle : ''}</figcaption>`}
+          </figure>`}
           <div class="gb-text" data-key-path="body">${widgetFor('body')}</div>
+          ${d.fuerDich &&
+          html`<aside class="gb-fuerdich" data-key-path="fuerDich">
+            <h2>Was heißt das für dich?</h2>
+            ${String(d.fuerDich).split(/\n\s*\n/).filter((t) => t.trim()).map((t) => html`<p>${t.trim()}</p>`)}
+          </aside>`}
           ${d.einordnung &&
           html`<aside class="gb-einordnung" data-key-path="einordnung">
             <h2>Warum das wichtig ist</h2>
@@ -171,6 +192,14 @@
     h1 { font: 700 34px/1.1 Georgia, serif; margin: 0 0 12px; }
     .gb-lead { font-size: 20px; font-weight: 500; margin: 0 0 18px; }
     .gb-aktualisiert { font: italic 15px system-ui, sans-serif; color: #5c5c5c; margin: 0 0 16px; padding: 6px 0 6px 12px; border-left: 3px solid #1f3a5f; }
+    .gb-bild { margin: 0 0 22px; }
+    .gb-bild img { display: block; width: 100%; height: auto; border-radius: 4px; }
+    .gb-bild figcaption { font: 13px/1.4 system-ui, sans-serif; color: #5c5c5c; margin-top: 6px; }
+    .gb-text img { max-width: 100%; height: auto; }
+    .gb-fuerdich { margin: 28px 0 0; padding: 16px 18px; border-left: 4px solid #7c55e0; background: #f3effb; }
+    .gb-fuerdich h2 { font: 700 15px system-ui, sans-serif; color: #4a2496; margin: 0 0 6px; }
+    .gb-fuerdich p { margin: 0; }
+    .gb-fuerdich p + p { margin-top: 12px; }
     .gb-einordnung { margin: 28px 0 0; padding: 16px 18px; border-top: 3px solid #1f3a5f; background: #f4f1ec; }
     .gb-einordnung h2, .gb-quellen h2 { font: 700 15px system-ui, sans-serif; color: #1f3a5f; margin: 0 0 6px; }
     .gb-einordnung p { margin: 0; }
