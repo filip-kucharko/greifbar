@@ -1,4 +1,5 @@
 ---
+art: artikel
 titel: '„Ganz nach vorn“ bis 2031: Deutschlands Plan für humanoide Roboter'
 lead: Deutschlands Forschungsministerin Dorothee Bär hat am 16. Dezember die Robotik-Roadmap der Bundesregierung vorgestellt. Sie enthält 22 Meilensteine bis 2031, von humanoiden Robotern mit Bauteilen aus Deutschland bis zu neuen Angeboten für den Nachwuchs. Wie viel Geld dafür fließt, steht nicht darin.
 datum: 2026-12-22
@@ -7,8 +8,9 @@ autor: Filip Kucharko
 bild: /bilder/humanoider-roboter-hand-unsplash.webp
 bildAlt: Hand und Oberkörper eines weißen humanoiden Roboters (Symbolbild)
 bildQuelle: Possessed Photography / Unsplash
-einordnung: 'Deutschland ist laut Roadmap schon heute der größte Markt für Industrieroboter in Europa und hat die dritthöchste Roboterdichte der Welt. Gleichzeitig wurden 2025 weltweit 603.307 Industrieroboter neu installiert, fast 60 Prozent davon in China. Mit der Roadmap will die Bundesregierung verhindern, dass Deutschland bei KI-gesteuerten Robotern den Anschluss verliert. Ob das gelingt, hängt davon ab, wie viel Geld tatsächlich fließt und wie schnell Entwicklungen aus der Forschung in Fabriken ankommen.'
-fuerDich: 'Auf 2030 musst du nicht warten. RoboCup-Teams, Robotik-Clubs an Unis und Robotik-Startups gibt es schon heute, und genau dort will die Regierung in den nächsten Jahren mehr fördern. Wer jetzt einsteigt, ist dabei, wenn die Förderung ankommt. Die Roadmap betrifft Deutschland. Für Österreich und die Schweiz gibt es keinen vergleichbaren Plan.'
+aktualisiert: ''
+fuerDich: Auf 2030 musst du nicht warten. RoboCup-Teams, Robotik-Clubs an Unis und Robotik-Startups gibt es schon heute, und genau dort will die Regierung in den nächsten Jahren mehr fördern. Wer jetzt einsteigt, ist dabei, wenn die Förderung ankommt. Die Roadmap betrifft Deutschland. Für Österreich und die Schweiz gibt es keinen vergleichbaren Plan.
+einordnung: Deutschland ist laut Roadmap schon heute der größte Markt für Industrieroboter in Europa und hat die dritthöchste Roboterdichte der Welt. Gleichzeitig wurden 2025 weltweit 603.307 Industrieroboter neu installiert, fast 60 Prozent davon in China. Mit der Roadmap will die Bundesregierung verhindern, dass Deutschland bei KI-gesteuerten Robotern den Anschluss verliert. Ob das gelingt, hängt davon ab, wie viel Geld tatsächlich fließt und wie schnell Entwicklungen aus der Forschung in Fabriken ankommen.
 quellen:
   - name: Bundesministerium für Forschung, Technologie und Raumfahrt (Meldung vom 16.12.2026)
     url: https://www.bmftr.bund.de/SharedDocs/Kurzmeldungen/DE/2026/12/161226-robotik-roadmap.html
@@ -20,8 +22,13 @@ quellen:
     url: https://automationspraxis.industrie.de/artikel/viel-lob-fuer-die-robotik-roadmap-der-bundesregierung/
   - name: Table.Briefings – 500 Millionen Euro für den Moonshot
     url: https://table.media/ceo/news/hightech-agenda-was-die-robotik-roadmap-vorsieht
+gast: ''
+gastRolle: ''
+gastBild: ''
+zitat: ''
+punkte: []
 aufmacher: false
-entwurf: true
+entwurf: false
 ---
 
 Am 16. Dezember stellte Forschungsministerin Dorothee Bär die Robotik-Roadmap im Bundeskabinett und im Forschungsausschuss des Bundestags vor. Es ist die siebte Roadmap der sogenannten Hightech Agenda Deutschland. „Deutschland gehört bei der Robotik weltweit ganz nach vorn“, sagte Bär. Die Roadmap verfolgt drei Ziele: KI-Roboter der nächsten Generation, starke Unternehmen und Zulieferer sowie mehr Einsatzmöglichkeiten für sichere Roboter.
