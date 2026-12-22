@@ -6,7 +6,7 @@ COLOUR and TYPE: Farbwelt „Pflaume“ (Tinte, Violett, Rosa) in hell und dunke
 LAYOUT: max. 1200px, großzügige Abstände, abgerundete Karten, mobil einspaltig
 */
 :root {
-  color-scheme: dark; /* Standard: dunkel, hell nur nach dem Umschalten */
+  color-scheme: light dark; /* Standard: wie im Browser/System eingestellt, Umschalter überschreibt */
   --bg: light-dark(#FBF6F3, #170D1F);
   --ink: light-dark(#2B1633, #F7EEF5);
   --on-ink: light-dark(#FBF6F3, #1A0F22);

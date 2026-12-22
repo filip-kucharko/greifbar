@@ -63,7 +63,8 @@ const rubrikLinks = [
     <link rel="preload" href={fontInter400} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={fontInter600} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={fontHead800} as="font" type="font/woff2" crossorigin />
-    <meta name="theme-color" content="#170D1F" />
+    <meta name="theme-color" content="#FBF6F3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#170D1F" media="(prefers-color-scheme: dark)" />
     <!-- ?v=… hochzählen, wenn sich das Icon ändert: Browser merken es sich sonst sehr lange. Favicon: Google braucht ein quadratisches Icon, am besten ein Vielfaches von 48 px -->
     <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
     <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
@@ -152,17 +153,23 @@ const rubrikLinks = [
       {
         const knopf = document.getElementById('modus');
         const wurzel = document.documentElement;
-        // Standard ist dunkel, hell nur nach dem Umschalten
-        const istDunkel = () => wurzel.dataset.theme !== 'light';
+        // Standard: Einstellung des Browsers bzw. Systems. Wer umschaltet, behält seine Wahl.
+        const systemDunkel = matchMedia('(prefers-color-scheme: dark)');
+        const istDunkel = () => (wurzel.dataset.theme ? wurzel.dataset.theme === 'dark' : systemDunkel.matches);
         const anzeigen = () => {
           const dunkel = istDunkel();
           knopf.setAttribute('aria-label', dunkel ? 'Hellmodus einschalten' : 'Dunkelmodus einschalten');
           knopf.querySelector('.modus-text').textContent = dunkel ? 'Hell' : 'Dunkel';
           knopf.classList.toggle('ist-dunkel', dunkel);
-          document.querySelector('meta[name="theme-color"]').content = dunkel ? '#170D1F' : '#FBF6F3';
+          // Ohne eigene Wahl regeln die media-Angaben die Farbe der Browserleiste
+          if (wurzel.dataset.theme) document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
+            m.removeAttribute('media');
+            m.content = dunkel ? '#170D1F' : '#FBF6F3';
+          });
         };
         if (knopf) {
           anzeigen();
+          systemDunkel.addEventListener('change', () => { if (!wurzel.dataset.theme) anzeigen(); });
           knopf.addEventListener('click', () => {
             const neu = istDunkel() ? 'light' : 'dark';
             const wechseln = () => { wurzel.dataset.theme = neu; anzeigen(); };
