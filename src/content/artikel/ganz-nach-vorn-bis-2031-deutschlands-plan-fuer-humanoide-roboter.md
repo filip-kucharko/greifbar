@@ -1,12 +1,12 @@
 ---
-titel: 'Deutschland plant humanoide Roboter: Was die Robotik-Roadmap für Einsteiger bringt'
+titel: '„Ganz nach vorn“ bis 2031: Deutschlands Plan für humanoide Roboter'
 lead: Deutschlands Forschungsministerin Dorothee Bär hat am 16. Dezember die Robotik-Roadmap der Bundesregierung vorgestellt. Sie enthält 22 Meilensteine bis 2031, von humanoiden Robotern mit Bauteilen aus Deutschland bis zu neuen Angeboten für den Nachwuchs. Wie viel Geld dafür fließt, steht nicht darin.
 datum: 2026-12-22
 rubrik: forschung
 autor: Filip Kucharko
-bild: /bilder/robotik-roadmap-zeitleiste.webp
-bildAlt: Zeitleiste der Robotik-Roadmap als Roboterarm mit den Jahren 2027, 2028, 2030 und 2031
-bildQuelle: 'Grafik: Greifbar'
+bild: /bilder/humanoider-roboter-hand-unsplash.webp
+bildAlt: Hand und Oberkörper eines weißen humanoiden Roboters (Symbolbild)
+bildQuelle: Possessed Photography / Unsplash
 einordnung: 'Deutschland ist laut Roadmap schon heute der größte Markt für Industrieroboter in Europa und hat die dritthöchste Roboterdichte der Welt. Gleichzeitig wurden 2025 weltweit 603.307 Industrieroboter neu installiert, fast 60 Prozent davon in China. Mit der Roadmap will die Bundesregierung verhindern, dass Deutschland bei KI-gesteuerten Robotern den Anschluss verliert. Ob das gelingt, hängt davon ab, wie viel Geld tatsächlich fließt und wie schnell Entwicklungen aus der Forschung in Fabriken ankommen.'
 fuerDich: 'Auf 2030 musst du nicht warten. RoboCup-Teams, Robotik-Clubs an Unis und Robotik-Startups gibt es schon heute, und genau dort will die Regierung in den nächsten Jahren mehr fördern. Wer jetzt einsteigt, ist dabei, wenn die Förderung ankommt. Die Roadmap betrifft Deutschland. Für Österreich und die Schweiz gibt es keinen vergleichbaren Plan.'
 quellen:
@@ -32,7 +32,7 @@ Das bekannteste Vorhaben ist eine sogenannte Moonshot-Initiative. Ab 2027 sollen
 
 Wie viel Geld dafür fließt, steht in der Roadmap nicht. Laut Table.Briefings hat Bär 500 Millionen Euro für den Moonshot vorgesehen.
 
-![Zeitleiste der Robotik-Roadmap](/bilder/robotik-roadmap-zeitleiste.webp)
+![Zeitleiste der Robotik-Roadmap: 2027 Großprojekt für humanoide Roboter, 2028 Analyse der Arbeitswelt, 2030 mehr Nachwuchs, 2031 starke KI-Modelle (Grafik: Greifbar)](/bilder/robotik-roadmap-zeitleiste.webp)
 
 ## Was für den Nachwuchs drinsteht
 
