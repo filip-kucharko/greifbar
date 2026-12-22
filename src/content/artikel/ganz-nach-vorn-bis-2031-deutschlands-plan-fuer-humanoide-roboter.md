@@ -9,7 +9,7 @@ bild: /bilder/humanoider-roboter-hand-unsplash.webp
 bildAlt: Hand und Oberkörper eines weißen humanoiden Roboters (Symbolbild)
 bildQuelle: Possessed Photography / Unsplash
 aktualisiert: ''
-fuerDich: Auf 2030 musst du nicht warten. RoboCup-Teams, Robotik-Clubs an Unis und Robotik-Startups gibt es schon heute, und genau dort will die Regierung in den nächsten Jahren mehr fördern. Wer jetzt einsteigt, ist dabei, wenn die Förderung ankommt. Die Roadmap betrifft Deutschland. Für Österreich und die Schweiz gibt es keinen vergleichbaren Plan.
+fuerDich: Auf 2030 musst du nicht warten. RoboCup-Teams, Robotik-Clubs an Unis und Robotik-Startups gibt es schon heute, und genau dort will die Regierung in den nächsten Jahren mehr fördern. Wer jetzt einsteigt, ist dabei, wenn die Förderung ankommt. Die Roadmap gilt allerdings nur für Deutschland.
 einordnung: Deutschland ist laut Roadmap schon heute der größte Markt für Industrieroboter in Europa und hat die dritthöchste Roboterdichte der Welt. Gleichzeitig wurden 2025 weltweit 603.307 Industrieroboter neu installiert, fast 60 Prozent davon in China. Mit der Roadmap will die Bundesregierung verhindern, dass Deutschland bei KI-gesteuerten Robotern den Anschluss verliert. Ob das gelingt, hängt davon ab, wie viel Geld tatsächlich fließt und wie schnell Entwicklungen aus der Forschung in Fabriken ankommen.
 quellen:
   - name: Bundesministerium für Forschung, Technologie und Raumfahrt (Meldung vom 16.12.2026)
